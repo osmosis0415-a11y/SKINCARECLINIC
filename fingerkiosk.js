@@ -1,0 +1,513 @@
+/* Token kiosk (face, DigiYatra-style, or fingerprint): the patient is recognised and gets ONE token per day.
+   Face mode (default): reception phone/tablet/laptop camera, blink check, no scanner needed.
+   - Same finger again on the same day → shows the token already given (no second token).
+   - Same finger on a later day → recognised as a returning patient (name, 1st/2nd visit fee kept).
+   - New finger → optional name + mobile, then a token.
+   Start: Reception / Doctor / Admin → "🖐 Fingerprint kiosk" button. Set up: Admin portal → 🖐 Fingerprint kiosk setup.
+   Exit the kiosk screen: tap the top-left corner 5 times quickly → Admin PIN.
+   Scanners (must be a NON-Aadhaar SDK scanner on a Windows PC; Aadhaar L1 "RD service" scanners cannot be used):
+     mantra  – Mantra MFS100 + "MFS100 Client Service"  (https://localhost:8003/mfs100/)
+     secugen – SecuGen Hamster + "SecuGen WebAPI"        (https://localhost:8443/)
+     demo    – no scanner; type a test name to act as a finger (for trying the screens)
+   Anti-resale: repeat scan shows the thumb's own token (door check); one token per mobile per day;
+   'Fingerprint tokens only' makes hand-made tokens need the Admin PIN (logged).
+   Fingerprints are stored only on this device (IndexedDB 'FPK', encrypted with the clinic data lock when it is on).
+   They are never sent to the cloud or put into backups/emails.
+   API: FPK.start(), FPK.setup(), FPK.count() */
+(function(){
+'use strict';
+var CK='scc_fpk';
+var DEF={on:false,scanner:'face',url:'',thr:0,print:true,style:'',ask:true,live:true};
+var URLS={mantra:'https://localhost:8003/mfs100/',secugen:'https://localhost:8443/'};
+var THR={mantra:0,secugen:100}; // SecuGen: score 0–199, 100+ = same finger. Mantra 'verify' answers yes/no.
+function cfg(){var c={};try{c=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}return Object.assign({},DEF,c)}
+function setCfg(c){try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}
+function base(c){return (c.url||URLS[c.scanner]||'').replace(/\/?$/,'/')}
+function td(){try{return today()}catch(e){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function log(m){try{if(typeof L==='function')L(m)}catch(e){}}
+function tst(m,i){try{toast(m,i||'info')}catch(e){}}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+/* ---------- fingerprint store (this device only) ---------- */
+var DB=null; // [{id,t:templateBase64,name,phone,at,ld:lastDate,lt:lastTokenNo,lq:lastQueueId}]
+async function load(){
+  if(DB)return DB;
+  try{var raw=await IDB.get('FPK');
+    if(!raw){DB=[];return DB}
+    var o=JSON.parse(raw);
+    if(o&&o.c&&o.i){if(!CR.key)throw new Error('locked');o=JSON.parse(await CR.dec(o))}
+    DB=Array.isArray(o)?o:[];
+  }catch(e){if(String(e&&e.message)==='locked')throw e;console.warn('fpk load',e);DB=[]}
+  return DB;
+}
+async function store(){
+  var t=JSON.stringify(DB||[]);
+  var v=(S.vault&&CR.key)?JSON.stringify(await CR.enc(t)):t;
+  await IDB.put(v,'FPK');
+}
+
+/* ---------- scanner drivers ---------- */
+async function post(url,body,form){
+  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},25000);
+  try{
+    var r=await fetch(url,form?{method:'POST',body:new URLSearchParams(body),signal:ctl.signal}
+      :{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal});
+    if(!r.ok)throw new Error('Scanner service answered '+r.status);
+    return await r.json();
+  }catch(e){
+    if(e.name==='AbortError')throw new Error('Scanner did not answer');
+    if(/Failed to fetch|NetworkError|Load failed/i.test(e.message))throw new Error('Scanner service not running on this computer');
+    throw e;
+  }finally{clearTimeout(tm)}
+}
+var DRV={
+  mantra:{
+    capture:async function(c){
+      var d=await post(base(c)+'capture',{Quality:60,TimeOut:15});
+      if(String(d.ErrorCode)!=='0'){throw new Error(d.ErrorDescription||('Scanner error '+d.ErrorCode))}
+      if(!d.IsoTemplate)throw new Error('No fingerprint read. Press the finger flat and try again.');
+      return d.IsoTemplate;
+    },
+    same:async function(c,a,b){
+      var d=await post(base(c)+'verify',{ProbTemplate:a,GalleryTemplate:b,BioType:'FMR'});
+      return d&&(d.Status===true||d.Status==='true');
+    },
+    info:async function(c){var d=await post(base(c)+'info',{});if(String(d.ErrorCode)!=='0')throw new Error(d.ErrorDescription||'Scanner not connected');return 'Mantra '+((d.DeviceInfo&&d.DeviceInfo.Model)||'MFS100')+' ready'}
+  },
+  secugen:{
+    capture:async function(c){
+      var d=await post(base(c)+'SGIFPCapture',{Timeout:15000,Quality:50,licstr:'',templateFormat:'ISO',imageWSQRate:'0.75'},true);
+      if(+d.ErrorCode!==0)throw new Error(sgErr(+d.ErrorCode));
+      if(!d.TemplateBase64)throw new Error('No fingerprint read. Press the finger flat and try again.');
+      return d.TemplateBase64;
+    },
+    same:async function(c,a,b){
+      var d=await post(base(c)+'SGIMatchScore',{template1:a,template2:b,licstr:'',templateFormat:'ISO'},true);
+      if(+d.ErrorCode!==0)return false;
+      return +d.MatchingScore>=(+c.thr||THR.secugen);
+    },
+    info:async function(c){var d=await post(base(c)+'SGIFPGetDeviceInfo',{},true);if(+d.ErrorCode!==0)throw new Error(sgErr(+d.ErrorCode));return 'SecuGen scanner ready'}
+  },
+  demo:{
+    capture:async function(){
+      var r=await Swal.fire({title:'Test finger',input:'text',inputPlaceholder:'Type any word, e.g. ravi-thumb',text:'Test mode: the same word = the same finger.',showCancelButton:true,confirmButtonText:'Scan'});
+      if(!r.isConfirmed||!String(r.value||'').trim())throw new Error('cancel');
+      return 'demo:'+String(r.value).trim().toLowerCase();
+    },
+    same:async function(c,a,b){return a===b},
+    info:async function(){return 'Test mode (no scanner)'}
+  }
+};
+/* ---------- face (DigiYatra-style): camera at reception, no scanner ----------
+   Level 1 — Human (MIT, vendor/human): face embedding (1024 numbers, no photo kept), plus its
+     anti-spoof model (real face vs photo/screen) and liveness model, checked over many frames.
+   Random challenge: two actions in random order (blink / turn head / nod / open mouth), so a
+     recorded video cannot pass; the face must stay the same person from start to end.
+   Quality gate: one face, close enough, facing the camera, enough light, steady.
+   Level 2 (optional) — infrared camera (Windows Hello webcam): its IR picture must show a face at
+     the same time. Phone/monitor screens give no picture in infrared, so screen replays fail. */
+var HU=null,cam=null,camV=null,ir=null,irV=null,cv=null;
+var CH=[
+  {k:'blink',t:'Blink your eyes 👁 · కళ్ళు ఆర్పండి'},
+  {k:'turn',t:'Turn your head to one side ↔ · తల పక్కకు తిప్పండి'},
+  {k:'nod',t:'Nod your head up and down ↕ · తల పైకి కిందకి ఆడించండి'},
+  {k:'mouth',t:'Open your mouth wide 😮 · నోరు తెరవండి'}
+];
+function huLoad(){
+  if(HU)return HU;
+  HU=(async function(){
+    if(!window.Human)await new Promise(function(ok,no){var x=document.createElement('script');x.src='vendor/human/human.js';x.onload=ok;x.onerror=function(){no(new Error('Face module did not load. Open the app once with internet.'))};document.head.appendChild(x)});
+    var h=new Human.Human({modelBasePath:'vendor/human/',backend:'webgl',debug:false,cacheSensitivity:0,warmup:'none',
+      filter:{enabled:true,equalization:true},gesture:{enabled:true},body:{enabled:false},hand:{enabled:false},object:{enabled:false},segmentation:{enabled:false},
+      face:{enabled:true,detector:{rotation:true,maxDetected:3,minConfidence:0.5,return:false},mesh:{enabled:true},iris:{enabled:true},
+        description:{enabled:true},emotion:{enabled:false},antispoof:{enabled:true},liveness:{enabled:true},attention:{enabled:false}}});
+    await h.load();return h;
+  })();
+  HU.catch(function(){HU=null});return HU;
+}
+async function openCam(id,facing){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser cannot use the camera');
+  var v={width:{ideal:640},height:{ideal:480}};if(id)v.deviceId={exact:id};else v.facingMode=facing||'user';
+  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:false,video:v})}
+  catch(e){throw new Error(e&&e.name==='NotAllowedError'?'Camera permission is blocked. Allow the camera for this site.':e&&e.name==='NotReadableError'?'The camera is busy in another app':'Camera not found')}
+  var el2=document.createElement('video');el2.muted=true;el2.playsInline=true;el2.setAttribute('playsinline','');el2.srcObject=st;
+  await el2.play().catch(function(){});
+  await new Promise(function(ok){if(el2.readyState>=2)return ok();el2.onloadeddata=function(){ok()};setTimeout(ok,3000)});
+  return{st:st,v:el2};
+}
+async function camOn(){
+  var c=cfg();
+  if(!(cam&&cam.active&&camV)){var o=await openCam(c.cam||'');cam=o.st;camV=o.v}
+  if(c.ir&&!(ir&&ir.active&&irV)){try{var q=await openCam(c.ir);ir=q.st;irV=q.v}catch(e){ir=null;irV=null;if(c.irNeed!==false)throw new Error('Infrared camera: '+e.message)}}
+  return camV;
+}
+function camOff(){[cam,ir].forEach(function(s){try{s&&s.getTracks().forEach(function(t){t.stop()})}catch(e){}});cam=ir=null;camV=irV=null}
+function light(v){ // average brightness 0–255 of the centre of the picture
+  try{cv=cv||document.createElement('canvas');cv.width=32;cv.height=24;var x=cv.getContext('2d',{willReadFrequently:true});
+    x.drawImage(v,v.videoWidth*0.25,v.videoHeight*0.2,v.videoWidth*0.5,v.videoHeight*0.6,0,0,32,24);
+    var d=x.getImageData(0,0,32,24).data,s=0;for(var i=0;i<d.length;i+=4)s+=(d[i]+d[i+1]+d[i+2])/3;return s/(d.length/4)}catch(e){return 128}
+}
+function mean(l){var o=new Array(l[0].length).fill(0);l.forEach(function(v){for(var i=0;i<v.length;i++)o[i]+=v[i]/l.length});return o.map(function(x){return Math.round(x*1e3)/1e3})}
+function sim(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length||!HU)return 0;try{return window._fpkH.match.similarity(a,b)}catch(e){return 0}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var r=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1),t=a[i];a[i]=a[r];a[r]=t}return a}
+var capGen=0;
+async function faceCapture(){
+  var c=cfg(),live=c.live!==false,my=++capGen,h=await huLoad();window._fpkH=h;
+  var v=await camOn();
+  if(pad&&!pad.contains(v)){pad.innerHTML='';pad.appendChild(v)}
+  var last='',say=function(m){if(m!==last){last=m;setMsg(m)}};
+  var stop=function(){if(my!==capGen||!el||!el.classList.contains('on'))throw new Error('cancel')};
+  var steady=0,embs=[],real=[],liv=[],irHits=0,irTries=0,b0=null,chal=null,ci=0,cs=null,t0=0,phase='look';
+  function reset(){steady=0;embs=[];real=[];liv=[];irHits=0;irTries=0;b0=null;chal=null;ci=0;cs=null;phase='look';pad.className='pad'}
+  while(true){
+    stop();await sleep(60);
+    var r=await h.detect(v);stop();
+    var faces=(r.face||[]).filter(function(f){return (f.score||0)>0.5});
+    if(!faces.length){if(phase!=='look'&&Date.now()-t0>3000)reset();if(phase==='look')say('Look at the camera · కెమెరా వైపు చూడండి');continue}
+    if(faces.length>1){reset();say('Only one person in front of the camera, please');continue}
+    var f=faces[0],bw=f.box[2]/(v.videoWidth||640),ang=(f.rotation&&f.rotation.angle)||{yaw:0,pitch:0,roll:0};
+    var g=(r.gesture||[]).map(function(x){return x.gesture||''}).join('|');
+    if(phase==='look'){
+      if(bw<0.22){steady=0;say('Come a little closer · దగ్గరగా రండి');continue}
+      if(bw>0.75){steady=0;say('Move back a little · కొంచెం వెనక్కి');continue}
+      var L=light(v);if(L<55){steady=0;say('More light on your face, please · ముఖంపై వెలుతురు కావాలి');continue}if(L>235){steady=0;say('Too bright behind or on you');continue}
+      if(Math.abs(ang.yaw)>0.3||Math.abs(ang.pitch)>0.3){steady=0;say('Look straight at the camera');continue}
+      if((f.faceScore||f.score||0)<0.7){steady=0;say('Hold still…');continue}
+      if(++steady<3){say('Hold still…');continue}
+      if(f.embedding&&f.embedding.length){embs.push(Array.from(f.embedding));if(typeof f.real==='number')real.push(f.real);if(typeof f.live==='number')liv.push(f.live)}
+      say('Hold still…');
+      if(embs.length>=4){
+        b0={yaw:ang.yaw,pitch:ang.pitch};
+        if(!live)return mean(embs);
+        chal=shuffle(CH).slice(0,2);ci=0;cs=null;t0=Date.now();phase='chal';pad.className='pad busy';
+      }
+      continue;
+    }
+    // challenge phase: keep collecting anti-spoof / liveness scores and the IR check
+    if(typeof f.real==='number')real.push(f.real);if(typeof f.live==='number')liv.push(f.live);
+    if(irV&&irTries<40&&irTries%2===0){irTries++;try{var ri=await h.detect(irV);var fi=(ri.face||[]).filter(function(x){return (x.score||0)>0.5});if(fi.length===1)irHits++}catch(e){}}else if(irV)irTries++;
+    var ch=chal[ci];say((ci+1)+'/2 · '+ch.t);
+    if(Date.now()-t0>9000){reset();say('Let\'s try again · మళ్ళీ ప్రయత్నిద్దాం');await sleep(900);continue}
+    var done=false;
+    if(ch.k==='blink'){if(/blink/.test(g))done=true}
+    else if(ch.k==='turn'){if(Math.abs(ang.yaw-b0.yaw)>0.35)cs=1;if(cs&&Math.abs(ang.yaw-b0.yaw)<0.15)done=true}
+    else if(ch.k==='nod'){if(Math.abs(ang.pitch-b0.pitch)>0.22)cs=1;if(cs&&Math.abs(ang.pitch-b0.pitch)<0.1)done=true}
+    else if(ch.k==='mouth'){var m=g.match(/mouth (\d+)% open/);if(m&&+m[1]>=35)done=true}
+    if(!done)continue;
+    // same person after the action?
+    if(f.embedding&&sim(Array.from(f.embedding),mean(embs))<0.55){reset();say('Face changed. Let\'s start again');await sleep(900);continue}
+    ci++;cs=null;t0=Date.now();
+    if(ci<2){await sleep(250);continue}
+    var avgR=real.length?real.reduce(function(a,b){return a+b},0)/real.length:1,avgL=liv.length?liv.reduce(function(a,b){return a+b},0)/liv.length:1;
+    if(avgR<(+c.realMin||0.5)||avgL<(+c.liveMin||0.5)){log('⚠️ Face kiosk: possible photo/screen refused (real '+avgR.toFixed(2)+', live '+avgL.toFixed(2)+')');throw new Error('Could not confirm a live face. Please ask at reception.')}
+    if(irV&&irHits<2){log('⚠️ Face kiosk: no face in infrared (screen or photo?) refused');throw new Error('Could not confirm a live face (infrared). Please ask at reception.')}
+    return mean(embs);
+  }
+}
+DRV.face={
+  capture:function(){return faceCapture()},
+  same:async function(c,a,b){return sim(a,b)>=(+c.thr||0.6)},
+  score:function(a,b){return sim(a,b)},
+  info:async function(){await huLoad();window._fpkH=await HU;await camOn();return 'Camera ready'+(irV?' · infrared ON':'')}
+};
+function kind(c){return c.scanner==='face'?'face2':'fp'}
+function isFace(){return cfg().scanner==='face'}
+function sgErr(n){return({54:'Timed out: no finger placed',55:'Scanner not found. Plug it in.',3:'Scanner not found. Plug it in.',10004:'SecuGen WebAPI licence/service problem',51:'Scanner not found. Plug it in.'})[n]||('Scanner error '+n)}
+async function identify(c,tpl){ // 1:N — newest patients first, they are the likeliest to come back
+  var d=DRV[c.scanner],k=kind(c),list=DB.filter(function(r){return (r.k||'fp')===k}).sort(function(a,b){return (b.at||0)-(a.at||0)});
+  if(d.score){var best=null,bs=0;list.forEach(function(r){var x=d.score(tpl,r.t);if(x>bs){bs=x;best=r}});return bs>=(+c.thr||0.6)?best:null}
+  for(var i=0;i<list.length;i++){
+    if(await d.same(c,tpl,list[i].t))return list[i];
+    if(i%20===19)setMsg('Checking… '+(i+1)+' / '+list.length);
+  }
+  return null;
+}
+
+/* ---------- screen ---------- */
+var css=document.createElement('style');
+css.textContent=
+'#fpk{position:fixed;inset:0;z-index:2147482000;background:linear-gradient(160deg,#0c4a6e,#0f172a);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2rem;font-family:inherit;-webkit-user-select:none;user-select:none}'+
+'#fpk.on{display:flex}#fpk h1{margin:0 0 .2rem;font-size:clamp(1.3rem,4vw,2.2rem)}#fpk .sub{opacity:.8;margin:0 0 1.4rem;font-size:clamp(.85rem,2.4vw,1.1rem)}'+
+'#fpk .pad{width:min(62vw,15rem);aspect-ratio:1;border-radius:50%;border:4px solid #38bdf8;display:flex;align-items:center;justify-content:center;font-size:clamp(4rem,16vw,7rem);cursor:pointer;background:#0ea5e91f;transition:.2s}'+
+'#fpk .pad{overflow:hidden}#fpk .pad video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}'+
+'#fpk .pad.busy{animation:fpkp 1.1s infinite;cursor:wait}#fpk .pad.ok{border-color:#22c55e;background:#22c55e26}#fpk .pad.bad{border-color:#f87171;background:#f8717126}'+
+'@keyframes fpkp{50%{transform:scale(1.06);box-shadow:0 0 0 1.2rem #38bdf822}}'+
+'#fpk .msg{min-height:3.2em;margin:1.2rem 0 .4rem;font-size:clamp(1rem,3vw,1.35rem);font-weight:700}'+
+'#fpk .tok{font-size:clamp(3rem,14vw,6.5rem);font-weight:800;letter-spacing:.02em;line-height:1;margin:.3rem 0}'+
+'#fpk .note{position:absolute;bottom:calc(.8rem + env(safe-area-inset-bottom));left:0;right:0;font-size:.72rem;opacity:.6;padding:0 1rem}'+
+'#fpk .cnr{position:absolute;top:0;left:0;width:4.5rem;height:4.5rem}'+
+'body.fpk-on .sw-ov{z-index:2147482500!important}body.fpk-on .sw-tst{z-index:2147482600!important}'+
+'#fpk .tm{position:absolute;top:.7rem;right:1rem;font-size:.85rem;opacity:.7}';
+document.head.appendChild(css);
+var el,pad,msg,busy=false,taps=[],resetT=null;
+function mount(){
+  if(el)return;
+  el=document.createElement('div');el.id='fpk';
+  el.innerHTML='<div class="cnr" aria-hidden="true"></div><div class="tm" id="fpkTm"></div>'+
+    '<h1 id="fpkH"></h1><p class="sub" id="fpkSub">Put your <b>right thumb</b> on the scanner, then tap the circle · కుడి బొటనవేలు స్కానర్ మీద ఉంచి, వృత్తాన్ని నొక్కండి</p>'+
+    '<div class="pad" id="fpkPad" role="button" tabindex="0">👆</div><div class="msg" id="fpkMsg"></div>'+
+    '<p class="note" id="fpkNote">One token per person per day. Your fingerprint is kept only on this clinic computer to recognise you on your next visit. It is not shared or used for anything else. Prefer not to? Please ask at reception.</p>';
+  document.body.appendChild(el);
+  pad=el.querySelector('#fpkPad');msg=el.querySelector('#fpkMsg');
+  pad.onclick=scan;pad.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();scan()}};
+  el.querySelector('.cnr').onclick=function(){var n=Date.now();taps=taps.filter(function(x){return n-x<3000});taps.push(n);if(taps.length>=5){taps=[];leave()}};
+  setInterval(function(){var t=document.getElementById('fpkTm');if(t&&el.classList.contains('on'))t.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})},10000);
+}
+function setMsg(h){msg.innerHTML=h}
+function icon(x){if(isFace()&&camV){if(!pad.contains(camV)){pad.innerHTML='';pad.appendChild(camV)}return}pad.textContent=x}
+function idle(){clearTimeout(resetT);busy=false;pad.className='pad';icon('👆');setMsg('Ready');if(isFace()&&el&&el.classList.contains('on'))setTimeout(function(){if(!busy)scan()},700)}
+function later(ms){clearTimeout(resetT);resetT=setTimeout(idle,ms||9000)}
+
+async function start(){
+  if(!window.SCC_READY||(S.vault&&!CR.key))return tst('Log in first, then start the kiosk','warning');
+  if(typeof ROLE==='undefined'||!ROLE)return tst('Log in first, then start the kiosk','warning');
+  var c=cfg();
+  try{await load()}catch(e){return tst('Log in first, then start the kiosk','warning')}
+  mount();el.querySelector('#fpkH').textContent=(S.cfg&&S.cfg.name)||'Clinic';
+  var fm=c.scanner==='face';
+  el.querySelector('#fpkSub').innerHTML=fm?'Look at the camera and follow the instructions · కెమెరా వైపు చూసి సూచనలు పాటించండి':'Put your <b>right thumb</b> on the scanner, then tap the circle · కుడి బొటనవేలు స్కానర్ మీద ఉంచి, వృత్తాన్ని నొక్కండి';
+  el.querySelector('#fpkNote').textContent='One token per person per day. '+(fm?'Your face is turned into a number pattern (no photo is kept)':'Your fingerprint is kept')+' only on this clinic device, to recognise you on your next visit. It is not shared or used for anything else. Prefer not to? Please ask at reception.';
+  el.classList.add('on');document.body.classList.add('fpk-on');pad.className='pad';pad.textContent=fm?'🙂':'👆';
+  setMsg(fm?'Starting camera…':'Connecting to scanner…');
+  try{setMsg(E(await DRV[c.scanner].info(c)));idle()}catch(e){setMsg('⚠️ '+E(e.message)+'<br><small style="font-weight:400;opacity:.8">Admin: check the kiosk setup</small>')}
+  log('Fingerprint kiosk started ('+c.scanner+')');
+  try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}
+  if(window.Kiosk&&Kiosk.on&&Kiosk.on())try{Kiosk.full()}catch(e){}
+}
+async function leave(){
+  if(ROLE!=='adm'){
+    var r=await Swal.fire({title:'Close the token kiosk?',html:'<input id="fpkPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',showCancelButton:true,confirmButtonText:'Close',
+      preConfirm:function(){return (document.getElementById('fpkPin')||{}).value||''}});
+    if(!r.isConfirmed)return;
+    var ok=false;try{ok=await chk('pin',String(r.value))}catch(e){}
+    if(!ok){try{G.fail('PIN')}catch(e){}tst('Wrong Admin PIN','error');log('Fingerprint kiosk: wrong Admin PIN at exit');return}
+    try{G.good()}catch(e){}
+  }
+  capGen++;camOff();el.classList.remove('on');document.body.classList.remove('fpk-on');clearTimeout(resetT);log('Fingerprint kiosk closed');
+  try{if(!(window.Kiosk&&Kiosk.on&&Kiosk.on())&&document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+
+function todaysToken(rec){ // the token this finger already got today, if it is still in today's list
+  var d=td();if(rec.ld!==d)return null;
+  return (S.q||[]).find(function(p){return p.id===rec.lq&&p.scanDate===d})||(S.arch||[]).find(function(p){return p.id===rec.lq&&p.scanDate===d})||{tokenNo:rec.lt,status:'?'};
+}
+async function scan(){
+  if(busy)return;busy=true;clearTimeout(resetT);
+  var c=cfg(),drv=DRV[c.scanner];
+  if(isFace()){pad.className='pad';setMsg('Look at the camera · కెమెరా వైపు చూడండి')}else{pad.className='pad busy';icon('🖐');setMsg('Keep your thumb on the scanner…')}
+  var tpl;
+  try{tpl=await drv.capture(c)}catch(e){
+    if(e.message==='cancel')return idle();
+    pad.className='pad bad';icon('✋');setMsg('⚠️ '+E(e.message));later(5000);return}
+  setMsg('Checking…');
+  var rec=null;
+  try{rec=await identify(c,tpl)}catch(e){pad.className='pad bad';icon('✋');setMsg('⚠️ '+E(e.message));later(5000);return}
+  if(rec){
+    var have=todaysToken(rec);
+    if(have){
+      var now=have.id&&S.act===have.id;
+      pad.className='pad ok';icon(now?'🟢':'✅');
+      if(have.id){have.fpAt=Date.now();have.fpN=(have.fpN||0)+1}
+      setMsg('Your token today'+(rec.name?' · '+E(rec.name):'')+'<div class="tok">'+E(have.tokenNo)+'</div>'+
+        (have.status==='Completed'?'<small>Already seen by the doctor today</small>':now?'<b style="color:#4ade80">Your turn now: please go in · లోపలికి వెళ్ళండి</b>':'<small>Only this token is yours. One token per person per day.</small>'));
+      log('Fingerprint check: '+have.tokenNo+(now?' (now serving, verified)':' (no new token given)'));
+      try{save()}catch(e){}
+      later(8000);return;
+    }
+    return issue(c,rec,null);
+  }
+  var who={name:'',phone:''};
+  if(c.ask){
+    busy=true;
+    var r=await Swal.fire({title:'New patient · కొత్త పేషెంట్',
+      html:'<input id="fpkN" class="swal2-input" placeholder="Name (optional) · పేరు" autocomplete="off"><input id="fpkP" class="swal2-input" inputmode="tel" maxlength="10" placeholder="Mobile (optional)">',
+      confirmButtonText:'Get token',showDenyButton:true,denyButtonText:'Skip',showCancelButton:true,cancelButtonText:'Cancel',allowOutsideClick:false,timer:60000,timerProgressBar:true,
+      preConfirm:function(){return{name:(document.getElementById('fpkN').value||'').trim().slice(0,60),phone:(document.getElementById('fpkP').value||'').replace(/\D/g,'').slice(-10)}}});
+    if(r.isDismissed&&r.dismiss==='cancel')return idle();
+    if(r.isConfirmed)who=r.value;
+  }
+  if(who.phone){var dup=(S.q||[]).find(function(p){return p.phone===who.phone&&p.scanDate===td()&&p.status!=='No-Show'});
+    if(dup){pad.className='pad bad';icon('✋');setMsg('This mobile number already has token<div class="tok">'+E(dup.tokenNo)+'</div><small>One token per person per day. Please ask at reception.</small>');
+      log('Fingerprint kiosk: refused 2nd token for same mobile ('+dup.tokenNo+')');later(8000);return}}
+  rec={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^A-Za-z0-9_.-]/g,''),k:kind(c),t:tpl,name:who.name,phone:who.phone,at:Date.now()};
+  DB.push(rec);
+  issue(c,rec,true);
+}
+async function issue(c,rec,isNew){
+  try{
+    // 2nd-visit fee if the last visit was within the clinic's window
+    var vt='1st';
+    if(rec.ld){var days=Math.round((new Date(td()+'T00:00:00')-new Date(rec.ld+'T00:00:00'))/864e5);if(days<=((S.cfg&&S.cfg.win)||10))vt='2nd'}
+    var n=S.ctr;while(S.q.some(function(p){return p.tokenNo===pad3(n)&&p.scanDate===td()}))n++;
+    n=await A.wkNo(n);
+    var t=A.add({tokenNo:pad3(n),name:rec.name||'',visitType:vt,fee:S.fees[vt==='1st'?0:1],cardDate:td(),source:'finger',phone:rec.phone||undefined,fp:rec.id});
+    rec.ld=td();rec.lt=t.tokenNo;rec.lq=t.id;
+    await store();
+    log('Fingerprint kiosk: '+(isNew?'new':'returning')+' patient → '+t.tokenNo);
+    pad.className='pad ok';icon('✅');
+    setMsg((isNew?'Welcome':'Welcome back')+(rec.name?', '+E(rec.name):'')+'! Your token<div class="tok">'+E(t.tokenNo)+'</div><small>'+(vt==='2nd'?'Review visit':'')+'</small>');
+    if(c.print){try{A.card(t,c.style||S.cfg.cardStyle)}catch(e){console.warn(e)}}
+    later(9000);
+  }catch(e){
+    console.warn('fpk issue',e);
+    if(isNew)DB=DB.filter(function(x){return x!==rec});
+    pad.className='pad bad';icon('✋');setMsg('⚠️ Could not make a token. Please ask at reception.');later(6000);
+  }
+}
+function pad3(n){return 'OPD-'+String(n).padStart(3,'0')}
+
+/* ---------- setup (Admin) ---------- */
+async function setup(){
+  if(typeof ROLE==='undefined'||ROLE!=='adm')return tst('Admin only','warning');
+  var c=cfg(),n=0;try{n=(await load()).length}catch(e){}
+  var opt=function(v,t){return '<option value="'+v+'"'+(c.scanner===v?' selected':'')+'>'+t+'</option>'};
+  var r=await Swal.fire({title:'🙂 Token kiosk (face / fingerprint)',width:560,showCancelButton:true,showDenyButton:n>0,denyButtonText:'Delete all '+n+' saved faces/fingerprints',confirmButtonText:'Save',
+    html:'<div style="text-align:left;font-size:.85rem;line-height:1.45">'+
+      '<p class="m">Patients are recognised by face (or fingerprint) and get <b>one token per day</b>. Face/fingerprint data stays only on this device ('+n+' saved).</p>'+
+      '<label style="display:block;background:#ecfeff;border-radius:.6rem;padding:.5rem;margin-bottom:.5rem"><input type="checkbox" id="fkOn" style="width:auto"'+(c.on?' checked':'')+'> <b>Use the token kiosk on THIS device</b> (e.g. the reception laptop). Off = no kiosk button here.</label>'+
+      '<label>How patients are recognised</label><select id="fkS" class="swal2-select" style="width:100%;margin:.3rem 0">'+
+        opt('face','📷 Face (camera, no scanner) · recommended')+opt('mantra','Mantra MFS100 fingerprint (MFS100 Client Service)')+opt('secugen','SecuGen Hamster (SecuGen WebAPI)')+opt('demo','Test mode, no scanner')+'</select>'+
+      '<label>Scanner service address (blank = default)</label><input id="fkU" class="swal2-input" style="margin:.3rem 0;width:100%;box-sizing:border-box" placeholder="'+E(URLS[c.scanner]||'')+'" value="'+E(c.url)+'">'+
+      '<label><input type="checkbox" id="fkL" style="width:auto"'+(c.live!==false?' checked':'')+'> Face: liveness checks (random actions + anti-photo/screen). Keep ON.</label><br>'+
+      '<div id="fkCamBox"><label>Camera</label><select id="fkC" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">Default (front camera)</option></select>'+
+      '<label>Infrared camera (Level 2, optional)</label><select id="fkI" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">None</option></select>'+
+      '<div id="fkPrev" style="display:flex;gap:.4rem;margin:.3rem 0"></div>'+
+      '<button type="button" id="fkIT" class="swal2-confirm swal2-styled" style="background:#475569;margin:.2rem 0">Test infrared camera</button><p id="fkIR" class="m" style="font-size:.8rem"></p></div>'+
+      '<label><input type="checkbox" id="fkA" style="width:auto"'+(c.ask?' checked':'')+'> Ask new patients for name and mobile (optional for them)</label><br>'+
+      '<label><input type="checkbox" id="fkP" style="width:auto"'+(c.print?' checked':'')+'> Print the token card</label><br>'+
+      '<label><input type="checkbox" id="fkO" style="width:auto"'+(only()?' checked':'')+'> <b>Kiosk tokens only</b> (whole clinic, all devices): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
+      '<p class="m" style="margin:.5rem 0 0"><b>Stopping resold tokens:</b> turn on Kiosk tokens only, keep the Admin PIN with the doctor, and check <b>🛡 Today\'s token audit</b> daily.</p>'+
+      '<details style="margin-top:.6rem"><summary><b>Face mode</b></summary><p>Works on the reception phone, tablet or a laptop webcam. The patient looks at the camera and does two random actions it asks for (blink, turn head, nod, open mouth). A photo or a recorded video cannot follow random instructions, and an anti-spoof check rejects photos and phone screens.</p><p><b>Mounting (matters as much as the software):</b> fix the tablet/phone on a stand at face height (about 1.5 m), in front of a plain wall, with light falling on the face from the front. Not facing a window. Do not let staff hold the device.</p><p>The first start downloads the face module (about 15 MB) once.</p></details>'+
+      '<details><summary><b>Level 2: infrared camera</b></summary><p>A Windows Hello webcam has a second, infrared camera. Phone and monitor screens show nothing in infrared, so screen replays are refused. Plug it into the reception Windows PC, then pick its "IR" camera above and tap <b>Test infrared camera</b>. If the IR picture is missing or black, this browser cannot use it: try Firefox, or return the camera.</p></details>'+
+      '<details><summary><b>Which fingerprint scanner works?</b></summary><p>Only scanners sold with a <b>non-Aadhaar SDK</b>: Mantra MFS100 (install "MFS100 Driver" + "MFS100 Client Service") or SecuGen Hamster Pro 20 (install "SecuGen WebAPI"). <b>Aadhaar L1 / RD service scanners (Morpho MSO 1300 E3 L1, Mantra MFS110 L1, Startek L1) will not work</b>: they lock the fingerprint for UIDAI only.</p><p>The scanner must be plugged into a <b>Windows</b> laptop/PC running this app in Chrome or Edge. Phones cannot read these scanners.</p></details>'+
+      '<button type="button" id="fkT" class="swal2-confirm swal2-styled" style="background:#0f766e;margin:.6rem 0 0">Test scanner</button><p id="fkR" class="m"></p></div>',
+    didOpen:function(){
+      var s=document.getElementById('fkS'),u=document.getElementById('fkU');
+      s.onchange=function(){u.placeholder=URLS[s.value]||''};
+      var fc=document.getElementById('fkC'),fi=document.getElementById('fkI');
+      var fill=async function(){try{var t=await navigator.mediaDevices.getUserMedia({video:true});t.getTracks().forEach(function(x){x.stop()})}catch(e){}
+        try{var ds=(await navigator.mediaDevices.enumerateDevices()).filter(function(d){return d.kind==='videoinput'});
+          ds.forEach(function(d,i){var n=d.label||('Camera '+(i+1));[fc,fi].forEach(function(sel){var op=document.createElement('option');op.value=d.deviceId;op.textContent=n+(/ir|infra/i.test(n)?'  ← infrared?':'');sel.appendChild(op)})});
+          fc.value=c.cam||'';fi.value=c.ir||'';
+          document.getElementById('fkIR').textContent=ds.length+' camera(s) visible to this browser'+(ds.some(function(d){return /ir|infra/i.test(d.label)})?'':' · no infrared camera listed');
+        }catch(e){}};
+      fill();
+      document.getElementById('fkIT').onclick=async function(){var o=document.getElementById('fkIR'),pv=document.getElementById('fkPrev');pv.innerHTML='';
+        if(!fi.value){o.textContent='Pick the infrared camera first';return}
+        o.textContent='Opening…';var a=null,b=null;
+        try{a=await openCam(fc.value||'');b=await openCam(fi.value);
+          [a.v,b.v].forEach(function(x){x.style.cssText='width:48%;border-radius:.5rem;background:#000';pv.appendChild(x)});
+          await sleep(1500);var Lb=light(b.v),h=null;try{h=await huLoad()}catch(e){}
+          var fn=0;if(h){for(var k=0;k<4;k++){var rr=await h.detect(b.v);if((rr.face||[]).some(function(f){return f.score>0.5}))fn++;await sleep(200)}}
+          o.innerHTML=(Lb<12?'❌ Infrared picture is black (the IR light is not switching on for the browser).':fn>=2?'✅ Infrared works: a face is visible in infrared. Level 2 is ON when you save.':'⚠️ Infrared picture opens but no face found. Sit in front of it and test again.')+'<br><small>Left: normal camera · Right: infrared</small>';
+        }catch(e){o.textContent='❌ '+e.message}
+        setTimeout(function(){[a,b].forEach(function(x){try{x&&x.st.getTracks().forEach(function(t){t.stop()})}catch(e){}})},8000)};
+      document.getElementById('fkT').onclick=async function(){var o=document.getElementById('fkR');o.textContent='Testing…';
+        var cc=Object.assign({},c,{scanner:s.value,url:u.value.trim()});
+        try{o.textContent='✅ '+(await DRV[cc.scanner].info(cc))}catch(e){o.textContent='❌ '+e.message}};
+    },
+    preConfirm:function(){return{on:document.getElementById('fkOn').checked,scanner:document.getElementById('fkS').value,url:document.getElementById('fkU').value.trim(),ask:document.getElementById('fkA').checked,live:document.getElementById('fkL').checked,cam:document.getElementById('fkC').value,ir:document.getElementById('fkI').value,print:document.getElementById('fkP').checked,only:document.getElementById('fkO').checked}}});
+  if(r.isDenied){
+    var y=await Swal.fire({title:'Delete all saved faces/fingerprints?',text:'Patients will be treated as new next time. Tokens and records are not touched.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#dc2626'});
+    if(y.isConfirmed){DB=[];await store();log('Fingerprint kiosk: all fingerprints deleted');tst('Fingerprints deleted','success')}
+    return;
+  }
+  if(!r.isConfirmed)return;
+  var wasOnly=only();S.fpOnly=!!r.value.only;delete r.value.only;if(wasOnly!==S.fpOnly){S.rxMetaAt=Date.now();log('Fingerprint-only tokens turned '+(S.fpOnly?'ON':'OFF')+' (Admin)');try{commit()}catch(e){}try{CloudSync.metaPut&&CloudSync.metaPut()}catch(e){}}
+  if((c.live!==false)!==r.value.live)log('⚠️ Face liveness checks turned '+(r.value.live?'ON':'OFF')+' (Admin)');
+  camOff();if((c.ir||'')!==(r.value.ir||''))log('Face kiosk infrared camera '+(r.value.ir?'set':'removed')+' (Admin)');
+  if(!!c.on!==!!r.value.on)log('Token kiosk '+(r.value.on?'switched ON':'switched OFF')+' on this device (Admin)');
+  setCfg(Object.assign(c,r.value));addButtons();log('Fingerprint kiosk settings saved ('+c.scanner+')');tst('Saved','success');
+}
+async function forget(qid){ // remove one patient's fingerprint (by queue entry)
+  await load();var b=DB.length;DB=DB.filter(function(x){return x.lq!==qid});if(DB.length!==b){await store();log('Fingerprint deleted for one patient');return true}return false}
+
+/* ---------- anti-resale (staff) ----------
+   S.fpOnly (clinic-wide, synced to every device): tokens may only come from the fingerprint kiosk.
+   Every other way of making a token (Register patient, scanning a pre-printed card, typing a number)
+   needs the Admin PIN, and is stamped with who made it.
+   Hand-made tokens, out-of-turn calls and bursts of kiosk tokens go to the clinic log and to
+   "Today's token audit" (Doctor/Admin). */
+var allow=false,wrapped=false;
+function only(){return !!(typeof S!=='undefined'&&S.fpOnly)}
+async function adminOk(why){
+  var r=await Swal.fire({title:'Kiosk tokens only',html:'<p class="m" style="font-size:.85rem">'+E(why)+' Enter the <b>Admin PIN</b>.</p><input id="fpkAp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',
+    showCancelButton:true,confirmButtonText:'OK',preConfirm:function(){return (document.getElementById('fpkAp')||{}).value||''}});
+  if(!r.isConfirmed)return false;
+  var ok=false;try{ok=await chk('pin',String(r.value))}catch(e){}
+  if(!ok){try{G.fail('PIN')}catch(e){}log('⚠️ Hand-made token BLOCKED: wrong Admin PIN ('+ROLE+' login)');try{save()}catch(e){}tst('Wrong Admin PIN','error');return false}
+  try{G.good()}catch(e){}return true;
+}
+function wrap(){
+  if(wrapped||typeof A==='undefined'||!A.add)return;wrapped=true;
+  var add=A.add,walkin=A.walkin,scanF=A.scan;
+  A.add=function(o){
+    o=Object.assign({},o);
+    o.by=(typeof ROLE!=='undefined'&&ROLE)||'?';
+    if(o.source!=='finger'&&only()&&ROLE!=='adm'&&!allow){
+      log('⚠️ BLOCKED hand-made token '+(o.tokenNo||'')+' ('+o.by+' login, source '+(o.source||'?')+')');try{save()}catch(e){}
+      tst('Tokens come only from the token kiosk','error');
+      throw new Error('Fingerprint tokens only');
+    }
+    if(o.source!=='finger')o.hm=allow?'pin':'1';
+    var t=add.call(A,o);
+    if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
+    return t;
+  };
+  A.walkin=async function(){
+    if(!only()||ROLE==='adm')return walkin.apply(A,arguments);
+    if(!(await adminOk('Tokens are given by the token kiosk. To make one by hand,')))return;
+    allow=true;try{return await walkin.apply(A,arguments)}finally{allow=false}
+  };
+  A.scan=async function(raw,src){
+    // registering a pre-printed card / typed number when it is not in today's list = a new hand-made token
+    if(only()&&ROLE!=='adm'&&raw&&!/^SCC[01]\./.test(String(raw).trim())){
+      var a=String(qrRead(raw)).trim().split('|')[0].replace(/\D/g,''),tk=a?pad3(+a):'';
+      if(tk&&!S.q.some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){
+        if(!(await adminOk('Token '+tk+' is not in today\'s list. Registering a card by hand')))return;
+        allow=true;try{return await scanF.apply(A,arguments)}finally{allow=false}
+      }
+    }
+    return scanF.apply(A,arguments);
+  };
+}
+
+/* ---------- today's token audit ---------- */
+async function audit(){
+  if(ROLE!=='doc'&&ROLE!=='adm')return tst('Doctor or Admin only','warning');
+  var d=td(),q=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d}).sort(function(a,b){return (+a.tokenNo.slice(4))-(+b.tokenNo.slice(4))});
+  var n=function(p){return +String(p.tokenNo).slice(4)};
+  var hand=q.filter(function(p){return p.source!=='finger'});
+  var seen=q.filter(function(p){return p.calledAtTimestamp});
+  // out of turn: called while a lower-numbered token was still waiting (not marked late/no-show before)
+  var jump=seen.filter(function(p){return q.some(function(o){return n(o)<n(p)&&o.scannedAt<p.calledAtTimestamp&&(!o.calledAtTimestamp||o.calledAtTimestamp>p.calledAtTimestamp)&&o.status!=='No-Show'&&!o.lateShift})});
+  // bursts: 4+ fingerprint tokens within 3 minutes (one person using several fingers / friends)
+  var fq=q.filter(function(p){return p.source==='finger'}).sort(function(a,b){return a.scannedAt-b.scannedAt}),burst=[];
+  for(var i=0;i+3<fq.length;i++)if(fq[i+3].scannedAt-fq[i].scannedAt<180e3)burst.push(fq[i].tokenNo+'–'+fq[i+3].tokenNo+' at '+ft(fq[i].scannedAt));
+  var li=function(a,f){return a.length?'<ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">'+a.map(function(p){return '<li>'+f(p)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0 .6rem">None ✅</p>'};
+  Swal.fire({title:'🛡 Today\'s token audit',width:600,html:'<div style="text-align:left;font-size:.85rem">'+
+    '<p><b>'+q.length+'</b> tokens · <b>'+(q.length-hand.length)+'</b> by fingerprint · <b>'+hand.length+'</b> hand-made · kiosk-only rule: <b>'+(only()?'ON':'OFF')+'</b></p>'+
+    '<b>Hand-made tokens</b>'+li(hand,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · by '+E(p.by||'?')+(p.hm==='pin'?' (Admin PIN)':'')+' · '+ft(p.scannedAt)})+
+    '<b>Called out of turn</b>'+li(jump,function(p){return E(p.tokenNo)+' called at '+ft(p.calledAtTimestamp)+' while a lower number was waiting'})+
+    '<b>Many kiosk tokens in a few minutes</b>'+(burst.length?'<ul style="margin:.2rem 0;padding-left:1.1rem">'+burst.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0">None ✅</p>')+
+    '<p class="m" style="margin-top:.6rem">Full details are in the clinic log.</p></div>'});
+}
+
+/* ---------- buttons ---------- */
+function addButtons(){
+  // the kiosk button appears only on devices where Admin switched it on (optional, default off)
+  var g=document.querySelector('#dtb .grid'),on=!!cfg().on,b=document.getElementById('fpkGo');
+  if(!on&&b){var rw=b.parentNode;rw.parentNode.removeChild(rw);b=null}
+  if(on&&g&&!b){b=document.createElement('button');b.id='fpkGo';b.type='button';b.className='g';b.textContent=cfg().scanner==='face'?'🙂 Token kiosk (face)':'🖐 Token kiosk (fingerprint)';b.onclick=start;
+    var row=document.createElement('div');row.className='grid';row.style.cssText='grid-template-columns:1fr;margin-top:.45rem';row.appendChild(b);g.parentNode.insertBefore(row,g.nextSibling)}
+  var s=document.querySelector('#set .grid');
+  if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Token kiosk setup (face / fingerprint)';a.onclick=setup;s.appendChild(a)}
+  if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
+}
+function boot(){addButtons();wrap()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+addEventListener('scc-unlocked',function(){DB=null;boot()});
+
+window.FPK={start:start,setup:setup,forget:forget,audit:audit,count:async function(){return (await load()).length}};
+})();
