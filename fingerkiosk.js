@@ -237,6 +237,7 @@ css.textContent=
 '#fpk .tok{font-size:clamp(3rem,14vw,6.5rem);font-weight:800;letter-spacing:.02em;line-height:1;margin:.3rem 0}'+
 '#fpk .note{position:absolute;bottom:calc(.8rem + env(safe-area-inset-bottom));left:0;right:0;font-size:.72rem;opacity:.6;padding:0 1rem}'+
 '#fpk .cnr{position:absolute;top:0;left:0;width:4.5rem;height:4.5rem}'+
+'#fpk.win{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,26rem);max-height:94vh;border-radius:1.2rem;padding:1rem 1rem 3.6rem;box-shadow:0 0 0 100vmax #0009}#fpk.win .cnr,#fpk.win .tm{display:none}#fpk.win .pad{width:min(70vw,13rem)}#fpk.win h1{font-size:1.15rem}#fpk .x{display:none;position:absolute;top:.5rem;right:.6rem;background:#fff2;color:#fff;border:0;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.1rem;min-height:0;padding:0}#fpk.win .x{display:block}#fpk .hand{display:none;margin-top:.4rem;background:transparent;color:#bae6fd;border:1px solid #bae6fd66;font-size:.8rem;min-height:2rem;padding:.25rem .7rem}#fpk.win .hand{display:inline-block}#fpk.win .note{position:static;margin:.6rem 0 0;padding:0}#fpk.win{padding-bottom:1rem;overflow:auto}#fpk.win .sub{margin-bottom:.8rem}'+
 'body.fpk-on .sw-ov{z-index:2147482500!important}body.fpk-on .sw-tst{z-index:2147482600!important}'+
 '#fpk .tm{position:absolute;top:.7rem;right:1rem;font-size:.85rem;opacity:.7}';
 document.head.appendChild(css);
@@ -244,12 +245,13 @@ var el,pad,msg,busy=false,taps=[],resetT=null;
 function mount(){
   if(el)return;
   el=document.createElement('div');el.id='fpk';
-  el.innerHTML='<div class="cnr" aria-hidden="true"></div><div class="tm" id="fpkTm"></div>'+
+  el.innerHTML='<div class="cnr" aria-hidden="true"></div><div class="tm" id="fpkTm"></div><button type="button" class="x" id="fpkX" aria-label="Close">✕</button>'+
     '<h1 id="fpkH"></h1><p class="sub" id="fpkSub">Put your <b>right thumb</b> on the scanner, then tap the circle · కుడి బొటనవేలు స్కానర్ మీద ఉంచి, వృత్తాన్ని నొక్కండి</p>'+
-    '<div class="pad" id="fpkPad" role="button" tabindex="0">👆</div><div class="msg" id="fpkMsg"></div>'+
+    '<div class="pad" id="fpkPad" role="button" tabindex="0">👆</div><div class="msg" id="fpkMsg"></div><button type="button" class="hand" id="fpkHand">No camera? Register by hand</button>'+
     '<p class="note" id="fpkNote">One token per person per day. Your fingerprint is kept only on this clinic computer to recognise you on your next visit. It is not shared or used for anything else. Prefer not to? Please ask at reception.</p>';
   document.body.appendChild(el);
   pad=el.querySelector('#fpkPad');msg=el.querySelector('#fpkMsg');
+  el.querySelector('#fpkX').onclick=function(){closeWin()};el.querySelector('#fpkHand').onclick=function(){closeWin();byHand()};
   pad.onclick=scan;pad.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();scan()}};
   el.querySelector('.cnr').onclick=function(){var n=Date.now();taps=taps.filter(function(x){return n-x<3000});taps.push(n);if(taps.length>=5){taps=[];leave()}};
   setInterval(function(){var t=document.getElementById('fpkTm');if(t&&el.classList.contains('on'))t.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})},10000);
@@ -257,9 +259,11 @@ function mount(){
 function setMsg(h){msg.innerHTML=h}
 function icon(x){if(isFace()&&camV){if(!pad.contains(camV)){pad.innerHTML='';pad.appendChild(camV)}return}pad.textContent=x}
 function idle(){clearTimeout(resetT);busy=false;pad.className='pad';icon('👆');setMsg('Ready');if(isFace()&&el&&el.classList.contains('on'))setTimeout(function(){if(!busy)scan()},700)}
-function later(ms){clearTimeout(resetT);resetT=setTimeout(idle,ms||9000)}
+function later(ms,done){clearTimeout(resetT);resetT=setTimeout(win&&done?closeWin:idle,win&&done?Math.min(ms||9000,7000):(ms||9000))}
 
-async function start(){
+var win=false,winOrig=null;
+async function start(opt){
+  opt=opt||{};win=!!opt.win;
   if(!window.SCC_READY||(S.vault&&!CR.key))return tst('Log in first, then start the kiosk','warning');
   if(typeof ROLE==='undefined'||!ROLE)return tst('Log in first, then start the kiosk','warning');
   var c=cfg();
@@ -268,14 +272,23 @@ async function start(){
   var fm=c.scanner==='face';
   el.querySelector('#fpkSub').innerHTML=fm?'Look at the camera and follow the instructions · కెమెరా వైపు చూసి సూచనలు పాటించండి':'Put your <b>right thumb</b> on the scanner, then tap the circle · కుడి బొటనవేలు స్కానర్ మీద ఉంచి, వృత్తాన్ని నొక్కండి';
   el.querySelector('#fpkNote').textContent='One token per person per day. '+(fm?'Your face is turned into a number pattern (no photo is kept)':'Your fingerprint is kept')+' only on this clinic device, to recognise you on your next visit. It is not shared or used for anything else. Prefer not to? Please ask at reception.';
+  el.classList.toggle('win',win);el.querySelector('#fpkH').textContent=win?'🙂 Face registration · ముఖ నమోదు':((S.cfg&&S.cfg.name)||'Clinic');
   el.classList.add('on');document.body.classList.add('fpk-on');pad.className='pad';pad.textContent=fm?'🙂':'👆';
   setMsg(fm?'Starting camera…':'Connecting to scanner…');
   try{setMsg(E(await DRV[c.scanner].info(c)));idle()}catch(e){setMsg('⚠️ '+E(e.message)+'<br><small style="font-weight:400;opacity:.8">Admin: check the kiosk setup</small>')}
+  if(win)return;
   log('Fingerprint kiosk started ('+c.scanner+')');
   try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}
   if(window.Kiosk&&Kiosk.on&&Kiosk.on())try{Kiosk.full()}catch(e){}
 }
+function closeWin(){if(!win||!el)return;capGen++;camOff();clearTimeout(resetT);busy=false;el.classList.remove('on','win');document.body.classList.remove('fpk-on');win=false}
+async function byHand(){ // emergency: no face (camera broken)
+  if(!winOrig)return;
+  if(only()&&ROLE!=='adm'){if(!(await adminOk('Tokens are given only after face registration. Emergency only (camera not working): to make a token by hand,')))return;}
+  allow=true;try{return await winOrig.apply(A,[])}finally{allow=false}
+}
 async function leave(){
+  if(win)return closeWin();
   if(ROLE!=='adm'){
     var r=await Swal.fire({title:'Close the token kiosk?',html:'<input id="fpkPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',showCancelButton:true,confirmButtonText:'Close',
       preConfirm:function(){return (document.getElementById('fpkPin')||{}).value||''}});
@@ -313,7 +326,7 @@ async function scan(){
         (have.status==='Completed'?'<small>Already seen by the doctor today</small>':now?'<b style="color:#4ade80">Your turn now: please go in · లోపలికి వెళ్ళండి</b>':'<small>Only this token is yours. One token per person per day.</small>'));
       log('Fingerprint check: '+have.tokenNo+(now?' (now serving, verified)':' (no new token given)'));
       try{save()}catch(e){}
-      later(8000);return;
+      later(8000,1);return;
     }
     return issue(c,rec,null);
   }
@@ -329,7 +342,7 @@ async function scan(){
   }
   if(who.phone){var dup=(S.q||[]).find(function(p){return p.phone===who.phone&&p.scanDate===td()&&p.status!=='No-Show'});
     if(dup){pad.className='pad bad';icon('✋');setMsg('This mobile number already has token<div class="tok">'+E(dup.tokenNo)+'</div><small>One token per person per day. Please ask at reception.</small>');
-      log('Fingerprint kiosk: refused 2nd token for same mobile ('+dup.tokenNo+')');later(8000);return}}
+      log('Fingerprint kiosk: refused 2nd token for same mobile ('+dup.tokenNo+')');later(8000,1);return}}
   rec={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^A-Za-z0-9_.-]/g,''),k:kind(c),t:tpl,name:who.name,phone:who.phone,at:Date.now()};
   DB.push(rec);
   issue(c,rec,true);
@@ -348,7 +361,7 @@ async function issue(c,rec,isNew){
     pad.className='pad ok';icon('✅');
     setMsg((isNew?'Welcome':'Welcome back')+(rec.name?', '+E(rec.name):'')+'! Your token<div class="tok">'+E(t.tokenNo)+'</div><small>'+(vt==='2nd'?'Review visit':'')+'</small>');
     if(c.print){try{A.card(t,c.style||S.cfg.cardStyle)}catch(e){console.warn(e)}}
-    later(9000);
+    later(9000,1);
   }catch(e){
     console.warn('fpk issue',e);
     if(isNew)DB=DB.filter(function(x){return x!==rec});
@@ -456,7 +469,13 @@ function wrap(){
     if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
     return t;
   };
+  winOrig=walkin;
   A.walkin=async function(){
+    var c=cfg();
+    if(c.on&&c.scanner==='face'){ // this device registers faces: ➕ Register opens the face window
+      if(el&&el.classList.contains('on'))return;
+      return start({win:true});
+    }
     if(!only()||ROLE==='adm')return walkin.apply(A,arguments);
     if(!(await adminOk('Tokens are given only after the patient registers their face at the kiosk. Emergency only (kiosk camera not working): to make a token by hand,')))return;
     allow=true;try{return await walkin.apply(A,arguments)}finally{allow=false}
