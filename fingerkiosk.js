@@ -376,7 +376,7 @@ async function setup(){
       '<button type="button" id="fkIT" class="swal2-confirm swal2-styled" style="background:#475569;margin:.2rem 0">Test infrared camera</button><p id="fkIR" class="m" style="font-size:.8rem"></p></div>'+
       '<label><input type="checkbox" id="fkA" style="width:auto"'+(c.ask?' checked':'')+'> Ask new patients for name and mobile (optional for them)</label><br>'+
       '<label><input type="checkbox" id="fkP" style="width:auto"'+(c.print?' checked':'')+'> Print the token card</label><br>'+
-      '<label><input type="checkbox" id="fkO" style="width:auto"'+(only()?' checked':'')+'> <b>Kiosk tokens only</b> (whole clinic, all devices): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
+      '<label><input type="checkbox" id="fkO" style="width:auto"'+((only()||!c.on)?' checked':'')+'> <b>Tokens ONLY by face registration</b> (whole clinic, all devices; turns on with the kiosk): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
       '<p class="m" style="margin:.5rem 0 0"><b>Stopping resold tokens:</b> turn on Kiosk tokens only, keep the Admin PIN with the doctor, and check <b>🛡 Today\'s token audit</b> daily.</p>'+
       '<details style="margin-top:.6rem"><summary><b>Face mode</b></summary><p>Works on the reception phone, tablet or a laptop webcam. The patient looks at the camera and does two random actions it asks for (blink, turn head, nod, open mouth). A photo or a recorded video cannot follow random instructions, and an anti-spoof check rejects photos and phone screens.</p><p><b>Mounting (matters as much as the software):</b> fix the tablet/phone on a stand at face height (about 1.5 m), in front of a plain wall, with light falling on the face from the front. Not facing a window. Do not let staff hold the device.</p><p>The first start downloads the face module (about 15 MB) once.</p></details>'+
       '<details><summary><b>Level 2: infrared camera</b></summary><p>A Windows Hello webcam has a second, infrared camera. Phone and monitor screens show nothing in infrared, so screen replays are refused. Plug it into the reception Windows PC, then pick its "IR" camera above and tap <b>Test infrared camera</b>. If the IR picture is missing or black, this browser cannot use it: try Firefox, or return the camera.</p></details>'+
@@ -414,7 +414,8 @@ async function setup(){
     return;
   }
   if(!r.isConfirmed)return;
-  var wasOnly=only();S.fpOnly=!!r.value.only;delete r.value.only;if(wasOnly!==S.fpOnly){S.rxMetaAt=Date.now();log('Fingerprint-only tokens turned '+(S.fpOnly?'ON':'OFF')+' (Admin)');try{commit()}catch(e){}try{CloudSync.metaPut&&CloudSync.metaPut()}catch(e){}}
+  if(r.value.on&&!c.on&&r.value.scanner==='face')r.value.only=true; // switching the face kiosk on = face-only tokens
+  var wasOnly=only();S.fpOnly=!!r.value.only;delete r.value.only;if(wasOnly!==S.fpOnly){S.rxMetaAt=Date.now();log('Face-registration-only tokens turned '+(S.fpOnly?'ON':'OFF')+' (Admin)');try{commit()}catch(e){}try{CloudSync.metaPut&&CloudSync.metaPut()}catch(e){}}
   if((c.live!==false)!==r.value.live)log('⚠️ Face liveness checks turned '+(r.value.live?'ON':'OFF')+' (Admin)');
   camOff();if((c.ir||'')!==(r.value.ir||''))log('Face kiosk infrared camera '+(r.value.ir?'set':'removed')+' (Admin)');
   if(!!c.on!==!!r.value.on)log('Token kiosk '+(r.value.on?'switched ON':'switched OFF')+' on this device (Admin)');
@@ -432,7 +433,7 @@ async function forget(qid){ // remove one patient's fingerprint (by queue entry)
 var allow=false,wrapped=false;
 function only(){return !!(typeof S!=='undefined'&&S.fpOnly)}
 async function adminOk(why){
-  var r=await Swal.fire({title:'Kiosk tokens only',html:'<p class="m" style="font-size:.85rem">'+E(why)+' Enter the <b>Admin PIN</b>.</p><input id="fpkAp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',
+  var r=await Swal.fire({title:'Tokens only by face registration',html:'<p class="m" style="font-size:.85rem">'+E(why)+' Enter the <b>Admin PIN</b>.</p><input id="fpkAp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',
     showCancelButton:true,confirmButtonText:'OK',preConfirm:function(){return (document.getElementById('fpkAp')||{}).value||''}});
   if(!r.isConfirmed)return false;
   var ok=false;try{ok=await chk('pin',String(r.value))}catch(e){}
@@ -447,7 +448,7 @@ function wrap(){
     o.by=(typeof ROLE!=='undefined'&&ROLE)||'?';
     if(o.source!=='finger'&&only()&&ROLE!=='adm'&&!allow){
       log('⚠️ BLOCKED hand-made token '+(o.tokenNo||'')+' ('+o.by+' login, source '+(o.source||'?')+')');try{save()}catch(e){}
-      tst('Tokens come only from the token kiosk','error');
+      tst('Tokens are given only after face registration at the kiosk','error');
       throw new Error('Fingerprint tokens only');
     }
     if(o.source!=='finger')o.hm=allow?'pin':'1';
@@ -457,7 +458,7 @@ function wrap(){
   };
   A.walkin=async function(){
     if(!only()||ROLE==='adm')return walkin.apply(A,arguments);
-    if(!(await adminOk('Tokens are given by the token kiosk. To make one by hand,')))return;
+    if(!(await adminOk('Tokens are given only after the patient registers their face at the kiosk. Emergency only (kiosk camera not working): to make a token by hand,')))return;
     allow=true;try{return await walkin.apply(A,arguments)}finally{allow=false}
   };
   A.scan=async function(raw,src){
@@ -465,7 +466,7 @@ function wrap(){
     if(only()&&ROLE!=='adm'&&raw&&!/^SCC[01]\./.test(String(raw).trim())){
       var a=String(qrRead(raw)).trim().split('|')[0].replace(/\D/g,''),tk=a?pad3(+a):'';
       if(tk&&!S.q.some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){
-        if(!(await adminOk('Token '+tk+' is not in today\'s list. Registering a card by hand')))return;
+        if(!(await adminOk('Token '+tk+' is not in today\'s list. Tokens are given only after face registration. Emergency only: to register this card by hand,')))return;
         allow=true;try{return await scanF.apply(A,arguments)}finally{allow=false}
       }
     }
