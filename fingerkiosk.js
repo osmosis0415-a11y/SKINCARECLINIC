@@ -411,6 +411,8 @@ function repeatVisit(c,rec,tpl,have){
   clearTimeout(resetT);resetT=setTimeout(closeWin,12000);
 }
 function pad3(n){return 'OPD-'+String(n).padStart(3,'0')}
+function tnum(p){return +String(p.tokenNo||'').replace(/\D/g,'')||0}
+function tses(p){return (String(p.tokenNo||'').match(/^([A-Z])-\d/)||[])[1]||''}
 
 /* ---------- setup (Admin) ---------- */
 async function setup(){
@@ -534,11 +536,11 @@ function wrap(){
       var key=String(raw).trim();if(cardBusy||(key===lastCard&&Date.now()-lastCardAt<6000))return;
       lastCard=key;lastCardAt=Date.now();cardBusy=true;
       try{
-      var pt=String(qrRead(raw)).trim().split('|'),dg=(pt[0]||'').replace(/\D/g,''),tk=dg?pad3(+dg):'',cd=pt[1]||'',bid=String(pt[2]||'').toUpperCase();
+      var pt=String(qrRead(raw)).trim().split('|'),dg=(pt[0]||'').replace(/\D/g,''),sl=(String(pt[0]||'').trim().toUpperCase().match(/^([A-Z])-\d+$/)||[])[1]||'',tk=dg?(sl?sl+'-'+String(+dg).padStart(3,'0'):pad3(+dg)):'',cd=pt[1]||'',bid=String(pt[2]||'').toUpperCase();
       if(tk&&!(S.q||[]).some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){ // a new card, not a token already in today's list
-        curCard=(bid||('D'+(cd||td())))+':'+(+dg);
+        curCard=(bid||('D'+(cd||td())))+':'+sl+(+dg);
         var used=(S.usedCards||{})[curCard];
-        var why=used?'this card was already used for '+used.t+' on '+used.d+' (no double entry)':cardProblem(+dg,cd,bid,src);
+        var why=used?'this card was already used for '+used.t+' on '+used.d+' (no double entry)':cardProblem(+dg,cd,bid,src,sl);
         if(why){
           log('🚫 Card refused '+tk+': '+why);try{save()}catch(e){}
           if(!(await adminOk('Card '+tk+' cannot be used: '+why+'.','🚫 Card not valid')))return;
@@ -555,10 +557,10 @@ function wrap(){
 /* ---------- today's token audit ---------- */
 async function audit(){
   if(ROLE!=='doc'&&ROLE!=='adm')return tst('Doctor or Admin only','warning');
-  var d=td(),q=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d}).sort(function(a,b){return (+a.tokenNo.slice(4))-(+b.tokenNo.slice(4))});
-  var n=function(p){return +String(p.tokenNo).slice(4)};
+  var d=td(),q=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d}).sort(function(a,b){return tses(a)<tses(b)?-1:tses(a)>tses(b)?1:tnum(a)-tnum(b)});
+  var n=function(p){return tnum(p)};
   var bt=(S.batches||[]).filter(function(b){return b.date===d||dk(new Date(b.at))===d});
-  var used=q.filter(function(p){return p.card}),inB=function(p){var k=n(p);return bt.some(function(b){return k>=b.from&&k<=b.to})};
+  var used=q.filter(function(p){return p.card}),inB=function(p){var k=n(p),z=tses(p);return bt.some(function(b){return (b.ses||'')===z&&k>=b.from&&k<=b.to})};
   var printed=bt.reduce(function(a,b){return a+(+b.n||0)},0),usedIn=used.filter(inB).length,outB=used.filter(function(p){return !inB(p)});
   var hand=q.filter(function(p){return p.source!=='finger'&&!p.card}),rep=q.filter(function(p){return p.rep}),dup=q.filter(function(p){return p.dupOf});
   var seen=q.filter(function(p){return p.calledAtTimestamp});
@@ -570,7 +572,7 @@ async function audit(){
   var li=function(a,f){return a.length?'<ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">'+a.map(function(p){return '<li>'+f(p)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0 .6rem">None ✅</p>'};
   Swal.fire({title:'🛡 Today\'s token audit',width:600,html:'<div style="text-align:left;font-size:.85rem">'+
     '<p><b>'+q.length+'</b> tokens · <b>'+(q.length-hand.length)+'</b> by fingerprint · <b>'+hand.length+'</b> hand-made · kiosk-only rule: <b>'+(only()?'ON':'OFF')+'</b></p>'+
-    '<b>A4 batch cards</b><p class="m" style="margin:.2rem 0 .3rem">Printed for today: <b>'+printed+'</b>'+(bt.length?' ('+bt.map(function(b){return pad3(b.from)+'–'+pad3(b.to)+' by '+E(b.by||'?')+' at '+ft(b.at)}).join('; ')+')':'')+' · registered: <b>'+usedIn+'</b> · not used: <b>'+Math.max(0,printed-usedIn)+'</b></p>'+
+    '<b>A4 batch cards</b><p class="m" style="margin:.2rem 0 .3rem">Printed for today: <b>'+printed+'</b>'+(bt.length?' ('+bt.map(function(b){var c=function(k){return b.ses?b.ses+'-'+String(k).padStart(3,'0'):pad3(k)};return (b.sesName?E(b.sesName)+' ':'')+c(b.from)+'–'+c(b.to)+' by '+E(b.by||'?')+' at '+ft(b.at)}).join('; ')+')':'')+' · registered: <b>'+usedIn+'</b> · not used: <b>'+Math.max(0,printed-usedIn)+'</b></p>'+
     (outB.length?'<p class="m" style="margin:0 0 .6rem;color:#991b1b">⚠️ Card tokens not from any batch printed today: '+outB.map(function(p){return E(p.tokenNo)}).join(', ')+'</p>':'')+
     '<b style="color:#991b1b">2nd visit the same day</b>'+li(rep,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · first token '+E(p.rep)+(p.source==='finger'?' · Admin PIN used on '+E(p.repBy||'?')+' login':' · hand-made by '+E(p.repBy||'?'))})+
     '<b style="color:#991b1b">Possible same person (face looks like another token today)</b>'+li(dup,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' ≈ '+E(p.dupOf)})+
@@ -582,12 +584,12 @@ async function audit(){
 
 // printed A4 cards work only if their batch (ID inside the QR) was printed today, after the last reset/delete
 var cardBusy=false,lastCard='',lastCardAt=0,curCard='';
-function cardProblem(num,cd,bid,src){
-  var d=td(),vb=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d});
+function cardProblem(num,cd,bid,src,sl){
+  sl=sl||'';var d=td(),vb=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d&&(b.ses||'')===sl});
   if(cd&&cd!==d)return 'it is dated '+cd+', not today (old card)';
   if(bid){
     var b=vb.find(function(x){return String(x.id).toUpperCase()===bid});
-    if(!b)return 'its batch '+bid+' is not valid any more (cancelled by a reset/delete, or not printed today)';
+    if(!b)return 'its batch '+bid+' is not valid any more (cancelled by a reset/delete, not printed today, or wrong session)';
     if(num<b.from||num>b.to)return 'this number is not part of its batch';
     return '';
   }
@@ -606,9 +608,10 @@ function cardCount(){
   if(!window.SCC_READY){box.style.display='none';return}
   var d=td(),bt=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d});
   if(!bt.length){box.style.display='none';return}
-  var given=bt.reduce(function(a,b){return a+(+b.n||0)},0),inB=function(p){var k=+String(p.tokenNo).slice(4);return bt.some(function(b){return k>=b.from&&k<=b.to})};
-  var entered=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d&&p.card&&inB(p)}).length;
-  var h='🧾 Cards today: <b>'+given+'</b> given · <b>'+entered+'</b> entered · <b>'+Math.max(0,given-entered)+'</b> not yet';
+  var all=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d&&p.card}),grp={};
+  bt.forEach(function(b){var k=b.ses||'';(grp[k]=grp[k]||{n:b.sesName||'General',g:0,e:0}).g+=(+b.n||0)});
+  all.forEach(function(p){var z=tses(p),k=tnum(p);if(grp[z]&&bt.some(function(b){return (b.ses||'')===z&&k>=b.from&&k<=b.to}))grp[z].e++});
+  var h='🧾 Cards today: '+Object.keys(grp).map(function(k){var x=grp[k];return '<span style="white-space:nowrap">'+E(x.n)+' <b>'+x.e+'</b>/'+x.g+'</span>'}).join(' · ')+'<br><small style="font-weight:600">entered / given</small>';
   if(box.innerHTML!==h)box.innerHTML=h;box.style.display='';
 }
 setInterval(cardCount,2000);

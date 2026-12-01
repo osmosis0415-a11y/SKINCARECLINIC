@@ -127,6 +127,7 @@ nav button.on{color:#2563eb}nav button svg{width:1.625rem;height:1.625rem}nav bu
 }
 .tk .q{display:flex;justify-content:center;align-items:center}
 .tk .q img,.tk .q canvas{width:18.5mm!important;height:18.5mm!important}
+.tk-ses{background:#0f172a;color:#fff}
 .tk-vbadge{display:inline-block;font-size:0.5rem;font-weight:900;padding:1px 0.3125rem;border-radius:0.25rem;text-transform:uppercase;letter-spacing:.04em;margin-left:0.25rem;vertical-align:middle}
 .tk-v1{background:#e0f2fe;color:#0369a1;border:1px solid #0284c7}
 .tk-v2{background:#d1fae5;color:#047857;border:1px solid #059669}
@@ -565,11 +566,13 @@ function designOptionsHTML(selected){
   return activeDesignKeys().map(k=>`<option value="${k}" ${k===cur?'selected':''}>${DESIGN_META[k].name}</option>`).join('');
 }
 
+const SES_DEF=[{k:'M',n:'Morning',f:1,t:80,tm:'9:30 AM to 2:00 PM'},{k:'A',n:'Afternoon',f:1,t:60,tm:'4:30 PM to 8:00 PM'},{k:'N',n:'Night',f:61,t:90,tm:'Reporting 8:00 PM'}];
+function sessions(){return Array.isArray(S.cfg.sessions)&&S.cfg.sessions.length?S.cfg.sessions:SES_DEF}
 function slipHTML(num,dtStr,qrAttr,ptName,styleOverride,isSingle,visitType,optsOverride){
   const st=styleOverride||S.cfg.cardStyle||'classic';
   const o={...DEFAULT_OPTS,...(S.cfg.tkOpts||{}),...(optsOverride||{})};
   const win=S.cfg.win||10;
-  const tm=esc(S.cfg.timings||'9:30 AM to 2:00 PM');
+  const tm=esc(o.sesTime||S.cfg.timings||'9:30 AM to 2:00 PM');
   const cln=esc(S.cfg.name||'SKIN CARE CLINIC').toUpperCase();
   const teHd=esc(S.cfg.teHeader||'డా. డి. శ్రీనివాస్ — స్కిన్ కేర్ క్లినిక్');
   const ph=esc(S.cfg.phone||'');
@@ -578,7 +581,7 @@ function slipHTML(num,dtStr,qrAttr,ptName,styleOverride,isSingle,visitType,optsO
   const lt=esc(S.cfg.lateText||'ఆలస్యంగా వచ్చిన వారిని 3 నుండి 18 నంబర్ల తర్వాత చూడబడును.');
   const sAttr=isSingle?'style="margin:10mm auto"':'';
   const pTag=ptName?`<small style="font-size:0.5rem;font-weight:700;display:block;max-width:32mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ptName)}</small>`:'';
-  const vBadge=(o.showVisitBadge&&visitType)?`<span class="tk-vbadge ${visitType==='2nd'?'tk-v2':'tk-v1'}">${visitType} VISIT</span>`:'';
+  const vBadge=(o.sesName?`<span class="tk-vbadge tk-ses">${esc(String(o.sesName).toUpperCase())}</span>`:'')+((o.showVisitBadge&&visitType)?`<span class="tk-vbadge ${visitType==='2nd'?'tk-v2':'tk-v1'}">${visitType} VISIT</span>`:'');
   const vAcc=(o.showVisitBadge&&visitType)?(visitType==='2nd'?'v-acc-2':'v-acc-1'):'';
   const qrBox=o.showQR?`<div class="q" ${qrAttr}></div>`:'';
   const teHdRow=o.showTeHeader?`<div class="tk-te-hd">${teHd}</div>`:'';
@@ -659,7 +662,7 @@ function slipHTML(num,dtStr,qrAttr,ptName,styleOverride,isSingle,visitType,optsO
       ${vBadge}
       ${ptName?`<div style="font-size:0.65625rem;font-weight:800">${esc(ptName)}</div>`:''}
       ${qrBox}
-      <div class="th-row"><span>DATE: ${dtStr}</span><span>OPD-${String(num).padStart(3,'0')}</span></div>
+      <div class="th-row"><span>DATE: ${dtStr}</span><span>${/^[A-Z]-/.test(String(num))?String(num):'OPD-'+String(num).padStart(3,'0')}</span></div>
       <div class="th-ft">
         ${o.showApptTime?`<b>Appt: ${tm}</b><br>`:''}
         ${o.showWaitTime?`${wt}<br>`:''}
@@ -1163,7 +1166,7 @@ async fresh(){
 dayRoll(){if(!window.SCC_READY||(S.vault&&!CR.key))return false;const td=today(),old=S.q.filter(p=>p.scanDate&&p.scanDate<td);if(!old.length)return false;
   const sk=window.CloudSync&&CloudSync.skew?CloudSync.skew():0;if(Math.abs(sk)>30*60000){if(!A._skewWarned){A._skewWarned=1;Swal.fire({icon:'warning',title:'Phone clock is wrong',text:'This phone\'s date/time differs from the internet time by '+Math.round(Math.abs(sk)/60000)+' minutes. Fix it in the phone settings (set automatic date & time), otherwise dates on tokens and prescriptions will be wrong.'})}return false}
   A.archiveGone(old);S.q=S.q.filter(p=>!(p.scanDate&&p.scanDate<td));if(S.act&&!S.q.some(p=>p.id===S.act))S.act=null;
-  S.ctr=Math.max(0,...S.q.map(p=>+String(p.tokenNo).slice(4)||0))+1;const days=[...new Set(old.map(p=>p.scanDate))].sort();
+  S.ctr=Math.max(0,...S.q.map(p=>/^OPD-/.test(p.tokenNo)?+String(p.tokenNo).slice(4)||0:0))+1;const days=[...new Set(old.map(p=>p.scanDate))].sort();
   S.unclosed=[...new Set([...(S.unclosed||[]),...days])].slice(-31);UNDO=[];L('🌙 Day not closed: '+days.map(fd).join(', ')+'. '+old.length+' token(s) moved to past days automatically');commit();return true},
 archiveGone(list){const ids=new Set(S.arch.map(x=>x.id));let n=0;(list||[]).forEach(p=>{if(p&&p.id&&!ids.has(p.id)){S.arch.push(p);ids.add(p.id);n++}});return n},
 unclosedNote(){if(ROLE!=='adm'||!(S.unclosed||[]).length||A._ucShown)return;A._ucShown=1;
@@ -1233,7 +1236,7 @@ async scan(raw,src){
   raw=qrRead(raw);
   const[a,b]=String(raw).trim().split('|'),dg=a.replace(/\D/g,'');
   if(!dg)return toast('Invalid token','error');
-  const tk=pad(+dg),td=today(),cd=/^\d{4}-\d{2}-\d{2}$/.test(b||'')?b:td;
+  const sl=(String(a).trim().toUpperCase().match(/^([A-Z])-\d+$/)||[])[1],tk=sl?sl+'-'+String(+dg).padStart(3,'0'):pad(+dg),td=today(),cd=/^\d{4}-\d{2}-\d{2}$/.test(b||'')?b:td;
   const d=S.q.find(p=>p.tokenNo===tk&&p.scanDate===td);
   if(d&&(ROLE==='doc'||(ROLE==='adm'&&A.dev()==='doc')))return A.docScan(d);
   if(d)return toast(tk+' already registered ('+d.status+')','warning');
@@ -1391,7 +1394,13 @@ async batch(){
   const o={...DEFAULT_OPTS,...(S.cfg.tkOpts||{})};
   const r=await Swal.fire({
     title:'Print A4 Batch Cards',
-    html:`<label class="m">Token Design Style</label>
+    html:`<label class="m">Session</label>
+          <select id="bses" class="swal2-select" style="width:100%;margin:0.25rem 0 0.5rem" onchange="A.sesPick(this.value)">
+            <option value="">General (OPD-###)</option>
+            ${sessions().map(x=>`<option value="${esc(x.k)}">${esc(x.n)} · ${esc(x.k)}-${x.f} to ${esc(x.k)}-${x.t} · ${esc(x.tm)}</option>`).join('')}
+          </select>
+          ${ROLE==='adm'?'<button type="button" class="m" style="background:none;border:0;color:#0369a1;font-size:.75rem;padding:0;min-height:0;margin:-.3rem 0 .4rem;text-decoration:underline" onclick="A.sesEdit()">⚙ Edit sessions</button>':''}
+          <label class="m">Token Design Style</label>
           <select id="bstyle" class="swal2-select" style="width:100%;margin:0.25rem 0 0.5rem">
             ${Object.entries(DESIGN_META).map(([k,m])=>`<option value="${k}" ${k===(S.cfg.cardStyle||'classic')?'selected':''}>${m.name}</option>`).join('')}
           </select>
@@ -1414,6 +1423,7 @@ async batch(){
     showCancelButton:true,
     confirmButtonText:'🖨 Print Batch',
     preConfirm:()=>({
+      ses:$('bses').value,
       st:$('bstyle').value,
       c:+$('bc').value||64,
       s:+$('bs').value||1,
@@ -1431,18 +1441,19 @@ async batch(){
     })
   });
   if(!r.isConfirmed)return;
-  const{st,c:n,s,d,vb,bOpts}=r.value,meta=DESIGN_META[st]||DESIGN_META.classic,per=meta.perPage,dtStr=fd(d).toUpperCase();
+  const{ses,st,c:n,s,d,vb,bOpts}=r.value,SX=ses?sessions().find(x=>x.k===ses):null;if(SX){bOpts.sesName=SX.n;bOpts.sesTime=SX.tm;bOpts.showApptTime=true}
+  const code=k=>SX?SX.k+'-'+String(k).padStart(3,'0'):pad(k),meta=DESIGN_META[st]||DESIGN_META.classic,per=meta.perPage,dtStr=fd(d).toUpperCase();
   S.cfg.cardStyle=st;
   S.cfg.tkOpts={...S.cfg.tkOpts,...bOpts};
   let bid;do{bid=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}while((S.batches||[]).some(b=>b.id===bid)); // 5-char batch ID in every card's QR (keeps the QR as easy to scan as before); old/reset batches stop working
-  (S.batches=S.batches||[]).push({id:bid,at:Date.now(),from:s,to:s+n-1,n,date:d,by:ROLE});S.batches=S.batches.filter(b=>Date.now()-b.at<7*864e5).slice(-200);S.rxMetaAt=Date.now();
-  L('Printed A4 batch '+bid+': '+pad(s)+' to '+pad(s+n-1)+' ('+n+' cards, dated '+d+')');try{window.CloudSync&&CloudSync.metaPut&&setTimeout(()=>CloudSync.metaPut(),500)}catch(e){}
+  (S.batches=S.batches||[]).push({id:bid,at:Date.now(),from:s,to:s+n-1,n,date:d,by:ROLE,ses:SX?SX.k:'',sesName:SX?SX.n:''});S.batches=S.batches.filter(b=>Date.now()-b.at<7*864e5).slice(-200);S.rxMetaAt=Date.now();
+  L('Printed A4 batch '+bid+(SX?' ('+SX.n+')':'')+': '+code(s)+' to '+code(s+n-1)+' ('+n+' cards, dated '+d+')');try{window.CloudSync&&CloudSync.metaPut&&setTimeout(()=>CloudSync.metaPut(),500)}catch(e){}
   commit();
   let h='';
   for(let i=0;i<n;i+=per){
     h+=`<div class="pg ${meta.pgClass}">`;
     for(let j=i;j<Math.min(n,i+per);j++){
-      const tkCode=pad(s+j),num=s+j;
+      const tkCode=code(s+j),num=SX?SX.k+'-'+(s+j):s+j;
       h+=slipHTML(num,dtStr,`data-t="${tkCode}"`,undefined,st,false,vb,bOpts);
     }
     h+='</div>';
@@ -1452,8 +1463,17 @@ async batch(){
       document.querySelectorAll('#pb .q').forEach(e=>new QRCode(e,qrOpt(e.dataset.t,d,meta.qrSize,bid)));
     }
   });
-  toast(`${n} cards (${meta.short}) for ${fd(d)}`);
+  toast(`${n} ${SX?SX.n+' ':''}cards (${meta.short}) for ${fd(d)}`);
 },
+sesPick(k){const x=sessions().find(y=>y.k===k);if(!x)return;$('bs').value=x.f;$('bc').value=x.t-x.f+1},
+async sesEdit(){
+  if(ROLE!=='adm')return toast('Admin only','warning');
+  const L0=sessions(),row=(x,i)=>`<div style="display:grid;grid-template-columns:2.6rem 1fr 3.4rem 3.4rem;gap:.3rem;margin:.25rem 0"><input id="sxk${i}" maxlength="1" value="${esc(x.k||'')}" placeholder="M" style="text-transform:uppercase;text-align:center"><input id="sxn${i}" value="${esc(x.n||'')}" placeholder="Name"><input id="sxf${i}" type="number" value="${x.f||''}" placeholder="From"><input id="sxt${i}" type="number" value="${x.t||''}" placeholder="To"></div><input id="sxm${i}" value="${esc(x.tm||'')}" placeholder="Time printed on card" style="width:100%;margin-bottom:.4rem">`;
+  const rows=L0.concat([{},{}]);
+  const r=await Swal.fire({title:'Token sessions',width:520,html:'<p class="m" style="font-size:.8rem;text-align:left">Letter · Name · From · To, then the time printed on the card. Leave a row empty to remove it. Letters must be different (not O).</p>'+rows.map(row).join(''),showCancelButton:true,confirmButtonText:'Save',
+    preConfirm:()=>{const out=[],seen=new Set();for(let i=0;i<rows.length;i++){const k=($('sxk'+i).value||'').trim().toUpperCase(),nm=($('sxn'+i).value||'').trim();if(!k&&!nm)continue;const f=+$('sxf'+i).value,t=+$('sxt'+i).value;
+      if(!/^[A-NP-Z]$/.test(k)||!nm||!(f>=1)||!(t>=f)||seen.has(k)){Swal.showValidationMessage('Row '+(i+1)+': need a letter (not O), a name, and From ≤ To; letters must differ');return false}seen.add(k);out.push({k,n:nm.slice(0,20),f,t,tm:($('sxm'+i).value||'').trim().slice(0,40)})}return out}});
+  if(!r.isConfirmed)return;S.cfg.sessions=r.value;L('Token sessions updated: '+r.value.map(x=>x.n+' '+x.k+'-'+x.f+'..'+x.t).join(', '));commit();toast('Sessions saved');A.batch()},
 async resolve(){
   const a=S.q.find(p=>p.id===S.act);
   if(!a)return true;
