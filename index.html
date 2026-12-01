@@ -1434,7 +1434,7 @@ async batch(){
   const{st,c:n,s,d,vb,bOpts}=r.value,meta=DESIGN_META[st]||DESIGN_META.classic,per=meta.perPage,dtStr=fd(d).toUpperCase();
   S.cfg.cardStyle=st;
   S.cfg.tkOpts={...S.cfg.tkOpts,...bOpts};
-  const bid=(Date.now().toString(36)+Math.random().toString(36).slice(2,5)).toUpperCase(); // batch ID inside every card's QR: old/reset batches stop working
+  let bid;do{bid=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}while((S.batches||[]).some(b=>b.id===bid)); // 5-char batch ID in every card's QR (keeps the QR as easy to scan as before); old/reset batches stop working
   (S.batches=S.batches||[]).push({id:bid,at:Date.now(),from:s,to:s+n-1,n,date:d,by:ROLE});S.batches=S.batches.filter(b=>Date.now()-b.at<7*864e5).slice(-200);S.rxMetaAt=Date.now();
   L('Printed A4 batch '+bid+': '+pad(s)+' to '+pad(s+n-1)+' ('+n+' cards, dated '+d+')');try{window.CloudSync&&CloudSync.metaPut&&setTimeout(()=>CloudSync.metaPut(),500)}catch(e){}
   commit();

@@ -598,6 +598,21 @@ function cardProblem(num,cd,bid,src){
   return 'it was printed before batch IDs were added and the data was reset/deleted since (please reprint cards)';
 }
 
+/* ---------- reception: cards given vs entered today ---------- */
+function cardCount(){
+  var box=document.getElementById('fpkCards'),g=document.querySelector('#rec .qa.b2');
+  if(!g)return;
+  if(!box){box=document.createElement('div');box.id='fpkCards';box.style.cssText='margin:.4rem 0;padding:.45rem .7rem;border-radius:.7rem;background:#ecfeff;color:#155e75;font-size:.85rem;font-weight:700;text-align:center';g.parentNode.parentNode.insertBefore(box,g.parentNode.nextSibling)}
+  if(!window.SCC_READY){box.style.display='none';return}
+  var d=td(),bt=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d});
+  if(!bt.length){box.style.display='none';return}
+  var given=bt.reduce(function(a,b){return a+(+b.n||0)},0),inB=function(p){var k=+String(p.tokenNo).slice(4);return bt.some(function(b){return k>=b.from&&k<=b.to})};
+  var entered=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d&&p.card&&inB(p)}).length;
+  var h='🧾 Cards today: <b>'+given+'</b> given · <b>'+entered+'</b> entered · <b>'+Math.max(0,given-entered)+'</b> not yet';
+  if(box.innerHTML!==h)box.innerHTML=h;box.style.display='';
+}
+setInterval(cardCount,2000);
+
 /* ---------- buttons ---------- */
 function addButtons(){
   // face recognition lives inside Register Walk-in only (no full-screen kiosk button)
