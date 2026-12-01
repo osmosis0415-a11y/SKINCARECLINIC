@@ -507,7 +507,7 @@ function wrap(){
       tst('Tokens are given only after face registration on the reception laptop','error');
       throw new Error('Fingerprint tokens only');
     }
-    if(allow==='card'){o.card=1;if(curCard){o.cardKey=curCard}}else if(o.source!=='finger')o.hm=allow?'pin':'1';
+    if(allow==='card'){o.card=1;if(curCard){o.cardKey=curCard;var ck=String(curCard).match(/:([A-Z])(\d+)$/);if(ck&&/^OPD-/.test(String(o.tokenNo||'')))o.tokenNo=ck[1]+'-'+String(+ck[2]).padStart(3,'0')}} // session card keeps its letter even on a half-updated appelse if(o.source!=='finger')o.hm=allow?'pin':'1';
     if(o.source!=='finger'&&o.phone){ // hand-made token for a mobile that already has one today = 2nd time today
       var d0=(S.q||[]).concat(S.arch||[]).find(function(p){return p.phone===o.phone&&p.scanDate===td()&&p.status!=='Cancelled'});
       if(d0&&!o.rep){o.rep=d0.tokenNo;o.repBy=o.by;o.name=(o.name||'')+' (2nd time today)';log('⚠️ 2nd visit SAME DAY (hand-made, same mobile as '+d0.tokenNo+')')}
@@ -689,7 +689,10 @@ function addButtons(){
   document.documentElement.classList.toggle('entry',entryOn());
   if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
 }
-function boot(){addButtons();wrap();try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
+function staleCheck(){ // main page older than this module (half-updated phone): ask to reload
+  if(typeof sessions!=='function'&&!staleCheck.done){staleCheck.done=1;try{Swal.fire({icon:'warning',title:'Please reload the app',html:'This phone has an old copy of the app. Close and open it again (or pull down to refresh) before scanning.',confirmButtonText:'Reload now'}).then(function(r){if(r.isConfirmed)location.reload()})}catch(e){}}
+}
+function boot(){addButtons();wrap();setTimeout(staleCheck,1500);try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('scc-unlocked',function(){DB=null;boot()});
 
