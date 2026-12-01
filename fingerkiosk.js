@@ -623,7 +623,7 @@ function cardCount(){
   if(!bt.length){box.style.display='none';return}
   var all=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d&&p.card}),grp={};
   bt.forEach(function(b){var k=b.ses||'';(grp[k]=grp[k]||{n:b.sesName||'General',g:0,e:0}).g+=(+b.n||0)});
-  all.forEach(function(p){var z=tses(p),k=tnum(p);if(grp[z]&&bt.some(function(b){return (b.ses||'')===z&&k>=b.from&&k<=b.to}))grp[z].e++});
+  var uc=S.usedCards||{};bt.forEach(function(b){var z=b.ses||'';for(var key in uc){if(key.indexOf(b.id+':')===0)grp[z].e++}});
   var h='🧾 Cards today: '+Object.keys(grp).map(function(k){var x=grp[k];return '<span style="white-space:nowrap">'+E(x.n)+' <b>'+x.e+'</b>/'+x.g+'</span>'}).join(' · ')+'<br><small style="font-weight:600">entered / given</small>';
   if(box.innerHTML!==h)box.innerHTML=h;box.style.display='';
 }
@@ -658,7 +658,7 @@ function tokStatus(){
     for(var k=b.from;k<=b.to;k++){
       var code=z?z+'-'+String(k).padStart(3,'0'):pad3(k);
       var p=all.find(function(q){return q.scanDate===b.date&&q.tokenNo===code});
-      var used=uc[b.id+':'+z+k];
+      var used=uc[b.id+':'+z+k]||(z?null:uc[b.id+':'+k]);
       var st=p?(p.status==='Completed'?'c':p.status==='No-Show'||p.status==='Cancelled'?'x':'e'):(used?'e':'w');cnt[st]++;
       cells+='<span title="'+E(code+(p&&p.name?' · '+p.name:'')+(p?' · '+p.status:''))+'" style="display:inline-block;min-width:1.9rem;margin:1px;padding:2px 0;border-radius:4px;text-align:center;font-weight:700;font-size:.72rem;background:'+col[st]+'">'+k+'</span>';
     }
@@ -692,7 +692,13 @@ function addButtons(){
 function staleCheck(){ // main page older than this module (half-updated phone): ask to reload
   if(typeof sessions!=='function'&&!staleCheck.done){staleCheck.done=1;try{Swal.fire({icon:'warning',title:'Please reload the app',html:'This phone has an old copy of the app. Close and open it again (or pull down to refresh) before scanning.',confirmButtonText:'Reload now'}).then(function(r){if(r.isConfirmed)location.reload()})}catch(e){}}
 }
-function boot(){addButtons();wrap();setTimeout(staleCheck,1500);try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
+function repairCodes(){
+  if(!window.SCC_READY)return;var ch=0;
+  [S.q||[],S.arch||[]].forEach(function(l){l.forEach(function(p){var m=String(p.cardKey||'').match(/:([A-Z])(\d+)$/);
+    if(m&&/^OPD-/.test(String(p.tokenNo||''))){var nt=m[1]+'-'+String(+m[2]).padStart(3,'0');if(!(S.q||[]).some(function(x){return x!==p&&x.tokenNo===nt&&x.scanDate===p.scanDate})){try{log('Token code repaired '+p.tokenNo+' → '+nt)}catch(e){}p.tokenNo=nt;ch++}}})});
+  if(ch)try{commit()}catch(e){try{save()}catch(e2){}}
+}
+function boot(){addButtons();wrap();setTimeout(repairCodes,2000);setTimeout(staleCheck,1500);try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('scc-unlocked',function(){DB=null;boot()});
 
