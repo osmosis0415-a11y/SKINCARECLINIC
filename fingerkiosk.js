@@ -107,6 +107,10 @@ var DRV={
    Quality gate: one face, close enough, facing the camera, enough light, steady.
    Level 2 (optional) — infrared camera (Windows Hello webcam): its IR picture must show a face at
      the same time. Phone/monitor screens give no picture in infrared, so screen replays fail. */
+// per-frame work: LIGHT while the patient settles; FULL (face pattern + anti-spoof) only on the frames that count
+var LIGHT={face:{enabled:true,mesh:{enabled:true},iris:{enabled:true},description:{enabled:false},antispoof:{enabled:false},liveness:{enabled:false},emotion:{enabled:false}}};
+var FULL={face:{enabled:true,mesh:{enabled:true},iris:{enabled:true},description:{enabled:true},antispoof:{enabled:true},liveness:{enabled:true},emotion:{enabled:false}}};
+var camT=null;
 var HU=null,cam=null,camV=null,ir=null,irV=null,cv=null;
 var CH=[
   {k:'blink',t:'Blink your eyes 👁 · కళ్ళు ఆర్పండి'},
@@ -122,7 +126,9 @@ function huLoad(){
       filter:{enabled:true,equalization:true},gesture:{enabled:true},body:{enabled:false},hand:{enabled:false},object:{enabled:false},segmentation:{enabled:false},
       face:{enabled:true,detector:{rotation:true,maxDetected:3,minConfidence:0.5,return:false},mesh:{enabled:true},iris:{enabled:true},
         description:{enabled:true},emotion:{enabled:false},antispoof:{enabled:true},liveness:{enabled:true},attention:{enabled:false}}});
-    await h.load();return h;
+    await h.load();
+    try{var cw=document.createElement('canvas');cw.width=cw.height=256;var cx=cw.getContext('2d');cx.fillStyle='#888';cx.fillRect(0,0,256,256);await h.detect(cw,FULL);await h.detect(cw,LIGHT)}catch(e){} // pre-warm: compile the graphics shaders now, not on the first patient
+    return h;
   })();
   HU.catch(function(){HU=null});return HU;
 }
@@ -137,6 +143,7 @@ async function openCam(id,facing){
   return{st:st,v:el2};
 }
 async function camOn(){
+  clearTimeout(camT);
   var c=cfg();
   if(!(cam&&cam.active&&camV)){var o=await openCam(c.cam||'');cam=o.st;camV=o.v}
   if(c.ir&&!(ir&&ir.active&&irV)){try{var q=await openCam(c.ir);ir=q.st;irV=q.v}catch(e){ir=null;irV=null;if(c.irNeed!==false)throw new Error('Infrared camera: '+e.message)}}
@@ -161,8 +168,8 @@ async function faceCapture(){
   var steady=0,embs=[],real=[],liv=[],irHits=0,irTries=0,b0=null,chal=null,ci=0,cs=null,t0=0,phase='look';
   function reset(){steady=0;embs=[];real=[];liv=[];irHits=0;irTries=0;b0=null;chal=null;ci=0;cs=null;phase='look';pad.className='pad'}
   while(true){
-    stop();await sleep(25);
-    var r=await h.detect(v);stop();
+    stop();await sleep(10);
+    var r=await h.detect(v,(phase==='look'&&(steady>=1||ent))?FULL:LIGHT);stop();
     var faces=(r.face||[]).filter(function(f){return (f.score||0)>0.5});
     if(!faces.length){if(phase!=='look'&&Date.now()-t0>3000)reset();if(phase==='look')say('Look at the camera · కెమెరా వైపు చూడండి');continue}
     if(faces.length>1){reset();say('Only one person in front of the camera, please');continue}
@@ -176,15 +183,15 @@ async function faceCapture(){
       if((f.faceScore||f.score||0)<0.7){steady=0;say('Hold still…');continue}
       if(irV&&irTries<40){irTries++;try{var r0=await h.detect(irV);if((r0.face||[]).filter(function(x){return (x.score||0)>0.5}).length===1)irHits++}catch(e){}}
       if(embs.length&&/blink/.test(g))sawBlink=true; // natural blink while standing still
-      if(++steady<2){say('Hold still…');continue}
+      if(++steady<(ent?1:2)){say('Hold still…');continue}
       if(f.embedding&&f.embedding.length){embs.push(Array.from(f.embedding));if(typeof f.real==='number')real.push(f.real);if(typeof f.live==='number')liv.push(f.live)}
       say('Hold still…');
-      if(embs.length>=(ent?2:3)){
+      if(embs.length>=(ent?1:2)){
         b0={yaw:ang.yaw,pitch:ang.pitch};
         if(!live)return mean(embs);
         if(ent&&!strict){verdict();return mean(embs)} // entry check: no instructions, passive anti-spoof only
         if(strict)chal=shuffle(CH).slice(0,2);
-        else{chal=[{k:'blink',t:'Blink once 👁 · ఒకసారి కళ్ళు ఆర్పండి',quiet:2500}];if(sawBlink){verdict();return mean(embs)}} // a natural blink already seen = done
+        else{chal=[{k:'blink',t:'Blink once 👁 · ఒకసారి కళ్ళు ఆర్పండి',quiet:1500}];if(sawBlink){verdict();return mean(embs)}} // a natural blink already seen = done
         ci=0;cs=null;t0=Date.now();phase='chal';pad.className='pad busy';
       }
       continue;
@@ -201,7 +208,8 @@ async function faceCapture(){
     else if(ch.k==='mouth'){var m=g.match(/mouth (\d+)% open/);if(m&&+m[1]>=35)done=true}
     if(!done)continue;
     // same person after the action?
-    if(f.embedding&&sim(Array.from(f.embedding),mean(embs))<0.55){reset();say('Face changed. Let\'s start again');await sleep(900);continue}
+    var rf=await h.detect(v,FULL),ff=(rf.face||[])[0];if(ff&&typeof ff.real==='number')real.push(ff.real);if(ff&&typeof ff.live==='number')liv.push(ff.live);
+    if(!ff||!ff.embedding||sim(Array.from(ff.embedding),mean(embs))<0.55){reset();say('Face changed. Let\'s start again');await sleep(900);continue}
     ci++;cs=null;t0=Date.now();
     if(ci<chal.length){await sleep(250);continue}
     verdict();
@@ -292,7 +300,7 @@ async function start(opt){
   try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}
   if(window.Kiosk&&Kiosk.on&&Kiosk.on())try{Kiosk.full()}catch(e){}
 }
-function closeWin(){if(!win||!el)return;capGen++;camOff();clearTimeout(resetT);busy=false;el.classList.remove('on','win');document.body.classList.remove('fpk-on');win=false;if(mode==='entry'&&qrWas&&document.getElementById('scan').classList.contains('on'))setTimeout(function(){try{A.start()}catch(e){}},300);mode='reg'}
+function closeWin(){if(!win||!el)return;capGen++;clearTimeout(camT);camT=setTimeout(camOff,45000);clearTimeout(resetT);busy=false;el.classList.remove('on','win');document.body.classList.remove('fpk-on');win=false;if(mode==='entry'&&qrWas&&document.getElementById('scan').classList.contains('on'))setTimeout(function(){try{A.start()}catch(e){}},300);mode='reg'}
 async function byHand(){ // emergency: no face (camera broken)
   if(!winOrig)return;
   if(only()&&ROLE!=='adm'){if(!(await adminOk('Tokens are given only after face registration. Emergency only (camera not working): to make a token by hand,')))return;}
