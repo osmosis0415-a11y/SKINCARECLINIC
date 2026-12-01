@@ -646,7 +646,8 @@ function enterNow(p){
 
 /* ---------- 📋 Token status: every printed batch, today and later ---------- */
 function tokStatus(){
-  var d=td(),bt=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date>=d}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ses||'')<(b.ses||'')?-1:(a.ses||'')>(b.ses||'')?1:a.from-b.from});
+  var so=function(z){try{var i=sessions().findIndex(function(x){return x.k===z});return i<0?(z?99:-1):i}catch(e){return 0}};
+  var d=td(),bt=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date>=d}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:so(a.ses||'')-so(b.ses||'')||a.from-b.from});
   if(!bt.length)return Swal.fire({icon:'info',title:'📋 Token status',text:'No batches printed for today or later (after the last reset).'});
   var all=(S.q||[]).concat(S.arch||[]),uc=S.usedCards||{};
   var fdt=function(x){try{return new Date(x+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})}catch(e){return x}};
