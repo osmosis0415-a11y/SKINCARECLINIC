@@ -505,12 +505,13 @@ function wrap(){
       tst('Tokens are given only after face registration on the reception laptop','error');
       throw new Error('Fingerprint tokens only');
     }
-    if(allow==='card'){o.card=1}else if(o.source!=='finger')o.hm=allow?'pin':'1';
+    if(allow==='card'){o.card=1;if(curCard){o.cardKey=curCard}}else if(o.source!=='finger')o.hm=allow?'pin':'1';
     if(o.source!=='finger'&&o.phone){ // hand-made token for a mobile that already has one today = 2nd time today
       var d0=(S.q||[]).concat(S.arch||[]).find(function(p){return p.phone===o.phone&&p.scanDate===td()&&p.status!=='Cancelled'});
       if(d0&&!o.rep){o.rep=d0.tokenNo;o.repBy=o.by;o.name=(o.name||'')+' (2nd time today)';log('⚠️ 2nd visit SAME DAY (hand-made, same mobile as '+d0.tokenNo+')')}
     }
     var t=add.call(A,o);
+    if(o.card&&o.cardKey){(S.usedCards=S.usedCards||{})[o.cardKey]={t:t.tokenNo,d:td(),at:Date.now()};for(var uk in S.usedCards)if(Date.now()-(S.usedCards[uk].at||0)>60*864e5)delete S.usedCards[uk];S.rxMetaAt=Date.now();try{window.CloudSync&&CloudSync.metaPut&&setTimeout(function(){CloudSync.metaPut()},400)}catch(e){}}
     if(o.card)log('Batch card registered '+t.tokenNo+' ('+o.by+')');else if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
     return t;
   };
@@ -535,7 +536,9 @@ function wrap(){
       try{
       var pt=String(qrRead(raw)).trim().split('|'),dg=(pt[0]||'').replace(/\D/g,''),tk=dg?pad3(+dg):'',cd=pt[1]||'',bid=String(pt[2]||'').toUpperCase();
       if(tk&&!(S.q||[]).some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){ // a new card, not a token already in today's list
-        var why=cardProblem(+dg,cd,bid,src);
+        curCard=(bid||('D'+(cd||td())))+':'+(+dg);
+        var used=(S.usedCards||{})[curCard];
+        var why=used?'this card was already used for '+used.t+' on '+used.d+' (no double entry)':cardProblem(+dg,cd,bid,src);
         if(why){
           log('🚫 Card refused '+tk+': '+why);try{save()}catch(e){}
           if(!(await adminOk('Card '+tk+' cannot be used: '+why+'.','🚫 Card not valid')))return;
@@ -543,7 +546,7 @@ function wrap(){
         }
       }
       allow='card';try{return await scanF.apply(A,arguments)}finally{allow=false}
-      }finally{cardBusy=false;lastCardAt=Date.now()}
+      }finally{cardBusy=false;lastCardAt=Date.now();curCard=''}
     }
     return scanF.apply(A,arguments);
   };
@@ -578,7 +581,7 @@ async function audit(){
 }
 
 // printed A4 cards work only if their batch (ID inside the QR) was printed today, after the last reset/delete
-var cardBusy=false,lastCard='',lastCardAt=0;
+var cardBusy=false,lastCard='',lastCardAt=0,curCard='';
 function cardProblem(num,cd,bid,src){
   var d=td(),vb=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d});
   if(cd&&cd!==d)return 'it is dated '+cd+', not today (old card)';
