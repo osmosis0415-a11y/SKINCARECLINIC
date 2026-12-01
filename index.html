@@ -399,10 +399,10 @@ const DEFAULT_OPTS={
 };
 
 // Token QR content: a live-queue link (patients scan with their phone) when cloud sync is on, else the short "OPD-083|date".
-function qrOpt(tok,d,size){const o={...DEFAULT_OPTS,...(S.cfg.tkOpts||{})},u=o.qrLink&&window.CloudSync&&CloudSync.trackUrl?CloudSync.trackUrl(tok,d):'';
-  return u?{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L}:{text:tok+'|'+d,width:size,height:size}}
+function qrOpt(tok,d,size,bid){const o={...DEFAULT_OPTS,...(S.cfg.tkOpts||{})};let u=o.qrLink&&window.CloudSync&&CloudSync.trackUrl?CloudSync.trackUrl(tok,d):'';if(u&&bid)u+=(u.includes('?')?'&':'?')+'b='+bid;
+  return u?{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L}:{text:tok+'|'+d+(bid?'|'+bid:''),width:size,height:size}}
 // Read a scanned token QR in either format: "OPD-083|2026-11-16" or a live-queue link with t= and cd=
-function qrRead(raw){raw=String(raw||'').trim();if(/^https?:\/\//i.test(raw)&&/[?&]t=/.test(raw)){try{const u=new URL(raw);return (u.searchParams.get('t')||'')+'|'+(u.searchParams.get('cd')||'')}catch(e){}}return raw}
+function qrRead(raw){raw=String(raw||'').trim();if(/^https?:\/\//i.test(raw)&&/[?&]t=/.test(raw)){try{const u=new URL(raw);return (u.searchParams.get('t')||'')+'|'+(u.searchParams.get('cd')||'')+(u.searchParams.get('b')?'|'+u.searchParams.get('b'):'')}catch(e){}}return raw}
 const DESIGN_META={
   classic:{name:'1. Classic Physical Slip (8/A4)',short:'Classic Slip',perPage:8,pgClass:'',qrSize:70},
   split:{name:'2. Split Boarding Pass (8/A4)',short:'Split Boarding Pass',perPage:8,pgClass:'',qrSize:68},
@@ -869,7 +869,7 @@ async rxAlert(x){return; // prescriptions are printed only at the doctor's side
   if(r.isConfirmed)A.rxPrint(x.id)},
 rxIn(id,o){try{if(!CR.key||!o||o.del||(o.ts||0)<=(S.wipeAt||0))return;CR.dec(o).then(t=>{const x=JSON.parse(t),i=RXREC.findIndex(r=>r.id===id);if((x.ts||0)<=(S.wipeAt||0))return;if(i<0){RXREC.push(x);if(x.date===today()&&Date.now()-(x.ts||0)<10*60e3)setTimeout(()=>A.rxAlert(x),800)}else if((x.ts||0)>(RXREC[i].ts||0))RXREC[i]=x;else return;
   RXREC.sort((a,b)=>(a.ts||0)-(b.ts||0));window.RxPad&&RxPad.setRecords(RXREC);clearTimeout(A._rxT);A._rxT=setTimeout(()=>{save();render()},700)}).catch(()=>{})}catch(e){}},
-metaIn(m){m=cleanDeep(m);if((m.at||0)>(S.rxMetaAt||0)){S.rxSets=m.sets||{};if(m.clinic){Object.assign(S.cfg,m.clinic);S.clinicSet=true}if(Array.isArray(m.formulary))S.formulary=m.formulary;if(m.formOnly!==undefined)S.formOnly=!!m.formOnly;if(m.fpOnly!==undefined)S.fpOnly=!!m.fpOnly;if(m.cfg){S.rxCfg=m.cfg;window.RxPad&&RxPad.setCfg(m.cfg)}S.rxMetaAt=m.at;save()}else if((m.at||0)<(S.rxMetaAt||0))CloudSync.metaPut()},
+metaIn(m){m=cleanDeep(m);if(Array.isArray(m.batches)){const have=new Set((S.batches||[]).map(b=>b.id));let ch=false;m.batches.forEach(b=>{if(b&&b.id&&!have.has(b.id)&&(b.at||0)>(S.wipeAt||0)){(S.batches=S.batches||[]).push(b);ch=true}});if(ch)save()}if((m.at||0)>(S.rxMetaAt||0)){S.rxSets=m.sets||{};if(m.clinic){Object.assign(S.cfg,m.clinic);S.clinicSet=true}if(Array.isArray(m.formulary))S.formulary=m.formulary;if(m.formOnly!==undefined)S.formOnly=!!m.formOnly;if(m.fpOnly!==undefined)S.fpOnly=!!m.fpOnly;if(m.cfg){S.rxCfg=m.cfg;window.RxPad&&RxPad.setCfg(m.cfg)}S.rxMetaAt=m.at;save()}else if((m.at||0)<(S.rxMetaAt||0))CloudSync.metaPut()},
 async qrEnc(rx){if(!CR.key)return 'SCC0.'+rx.id;const i=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:i},CR.key,new TextEncoder().encode(rx.id))),b=new Uint8Array(12+c.length);b.set(i);b.set(c,12);
   return 'SCC1.'+B64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
 async rxScan(raw){let id='';try{if(raw.startsWith('SCC0.'))id=raw.slice(5);else{if(!CR.key)throw 0;let t=raw.slice(5).replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=UB(t);id=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},CR.key,b.slice(12)))}}catch(e){return Swal.fire({icon:'error',title:'Not this clinic\'s prescription',text:'This QR could not be opened with this clinic\'s key.'})}
@@ -1168,7 +1168,7 @@ dayRoll(){if(!window.SCC_READY||(S.vault&&!CR.key))return false;const td=today()
 archiveGone(list){const ids=new Set(S.arch.map(x=>x.id));let n=0;(list||[]).forEach(p=>{if(p&&p.id&&!ids.has(p.id)){S.arch.push(p);ids.add(p.id);n++}});return n},
 unclosedNote(){if(ROLE!=='adm'||!(S.unclosed||[]).length||A._ucShown)return;A._ucShown=1;
   Swal.fire({icon:'warning',title:'Day not closed',html:'<div style="text-align:left;font-size:.88rem">'+S.unclosed.map(d=>'<b>'+fd(d)+'</b>').join(', ')+' was not closed with 🌙 Close day, so its tokens were moved to past days automatically. <b>The cash was not counted.</b> Check the Finance report for that day.</div>',confirmButtonText:'OK, noted',showCancelButton:true,cancelButtonText:'Remind me later'}).then(r=>{if(r.isConfirmed){L('Unclosed day(s) noted: '+S.unclosed.join(', '));S.unclosed=[];commit()}})},
-wipeLocal(at){HIST.A=HIST.R=true;S.q=[];S.arch=[];S.log=[];S.act=null;S.ctr=1;UNDO=[];S.wipeAt=at;S.qb=null;RXREC=[];window.RxPad&&RxPad.setRecords&&RxPad.setRecords([]);try{localStorage.removeItem('scc_rx_rec')}catch(e){}},
+wipeLocal(at){HIST.A=HIST.R=true;S.q=[];S.arch=[];S.log=[];S.act=null;S.ctr=1;UNDO=[];S.wipeAt=at;S.qb=null;S.batches=[];RXREC=[];window.RxPad&&RxPad.setRecords&&RxPad.setRecords([]);try{localStorage.removeItem('scc_rx_rec')}catch(e){}},
 dev(){try{return localStorage.getItem('scc_device_role')||'any'}catch(e){return'any'}},
 lkLabel(){const d=A.dev(),el=$('lkd');if(el)el.textContent=d==='doc'?'👨‍⚕️ Doctor screen (Doctor or Admin PIN)':d==='rec'?'🧾 Reception phone (Reception or Admin PIN)':'Doctor · Reception · Admin'},
 async users(){
@@ -1434,6 +1434,9 @@ async batch(){
   const{st,c:n,s,d,vb,bOpts}=r.value,meta=DESIGN_META[st]||DESIGN_META.classic,per=meta.perPage,dtStr=fd(d).toUpperCase();
   S.cfg.cardStyle=st;
   S.cfg.tkOpts={...S.cfg.tkOpts,...bOpts};
+  const bid=(Date.now().toString(36)+Math.random().toString(36).slice(2,5)).toUpperCase(); // batch ID inside every card's QR: old/reset batches stop working
+  (S.batches=S.batches||[]).push({id:bid,at:Date.now(),from:s,to:s+n-1,n,date:d,by:ROLE});S.batches=S.batches.filter(b=>Date.now()-b.at<7*864e5).slice(-200);S.rxMetaAt=Date.now();
+  L('Printed A4 batch '+bid+': '+pad(s)+' to '+pad(s+n-1)+' ('+n+' cards, dated '+d+')');try{window.CloudSync&&CloudSync.metaPut&&setTimeout(()=>CloudSync.metaPut(),500)}catch(e){}
   commit();
   let h='';
   for(let i=0;i<n;i+=per){
@@ -1446,7 +1449,7 @@ async batch(){
   }
   out('pb',h,()=>{
     if(bOpts.showQR!==false){
-      document.querySelectorAll('#pb .q').forEach(e=>new QRCode(e,qrOpt(e.dataset.t,d,meta.qrSize)));
+      document.querySelectorAll('#pb .q').forEach(e=>new QRCode(e,qrOpt(e.dataset.t,d,meta.qrSize,bid)));
     }
   });
   toast(`${n} cards (${meta.short}) for ${fd(d)}`);

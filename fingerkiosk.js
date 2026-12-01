@@ -431,7 +431,7 @@ async function setup(){
       '<label><input type="checkbox" id="fkSt" style="width:auto"'+(c.strict?' checked':'')+'> Strict mode: 2 random actions (slower; use only if you suspect cheating)</label><br>'+
       '<label><input type="checkbox" id="fkA" style="width:auto"'+(c.ask?' checked':'')+'> Ask new patients for name and mobile (optional for them)</label><br>'+
       '<label><input type="checkbox" id="fkP" style="width:auto"'+(c.print?' checked':'')+'> Print the token card</label><br>'+
-      '<label><input type="checkbox" id="fkO" style="width:auto"'+((only()||!c.on)?' checked':'')+'> <b>Tokens ONLY by face registration</b> (whole clinic, all devices; turns on with face recognition): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
+      '<label><input type="checkbox" id="fkO" style="width:auto"'+(only()?' checked':'')+'> <b>Tokens ONLY by face registration</b> (optional; whole clinic, all devices; batch cards still work): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
       '<p class="m" style="margin:.5rem 0 0"><b>Stopping resold tokens:</b> turn on Kiosk tokens only, keep the Admin PIN with the doctor, and check <b>🛡 Today\'s token audit</b> daily.</p>'+
       '<details style="margin-top:.6rem"><summary><b>How it works</b></summary><p>Works with the laptop webcam. The patient looks at the camera and does two random actions it asks for (blink, turn head, nod, open mouth). A photo or a recorded video cannot follow random instructions, and an anti-spoof check rejects photos and phone screens.</p><p><b>Mounting (matters as much as the software):</b> fix the tablet/phone on a stand at face height (about 1.5 m), in front of a plain wall, with light falling on the face from the front. Not facing a window. Do not let staff hold the device.</p><p>The first start downloads the face module (about 15 MB) once.</p></details>'+
       '<details><summary><b>Level 2: infrared camera</b></summary><p>A Windows Hello webcam has a second, infrared camera. Phone and monitor screens show nothing in infrared, so screen replays are refused. Plug it into the reception Windows PC, then pick its "IR" camera above and tap <b>Test infrared camera</b>. If the IR picture is missing or black, this browser cannot use it: try Firefox, or return the camera.</p></details>'+
@@ -469,7 +469,6 @@ async function setup(){
     return;
   }
   if(!r.isConfirmed)return;
-  if(r.value.on&&!c.on&&r.value.scanner==='face')r.value.only=true; // switching the face kiosk on = face-only tokens
   var wasOnly=only();S.fpOnly=!!r.value.only;delete r.value.only;if(wasOnly!==S.fpOnly){S.rxMetaAt=Date.now();log('Face-registration-only tokens turned '+(S.fpOnly?'ON':'OFF')+' (Admin)');try{commit()}catch(e){}try{CloudSync.metaPut&&CloudSync.metaPut()}catch(e){}}
   if((c.live!==false)!==r.value.live)log('⚠️ Face liveness checks turned '+(r.value.live?'ON':'OFF')+' (Admin)');
   camOff();if((c.ir||'')!==(r.value.ir||''))log('Face kiosk infrared camera '+(r.value.ir?'set':'removed')+' (Admin)');
@@ -487,8 +486,8 @@ async function forget(qid){ // remove one patient's fingerprint (by queue entry)
    "Today's token audit" (Doctor/Admin). */
 var allow=false,wrapped=false;
 function only(){return !!(typeof S!=='undefined'&&S.fpOnly)}
-async function adminOk(why){
-  var r=await Swal.fire({title:'Tokens only by face registration',html:'<p class="m" style="font-size:.85rem">'+E(why)+' Enter the <b>Admin PIN</b>.</p><input id="fpkAp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',
+async function adminOk(why,title){
+  var r=await Swal.fire({title:title||'🔒 Admin PIN needed',html:'<p class="m" style="font-size:.85rem">'+E(why)+' Enter the <b>Admin PIN</b>.</p><input id="fpkAp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="swal2-input" placeholder="Admin PIN">',
     showCancelButton:true,confirmButtonText:'OK',preConfirm:function(){return (document.getElementById('fpkAp')||{}).value||''}});
   if(!r.isConfirmed)return false;
   var ok=false;try{ok=await chk('pin',String(r.value))}catch(e){}
@@ -506,13 +505,13 @@ function wrap(){
       tst('Tokens are given only after face registration on the reception laptop','error');
       throw new Error('Fingerprint tokens only');
     }
-    if(o.source!=='finger')o.hm=allow?'pin':'1';
+    if(allow==='card'){o.card=1}else if(o.source!=='finger')o.hm=allow?'pin':'1';
     if(o.source!=='finger'&&o.phone){ // hand-made token for a mobile that already has one today = 2nd time today
       var d0=(S.q||[]).concat(S.arch||[]).find(function(p){return p.phone===o.phone&&p.scanDate===td()&&p.status!=='Cancelled'});
       if(d0&&!o.rep){o.rep=d0.tokenNo;o.repBy=o.by;o.name=(o.name||'')+' (2nd time today)';log('⚠️ 2nd visit SAME DAY (hand-made, same mobile as '+d0.tokenNo+')')}
     }
     var t=add.call(A,o);
-    if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
+    if(o.card)log('Batch card registered '+t.tokenNo+' ('+o.by+')');else if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
     return t;
   };
   winOrig=walkin;
@@ -527,13 +526,19 @@ function wrap(){
     allow=true;try{return await walkin.apply(A,arguments)}finally{allow=false}
   };
   A.scan=async function(raw,src){
-    // registering a pre-printed card / typed number when it is not in today's list = a new hand-made token
-    if(only()&&ROLE!=='adm'&&raw&&!/^SCC[01]\./.test(String(raw).trim())){
-      var a=String(qrRead(raw)).trim().split('|')[0].replace(/\D/g,''),tk=a?pad3(+a):'';
-      if(tk&&!S.q.some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){
-        if(!(await adminOk('Token '+tk+' is not in today\'s list. Tokens are given only after face registration. Emergency only: to register this card by hand,')))return;
-        allow=true;try{return await scanF.apply(A,arguments)}finally{allow=false}
+    // pre-printed batch cards (QR scan or typed card number) register as before: no face, no PIN.
+    // They are counted against the printed batches in Today's token audit.
+    if(raw&&!/^SCC[01]\./.test(String(raw).trim())){
+      var pt=String(qrRead(raw)).trim().split('|'),dg=(pt[0]||'').replace(/\D/g,''),tk=dg?pad3(+dg):'',cd=pt[1]||'',bid=String(pt[2]||'').toUpperCase();
+      if(tk&&!(S.q||[]).some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){ // a new card, not a token already in today's list
+        var why=cardProblem(+dg,cd,bid,src);
+        if(why){
+          log('🚫 Card refused '+tk+': '+why);try{save()}catch(e){}
+          if(!(await adminOk('Card '+tk+' cannot be used: '+why+'.','🚫 Card not valid')))return;
+          log('⚠️ Card '+tk+' accepted with Admin PIN despite: '+why);
+        }
       }
+      allow='card';try{return await scanF.apply(A,arguments)}finally{allow=false}
     }
     return scanF.apply(A,arguments);
   };
@@ -544,7 +549,10 @@ async function audit(){
   if(ROLE!=='doc'&&ROLE!=='adm')return tst('Doctor or Admin only','warning');
   var d=td(),q=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d}).sort(function(a,b){return (+a.tokenNo.slice(4))-(+b.tokenNo.slice(4))});
   var n=function(p){return +String(p.tokenNo).slice(4)};
-  var hand=q.filter(function(p){return p.source!=='finger'}),rep=q.filter(function(p){return p.rep}),dup=q.filter(function(p){return p.dupOf});
+  var bt=(S.batches||[]).filter(function(b){return b.date===d||dk(new Date(b.at))===d});
+  var used=q.filter(function(p){return p.card}),inB=function(p){var k=n(p);return bt.some(function(b){return k>=b.from&&k<=b.to})};
+  var printed=bt.reduce(function(a,b){return a+(+b.n||0)},0),usedIn=used.filter(inB).length,outB=used.filter(function(p){return !inB(p)});
+  var hand=q.filter(function(p){return p.source!=='finger'&&!p.card}),rep=q.filter(function(p){return p.rep}),dup=q.filter(function(p){return p.dupOf});
   var seen=q.filter(function(p){return p.calledAtTimestamp});
   // out of turn: called while a lower-numbered token was still waiting (not marked late/no-show before)
   var jump=seen.filter(function(p){return q.some(function(o){return n(o)<n(p)&&o.scannedAt<p.calledAtTimestamp&&(!o.calledAtTimestamp||o.calledAtTimestamp>p.calledAtTimestamp)&&o.status!=='No-Show'&&!o.lateShift})});
@@ -554,12 +562,28 @@ async function audit(){
   var li=function(a,f){return a.length?'<ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">'+a.map(function(p){return '<li>'+f(p)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0 .6rem">None ✅</p>'};
   Swal.fire({title:'🛡 Today\'s token audit',width:600,html:'<div style="text-align:left;font-size:.85rem">'+
     '<p><b>'+q.length+'</b> tokens · <b>'+(q.length-hand.length)+'</b> by fingerprint · <b>'+hand.length+'</b> hand-made · kiosk-only rule: <b>'+(only()?'ON':'OFF')+'</b></p>'+
+    '<b>A4 batch cards</b><p class="m" style="margin:.2rem 0 .3rem">Printed for today: <b>'+printed+'</b>'+(bt.length?' ('+bt.map(function(b){return pad3(b.from)+'–'+pad3(b.to)+' by '+E(b.by||'?')+' at '+ft(b.at)}).join('; ')+')':'')+' · registered: <b>'+usedIn+'</b> · not used: <b>'+Math.max(0,printed-usedIn)+'</b></p>'+
+    (outB.length?'<p class="m" style="margin:0 0 .6rem;color:#991b1b">⚠️ Card tokens not from any batch printed today: '+outB.map(function(p){return E(p.tokenNo)}).join(', ')+'</p>':'')+
     '<b style="color:#991b1b">2nd visit the same day</b>'+li(rep,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · first token '+E(p.rep)+(p.source==='finger'?' · Admin PIN used on '+E(p.repBy||'?')+' login':' · hand-made by '+E(p.repBy||'?'))})+
     '<b style="color:#991b1b">Possible same person (face looks like another token today)</b>'+li(dup,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' ≈ '+E(p.dupOf)})+
     '<b>Hand-made tokens</b>'+li(hand,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · by '+E(p.by||'?')+(p.hm==='pin'?' (Admin PIN)':'')+' · '+ft(p.scannedAt)})+
     '<b>Called out of turn</b>'+li(jump,function(p){return E(p.tokenNo)+' called at '+ft(p.calledAtTimestamp)+' while a lower number was waiting'})+
     '<b>Many kiosk tokens in a few minutes</b>'+(burst.length?'<ul style="margin:.2rem 0;padding-left:1.1rem">'+burst.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0">None ✅</p>')+
     '<p class="m" style="margin-top:.6rem">Full details are in the clinic log.</p></div>'});
+}
+
+// printed A4 cards work only if their batch (ID inside the QR) was printed today, after the last reset/delete
+function cardProblem(num,cd,bid,src){
+  var d=td(),vb=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d});
+  if(cd&&cd!==d)return 'it is dated '+cd+', not today (old card)';
+  if(bid){
+    var b=vb.find(function(x){return String(x.id).toUpperCase()===bid});
+    if(!b)return 'its batch '+bid+' is not valid any more (cancelled by a reset/delete, or not printed today)';
+    if(num<b.from||num>b.to)return 'this number is not part of its batch';
+    return '';
+  }
+  if(src==='manual')return vb.some(function(b){return num>=b.from&&num<=b.to})?'':'no batch printed today has this number';
+  return 'it was printed before batch IDs were added (please reprint cards)';
 }
 
 /* ---------- buttons ---------- */
@@ -576,7 +600,7 @@ function addButtons(){
   if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Face recognition setup';a.onclick=setup;s.appendChild(a)}
   if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
 }
-function boot(){addButtons();wrap()}
+function boot(){addButtons();wrap();try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('scc-unlocked',function(){DB=null;boot()});
 
