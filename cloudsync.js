@@ -81,12 +81,12 @@ dupWarn.shown={};
 function bytesIn(q){var n=0,m=remMap(q);Object.keys(m).forEach(function(k){if(!same(m[k],base.q[k]))n+=canon(m[k]).length});return n}
 function pub(){
   // Public, name-free summary for the patient status page (token numbers only)
-  var q=S.q||[],a=q.find(function(p){return p.id===S.act}),tk=function(p){var n=parseInt(String(p.tokenNo).replace(/\D/g,''),10);return isNaN(n)?p.tokenNo:n};
+  var q=S.q||[],a=q.find(function(p){return p.id===S.act}),tk=function(p){if(!/^OPD-/.test(String(p.tokenNo)))return String(p.tokenNo);var n=parseInt(String(p.tokenNo).replace(/\D/g,''),10);return isNaN(n)?p.tokenNo:n};
   var c=q.filter(function(p){return p.status==='Completed'&&p.calledAtTimestamp&&p.completedAtTimestamp}).slice(-10)
          .map(function(p){return (p.completedAtTimestamp-p.calledAtTimestamp)/60000}).filter(function(m){return m>0.3&&m<60});
   return{clinic:S.cfg&&S.cfg.name||'Clinic',day:(typeof today==='function'?today():''),serving:a?tk(a):null,
     waiting:q.filter(function(p){return p.status==='Waiting'}).map(tk),done:q.filter(function(p){return p.status==='Completed'}).map(tk),
-    noshow:q.filter(function(p){return p.status==='No-Show'}).map(tk),avgMin:c.length>=3?Math.round(c.reduce(function(x,y){return x+y},0)/c.length*10)/10:7,updatedAt:Date.now()}}
+    noshow:q.filter(function(p){return p.status==='No-Show'}).map(tk),last:(function(){var o={};q.forEach(function(p){var m=String(p.tokenNo).match(/^([A-Z])-(\d+)$/);if(!m||!(p.status==='Serving'||p.status==='Completed'))return;var t=p.calledAtTimestamp||0;if(!o[m[1]]||t>o[m[1]].t)o[m[1]]={n:+m[2],t:t}});var r={};for(var k in o)r[k]=o[k].n;return r})(),ses:(function(){try{return sessions().map(function(x){return{k:x.k,n:x.n}})}catch(e){return[]}})(),avgMin:c.length>=3?Math.round(c.reduce(function(x,y){return x+y},0)/c.length*10)/10:7,updatedAt:Date.now()}}
 // ---- usage meter: counts what THIS phone sends/receives each month (free plan: 10 GB/month download for the whole project)
 var CAP=1.5e9; // this phone pauses sync at 1.5 GB downloaded in a month (15% of the whole free allowance)
 function U(){var m=new Date().toISOString().slice(0,7),u;try{u=JSON.parse(localStorage.getItem(PREF+'_use')||'{}')}catch(e){u={}}if(u.m!==m)u={m:m,up:0,down:0,w:0,paused:false};return u}
@@ -180,9 +180,37 @@ function doPush(){if(!C.ref||C.applying)return;
 function statusUrl(tok,cd){return new URL('status.html?c='+C.uid+(isDefault()?'':'&d='+encodeURIComponent(CONF.databaseURL.replace(/^https:\/\//,'')))+(tok?'&t='+encodeURIComponent(tok):'')+(cd?'&cd='+cd:''),location.href).href}
 function poster(){
   var u=statusUrl(),w=window.open('','_blank');if(!w){Swal.fire({icon:'info',title:'Patient status link',html:'<code style="word-break:break-all">'+u+'</code>'});return}
-  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Token status QR</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:30px}h1{font-size:34px;margin:0}p{font-size:22px;margin:10px 0}#q{display:inline-block;margin:24px 0}code{font-size:12px;word-break:break-all;color:#555}@media print{button{display:none}}</style></head><body>'
-   +'<h1>'+String(S.cfg&&S.cfg.name||'Clinic').replace(/[&<>"']/g,'')+'</h1><p><b>Know your turn on your phone</b></p><p>మీ వంతు మీ ఫోన్‌లో చూడండి</p><div id="q"></div><p>1. Scan this QR &nbsp; 2. Type your token number (e.g. 12)</p><p>QR స్కాన్ చేసి, మీ టోకెన్ నంబర్ నమోదు చేయండి</p><p><code>'+u+'</code></p><button onclick="print()" style="font-size:20px;padding:12px 24px">Print poster</button>'
-   +'<script src="'+new URL('vendor/qrcode.min.js',location.href).href+'"><\/script><script>new QRCode(document.getElementById("q"),{text:'+JSON.stringify(u)+',width:320,height:320});<\/script></body></html>');
+  var e=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var cf=S.cfg||{},ses=[];try{ses=sessions()}catch(x){}
+  var tint={M:'#ffffff',A:'#fef08a',N:'#f9a8d4'},ex=ses.slice(0,4).map(function(x){return '<div class="chip" style="background:'+(tint[x.k]||'#e0f2fe')+'"><b>'+e(x.k)+'-'+e(x.f)+'</b><span>'+e(x.n)+'</span></div>'}).join('');
+  var rows=ses.map(function(x){return '<tr><td><span class="dot" style="background:'+(tint[x.k]||'#e0f2fe')+'"></span>'+e(x.n)+'</td><td>'+e(x.k)+'-'+e(x.f)+' to '+e(x.k)+'-'+e(x.t)+'</td><td>'+e(x.tm)+'</td></tr>'}).join('');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patient status QR poster</title><style>'
+   +'@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0}body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Telugu",sans-serif;background:#e2e8f0;color:#0f172a}'
+   +'.pg{width:210mm;min-height:297mm;margin:0 auto;background:#fff;display:flex;flex-direction:column}'
+   +'.hd{background:linear-gradient(135deg,#0c4a6e,#0369a1);color:#fff;text-align:center;padding:11mm 10mm 9mm}.hd .dr{font-size:11mm;font-weight:900;letter-spacing:.3mm}.hd .dg{font-size:4.6mm;opacity:.9;margin-top:1mm}.hd .cl{font-size:7mm;font-weight:800;margin-top:2mm;letter-spacing:.5mm}'
+   +'.ttl{text-align:center;margin:9mm 10mm 2mm}.ttl h1{margin:0;font-size:12mm;line-height:1.05;color:#0c4a6e}.ttl .te{font-size:7.5mm;font-weight:700;color:#0369a1;margin-top:2mm}'
+   +'.mid{display:flex;align-items:center;justify-content:center;gap:9mm;margin:7mm 12mm 4mm}'
+   +'.qrw{padding:5mm;border:1.2mm solid #0369a1;border-radius:6mm;background:#fff;position:relative}.qrw:after{content:"SCAN ME · స్కాన్ చేయండి";position:absolute;left:50%;bottom:-4.5mm;transform:translateX(-50%);background:#0369a1;color:#fff;font-weight:900;font-size:4mm;padding:1mm 4mm;border-radius:3mm;white-space:nowrap}'
+   +'#q img,#q canvas{width:92mm!important;height:92mm!important;display:block;image-rendering:pixelated}'
+   +'.steps{display:flex;flex-direction:column;gap:5mm;max-width:72mm}.st{display:flex;gap:3mm;align-items:flex-start}.n{flex:0 0 11mm;height:11mm;border-radius:50%;background:#0369a1;color:#fff;font-weight:900;font-size:6mm;display:flex;align-items:center;justify-content:center}'
+   +'.st b{display:block;font-size:5.2mm;line-height:1.2}.st i{display:block;font-style:normal;font-size:4.4mm;color:#334155;margin-top:.6mm}'
+   +'.chips{display:flex;gap:2mm;flex-wrap:wrap;margin-top:1.5mm}.chip{border:.5mm solid #94a3b8;border-radius:2mm;padding:1mm 2.2mm;text-align:center;line-height:1.1}.chip b{display:block;font-size:5mm}.chip span{font-size:3mm;color:#475569}'
+   +'.see{margin:9mm 12mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.see div{background:#f0f9ff;border-radius:3mm;padding:3mm;text-align:center;font-size:4mm;font-weight:700;color:#0c4a6e}.see div span{display:block;font-size:7mm}.see div i{display:block;font-style:normal;font-weight:600;font-size:3.4mm;color:#0369a1;margin-top:.5mm}'
+   +'table{margin:7mm auto 0;border-collapse:collapse;font-size:4.2mm;min-width:150mm}td{padding:1.6mm 3mm;border-bottom:.3mm solid #e2e8f0}td:first-child{font-weight:800}.dot{display:inline-block;width:3.6mm;height:3.6mm;border-radius:50%;border:.4mm solid #94a3b8;margin-right:2mm;vertical-align:-.5mm}'
+   +'.ft{margin-top:auto;background:#f1f5f9;text-align:center;padding:5mm 10mm 6mm;font-size:4mm;color:#334155}.ft b{color:#0c4a6e}.ft .u{font-size:2.6mm;color:#64748b;word-break:break-all;margin-top:1.5mm}'
+   +'.bar{position:sticky;top:0;display:flex;gap:8px;justify-content:center;padding:10px;background:#0f172a}.bar button{font-size:16px;padding:10px 18px;border-radius:10px;border:0;background:#22c55e;color:#fff;font-weight:700}@media print{.bar{display:none}body{background:#fff}}'
+   +'</style></head><body><div class="bar"><button onclick="print()">🖨 Print poster (A4)</button></div><div class="pg">'
+   +'<div class="hd"><div class="dr">Dr. D. SRINIVAS</div><div class="dg">MD (DERM) Osm</div><div class="cl">'+e(String(cf.name||'SKIN CARE CLINIC').toUpperCase())+'</div></div>'
+   +'<div class="ttl"><h1>Know your turn on your phone</h1><div class="te">మీ వంతు ఎప్పుడో మీ ఫోన్‌లోనే చూడండి</div></div>'
+   +'<div class="mid"><div class="qrw"><div id="q"></div></div><div class="steps">'
+   +'<div class="st"><div class="n">1</div><div><b>Open phone camera &amp; scan</b><i>ఫోన్ కెమెరాతో QR స్కాన్ చేయండి</i></div></div>'
+   +'<div class="st"><div class="n">2</div><div><b>Type your token number</b><i>మీ టోకెన్ నంబర్ టైప్ చేయండి</i>'+(ex?'<div class="chips">'+ex+'</div>':'')+'</div></div>'
+   +'<div class="st"><div class="n">3</div><div><b>Watch live &amp; come when near</b><i>లైవ్‌గా చూసి, మీ వంతు దగ్గరైనప్పుడు రండి</i></div></div>'
+   +'</div></div>'
+   +'<div class="see"><div><span>📢</span>Now serving<i>ఇప్పుడు ఎవరు</i></div><div><span>👥</span>Numbers before you<i>మీ ముందు ఎంతమంది</i></div><div><span>⏱</span>Approx. waiting time<i>సుమారు సమయం</i></div></div>'
+   +(rows?'<table>'+rows+'</table>':'')
+   +'<div class="ft"><b>Free · No app needed · Works on any smartphone</b><br>ఉచితం · యాప్ అవసరం లేదు · ఏ స్మార్ట్‌ఫోన్‌లోనైనా పనిచేస్తుంది<div class="u">'+e(u)+'</div></div>'
+   +'</div><script src="'+new URL('vendor/qrcode.min.js',location.href).href+'"><\/script><script>new QRCode(document.getElementById("q"),{text:'+JSON.stringify(u)+',width:512,height:512,correctLevel:QRCode.CorrectLevel.M});<\/script></body></html>');
   w.document.close();
 }
 function apply(v){
@@ -323,7 +351,7 @@ setInterval(devBeat,10*60000);
 function reserve(n){if(!C.ref||C.status!=='on')return Promise.resolve(n);var got=null;
   var t=C.ref.child('ctr').transaction(function(c){c=Math.max(+c||1,n);got=c;return c+1},null,false).then(function(r){return r.committed?got:n}).catch(function(){return n});
   return Promise.race([t,new Promise(function(ok){setTimeout(function(){ok(n)},2500)})])}
-window.CloudSync={reserve:reserve,bell:bellSend,bellAck:bellAck,skew:function(){return C.ref?C.skew||0:0},conf:function(){return CONF},isDefault:isDefault,code:function(){return codeOf(CONF)},parseConf:parseConf,setConf:setConf,logPut:logPut,logFetch:logFetch,devices:devices,revoke:revoke,devRemove:devRemove,devBeat:devBeat,me:function(){return DEV},rxPut:rxPut,metaPut:metaPut,join:join,rxPurge:rxPurge,pairMake:pairMake,pairWatch:pairWatch,pairCancel:pairCancel,pairUse:pairUse,pairParse:pairParse,pairPending:function(){return PEND},pushKeys:pushKeys,keysAdopted:function(){keyState='ok';lastKeySig=keySig();setTimeout(rxStart,0)},menu:menu,start:start,trackUrl:function(tok,cd){return C.uid?statusUrl(tok,cd):''},status:function(){return C.status},usage:U};
+window.CloudSync={poster:poster,reserve:reserve,bell:bellSend,bellAck:bellAck,skew:function(){return C.ref?C.skew||0:0},conf:function(){return CONF},isDefault:isDefault,code:function(){return codeOf(CONF)},parseConf:parseConf,setConf:setConf,logPut:logPut,logFetch:logFetch,devices:devices,revoke:revoke,devRemove:devRemove,devBeat:devBeat,me:function(){return DEV},rxPut:rxPut,metaPut:metaPut,join:join,rxPurge:rxPurge,pairMake:pairMake,pairWatch:pairWatch,pairCancel:pairCancel,pairUse:pairUse,pairParse:pairParse,pairPending:function(){return PEND},pushKeys:pushKeys,keysAdopted:function(){keyState='ok';lastKeySig=keySig();setTimeout(rxStart,0)},menu:menu,start:start,trackUrl:function(tok,cd){return C.uid?statusUrl(tok,cd):''},status:function(){return C.status},usage:U};
 (function(){var m=location.search.match(/[?&]cloud=([A-Za-z0-9_-]+)/);if(!m)return;var c;try{c=parseConf(m[1])}catch(e){return}
   history.replaceState(null,'',location.pathname);if(c.databaseURL===CONF.databaseURL)return;
   var fresh=!(window.S&&S.sec)||typeof S==='undefined';try{fresh=!S.sec}catch(e){}
