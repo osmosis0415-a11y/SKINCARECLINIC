@@ -207,7 +207,7 @@ function poster(){
    +'<div class="st"><div class="n">2</div><div><b>Type your token number</b><i>మీ టోకెన్ నంబర్ టైప్ చేయండి</i>'+(ex?'<div class="chips">'+ex+'</div>':'')+'</div></div>'
    +'<div class="st"><div class="n">3</div><div><b>Watch live &amp; come when near</b><i>లైవ్‌గా చూసి, మీ వంతు దగ్గరైనప్పుడు రండి</i></div></div>'
    +'</div></div>'
-   +'<div class="see"><div><span>📢</span>Now serving<i>ఇప్పుడు ఎవరు</i></div><div><span>👥</span>Numbers before you<i>మీ ముందు ఎంతమంది</i></div><div><span>⏱</span>Approx. waiting time<i>సుమారు సమయం</i></div></div>'
+   +'<div class="see"><div><span>📢</span>Now serving<i>ఇప్పుడు ఎవరు</i></div><div><span>👥</span>Numbers before you<i>మీ ముందు ఎంతమంది</i></div><div><span>🔔</span>Alert when your turn is near<i>వంతు దగ్గరైతే హెచ్చరిక</i></div></div>'
    +(rows?'<table>'+rows+'</table>':'')
    +'<div class="ft"><b>Free · No app needed · Works on any smartphone</b><br>ఉచితం · యాప్ అవసరం లేదు · ఏ స్మార్ట్‌ఫోన్‌లోనైనా పనిచేస్తుంది<div class="u">'+e(u)+'</div></div>'
    +'</div><script src="'+new URL('vendor/qrcode.min.js',location.href).href+'"><\/script><script>new QRCode(document.getElementById("q"),{text:'+JSON.stringify(u)+',width:512,height:512,correctLevel:QRCode.CorrectLevel.M});<\/script></body></html>');
