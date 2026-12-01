@@ -514,7 +514,8 @@ function wrap(){
     }
     var t=add.call(A,o);
     if(o.card&&o.cardKey){(S.usedCards=S.usedCards||{})[o.cardKey]={t:t.tokenNo,d:td(),at:Date.now()};for(var uk in S.usedCards)if(Date.now()-(S.usedCards[uk].at||0)>60*864e5)delete S.usedCards[uk];S.rxMetaAt=Date.now();try{window.CloudSync&&CloudSync.metaPut&&setTimeout(function(){CloudSync.metaPut()},400)}catch(e){}}
-    if(o.card)log('Batch card registered '+t.tokenNo+' ('+o.by+')');else if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
+    if(o.card)log('Batch card registered '+t.tokenNo+' ('+o.by+')');
+    if(o.card&&entryOn()&&entryRole())setTimeout(function(){enterNow(t)},50);else if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
     return t;
   };
   winOrig=walkin;
@@ -537,7 +538,13 @@ function wrap(){
       lastCard=key;lastCardAt=Date.now();cardBusy=true;
       try{
       var pt=String(qrRead(raw)).trim().split('|'),dg=(pt[0]||'').replace(/\D/g,''),sl=(String(pt[0]||'').trim().toUpperCase().match(/^([A-Z])-\d+$/)||[])[1]||'',tk=dg?(sl?sl+'-'+String(+dg).padStart(3,'0'):pad3(+dg)):'',cd=pt[1]||'',bid=String(pt[2]||'').toUpperCase();
-      if(tk&&!(S.q||[]).some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){ // a new card, not a token already in today's list
+      var ex=tk&&(S.q||[]).find(function(p){return p.tokenNo===tk&&p.scanDate===td()});
+      if(ex&&entryOn()&&entryRole()){
+        if(ex.status==='Waiting'){enterNow(ex);return}
+        Swal.fire({icon:'info',title:ex.tokenNo+' already entered',html:(ex.name?E(ex.name)+'<br>':'')+'<span class="m">'+E(ex.status)+(ex.entered||ex.calledAtTimestamp?' · entered at '+E(ft(ex.entered||ex.calledAtTimestamp)):'')+'</span>',timer:2600,showConfirmButton:false});
+        log('Card scanned again: '+ex.tokenNo+' already '+ex.status+' (no double entry)');return;
+      }
+      if(tk&&!ex){ // a new card, not a token already in today's list
         curCard=(bid||('D'+(cd||td())))+':'+sl+(+dg);
         var used=(S.usedCards||{})[curCard];
         var why=used?'this card was already used for '+used.t+' on '+used.d+' (no double entry)':cardProblem(+dg,cd,bid,src,sl);
@@ -616,6 +623,21 @@ function cardCount(){
 }
 setInterval(cardCount,2000);
 
+/* ---------- 🚪 Entry mode: a Reception scan = the patient goes in ----------
+   New card: short form -> token -> patient is inside now. Registered token (Waiting): scan -> inside now.
+   The patient who was inside before is marked Completed automatically. A second scan = 'already entered'. */
+function entryOn(){return !(S.cfg&&S.cfg.entryMode===false)}
+function entryRole(){return ROLE==='rec'||(ROLE==='adm'&&!(A.dev&&A.dev()==='doc'))}
+function enterNow(p){
+  var prev=(S.q||[]).find(function(x){return x.id===S.act&&x.id!==p.id});
+  if(prev&&prev.status==='Serving'){prev.status='Completed';prev.completedAtTimestamp=Date.now();try{L('Completed (next patient entered)',prev)}catch(e){}}
+  p.status='Serving';p.calledAtTimestamp=Date.now();p.entered=Date.now();S.act=p.id;
+  try{L('Entered (scan)',p)}catch(e){}
+  try{commit()}catch(e){try{save()}catch(e2){}}
+  try{A.chime&&A.chime()}catch(e){}
+  Swal.fire({icon:'success',title:'✅ '+p.tokenNo+' entered',html:(p.name?'<b style="font-size:1.1rem">'+E(p.name)+'</b><br>':'')+'<span class="m">Patient can go in now</span>',timer:2200,showConfirmButton:false});
+}
+
 /* ---------- 📋 Token status: every printed batch, today and later ---------- */
 function tokStatus(){
   var d=td(),bt=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date>=d}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ses||'')<(b.ses||'')?-1:(a.ses||'')>(b.ses||'')?1:a.from-b.from});
@@ -655,6 +677,9 @@ function addButtons(){
   if(qb&&!document.getElementById('fpkTS')){var f3=document.createElement('button');f3.id='fpkTS';f3.type='button';f3.className='qa b2';f3.innerHTML='<span class="ic">📋</span><span class="tx"><b>Token status</b><small>Printed batches: entered / not yet</small></span>';f3.onclick=tokStatus;qb.parentNode.insertBefore(f3,(document.getElementById('fpkSF2')||qb).nextSibling)}
   var s=document.querySelector('#set .grid');
   if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Face recognition setup';a.onclick=setup;s.appendChild(a)}
+  if(s&&!document.getElementById('fpkEM')){var em=document.createElement('button');em.id='fpkEM';em.type='button';em.className='g';em.onclick=function(){S.cfg.entryMode=!entryOn();log('Entry mode turned '+(entryOn()?'ON':'OFF')+' (Admin)');try{commit()}catch(e){}tst('Entry mode '+(entryOn()?'ON':'OFF'),'success');addButtons()};s.appendChild(em)}
+  var emb=document.getElementById('fpkEM');if(emb)emb.textContent='🚪 Entry mode: '+(entryOn()?'ON (Reception scan = patient goes in)':'OFF (normal queue)');
+  document.documentElement.classList.toggle('entry',entryOn());
   if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
 }
 function boot(){addButtons();wrap();try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
