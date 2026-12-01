@@ -698,6 +698,7 @@ function repairCodes(){
     if(m&&/^OPD-/.test(String(p.tokenNo||''))){var nt=m[1]+'-'+String(+m[2]).padStart(3,'0');if(!(S.q||[]).some(function(x){return x!==p&&x.tokenNo===nt&&x.scanDate===p.scanDate})){try{log('Token code repaired '+p.tokenNo+' → '+nt)}catch(e){}p.tokenNo=nt;ch++}}})});
   if(ch)try{commit()}catch(e){try{save()}catch(e2){}}
 }
+setInterval(repairCodes,30000);
 function boot(){addButtons();wrap();setTimeout(repairCodes,2000);setTimeout(staleCheck,1500);try{if(window.SCC_READY&&S.fpOnly&&!S.fpOpt){S.fpOpt=1;S.fpOnly=false;S.rxMetaAt=Date.now();log('Face-only token rule set to optional (off); Admin can turn it on in Face recognition setup');save();window.CloudSync&&CloudSync.metaPut&&CloudSync.metaPut()}else if(window.SCC_READY&&!S.fpOpt){S.fpOpt=1}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('scc-unlocked',function(){DB=null;boot()});
