@@ -1400,6 +1400,12 @@ async batch(){
             ${sessions().map(x=>`<option value="${esc(x.k)}">${esc(x.n)} · ${esc(x.k)}-${x.f} to ${esc(x.k)}-${x.t} · ${esc(x.tm)}</option>`).join('')}
           </select>
           ${ROLE==='adm'?'<button type="button" class="m" style="background:none;border:0;color:#0369a1;font-size:.75rem;padding:0;min-height:0;margin:-.3rem 0 .4rem;text-decoration:underline" onclick="A.sesEdit()">⚙ Edit sessions</button>':''}
+          <label class="m">Tear order</label>
+          <select id="btear" class="swal2-select" style="width:100%;margin:0.25rem 0 0.5rem">
+            <option value="col" ${(S.cfg.tearOrder||'col')==='col'?'selected':''}>Column by column: tear strips, each strip top→bottom in order</option>
+            <option value="stack" ${S.cfg.tearOrder==='stack'?'selected':''}>Stack &amp; tear: put sheets on top of each other, every pile in order</option>
+            <option value="row" ${S.cfg.tearOrder==='row'?'selected':''}>Row by row (old layout)</option>
+          </select>
           <label class="m">Token Design Style</label>
           <select id="bstyle" class="swal2-select" style="width:100%;margin:0.25rem 0 0.5rem">
             ${Object.entries(DESIGN_META).map(([k,m])=>`<option value="${k}" ${k===(S.cfg.cardStyle||'classic')?'selected':''}>${m.name}</option>`).join('')}
@@ -1424,6 +1430,7 @@ async batch(){
     confirmButtonText:'🖨 Print Batch',
     preConfirm:()=>({
       ses:$('bses').value,
+      tear:$('btear').value,
       st:$('bstyle').value,
       c:+$('bc').value||64,
       s:+$('bs').value||1,
@@ -1441,19 +1448,24 @@ async batch(){
     })
   });
   if(!r.isConfirmed)return;
-  const{ses,st,c:n,s,d,vb,bOpts}=r.value,SX=ses?sessions().find(x=>x.k===ses):null;if(SX){bOpts.sesName=SX.n;bOpts.sesTime=SX.tm;bOpts.showApptTime=true}
+  const{ses,tear,st,c:n,s,d,vb,bOpts}=r.value,SX=ses?sessions().find(x=>x.k===ses):null;if(SX){bOpts.sesName=SX.n;bOpts.sesTime=SX.tm;bOpts.showApptTime=true}
   const code=k=>SX?SX.k+'-'+String(k).padStart(3,'0'):pad(k),meta=DESIGN_META[st]||DESIGN_META.classic,per=meta.perPage,dtStr=fd(d).toUpperCase();
-  S.cfg.cardStyle=st;
+  S.cfg.cardStyle=st;S.cfg.tearOrder=tear||'col';
   S.cfg.tkOpts={...S.cfg.tkOpts,...bOpts};
   let bid;do{bid=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}while((S.batches||[]).some(b=>b.id===bid)); // 5-char batch ID in every card's QR (keeps the QR as easy to scan as before); old/reset batches stop working
   (S.batches=S.batches||[]).push({id:bid,at:Date.now(),from:s,to:s+n-1,n,date:d,by:ROLE,ses:SX?SX.k:'',sesName:SX?SX.n:''});S.batches=S.batches.filter(b=>Date.now()-b.at<7*864e5).slice(-200);S.rxMetaAt=Date.now();
   L('Printed A4 batch '+bid+(SX?' ('+SX.n+')':'')+': '+code(s)+' to '+code(s+n-1)+' ('+n+' cards, dated '+d+')');try{window.CloudSync&&CloudSync.metaPut&&setTimeout(()=>CloudSync.metaPut(),500)}catch(e){}
   commit();
   let h='';
-  for(let i=0;i<n;i+=per){
+  // tear-friendly order: which card goes in which spot of which sheet
+  const C=st==='mini'?4:2,RW=Math.max(1,Math.round(per/C)),P=Math.ceil(n/per);
+  const at=(i,j)=>tear==='stack'?j*P+i:tear==='col'?i*per+(j%C)*RW+Math.floor(j/C):i*per+j;
+  for(let i=0;i<P;i++){
     h+=`<div class="pg ${meta.pgClass}">`;
-    for(let j=i;j<Math.min(n,i+per);j++){
-      const tkCode=code(s+j),num=SX?SX.k+'-'+(s+j):s+j;
+    for(let j=0;j<per;j++){
+      const x=at(i,j);
+      if(x>=n){h+=`<div class="tk" style="visibility:hidden"></div>`;continue}
+      const tkCode=code(s+x),num=SX?SX.k+'-'+(s+x):s+x;
       h+=slipHTML(num,dtStr,`data-t="${tkCode}"`,undefined,st,false,vb,bOpts);
     }
     h+='</div>';

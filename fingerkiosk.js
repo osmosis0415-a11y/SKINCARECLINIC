@@ -616,6 +616,32 @@ function cardCount(){
 }
 setInterval(cardCount,2000);
 
+/* ---------- 📋 Token status: every printed batch, today and later ---------- */
+function tokStatus(){
+  var d=td(),bt=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date>=d}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ses||'')<(b.ses||'')?-1:(a.ses||'')>(b.ses||'')?1:a.from-b.from});
+  if(!bt.length)return Swal.fire({icon:'info',title:'📋 Token status',text:'No batches printed for today or later (after the last reset).'});
+  var all=(S.q||[]).concat(S.arch||[]),uc=S.usedCards||{};
+  var fdt=function(x){try{return new Date(x+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})}catch(e){return x}};
+  var col={w:'#e2e8f0;color:#475569',e:'#bfdbfe;color:#1e3a8a',c:'#bbf7d0;color:#14532d',x:'#fecaca;color:#7f1d1d'};
+  var h='<div style="text-align:left;font-size:.8rem">',lastD='';
+  bt.forEach(function(b){
+    var z=b.ses||'',cells='',cnt={w:0,e:0,c:0,x:0};
+    for(var k=b.from;k<=b.to;k++){
+      var code=z?z+'-'+String(k).padStart(3,'0'):pad3(k);
+      var p=all.find(function(q){return q.scanDate===b.date&&q.tokenNo===code});
+      var used=uc[b.id+':'+z+k];
+      var st=p?(p.status==='Completed'?'c':p.status==='No-Show'||p.status==='Cancelled'?'x':'e'):(used?'e':'w');cnt[st]++;
+      cells+='<span title="'+E(code+(p&&p.name?' · '+p.name:'')+(p?' · '+p.status:''))+'" style="display:inline-block;min-width:1.9rem;margin:1px;padding:2px 0;border-radius:4px;text-align:center;font-weight:700;font-size:.72rem;background:'+col[st]+'">'+k+'</span>';
+    }
+    if(b.date!==lastD){h+='<h4 style="margin:.7rem 0 .2rem;font-size:.95rem">'+(b.date===d?'Today':'')+' '+E(fdt(b.date))+'</h4>';lastD=b.date}
+    h+='<div style="border:1px solid #e2e8f0;border-radius:.6rem;padding:.45rem;margin:.3rem 0"><b>'+E(b.sesName||'General')+'</b> · '+E(z?z+'-'+b.from+' to '+z+'-'+b.to:pad3(b.from)+' to '+pad3(b.to))+
+      ' <small class="m">(printed '+E(ft(b.at))+' by '+E(b.by||'?')+')</small><br>'+
+      '<small><b>'+(cnt.e+cnt.c+cnt.x)+'</b>/'+(b.to-b.from+1)+' entered · '+cnt.c+' seen · '+cnt.x+' no-show · '+cnt.w+' not yet</small><div style="margin-top:.3rem">'+cells+'</div></div>';
+  });
+  h+='<p class="m" style="margin-top:.5rem"><span style="background:'+col.w+';padding:0 .3rem;border-radius:3px">grey</span> not yet · <span style="background:'+col.e+';padding:0 .3rem;border-radius:3px">blue</span> entered · <span style="background:'+col.c+';padding:0 .3rem;border-radius:3px">green</span> seen · <span style="background:'+col.x+';padding:0 .3rem;border-radius:3px">red</span> no-show</p></div>';
+  Swal.fire({title:'📋 Token status',width:680,html:h});
+}
+
 /* ---------- buttons ---------- */
 function addButtons(){
   // face recognition lives inside Register Walk-in only (no full-screen kiosk button)
@@ -626,6 +652,7 @@ function addButtons(){
   var qb=document.querySelector('#rec .qa.b2'),f2=document.getElementById('fpkSF2');
   if(on&&qb&&!f2){f2=document.createElement('button');f2.id='fpkSF2';f2.type='button';f2.className='qa b2';f2.innerHTML='<span class="ic">🙂</span><span class="tx"><b>Scan Face</b><small>Find the token by face, like the QR</small></span>';f2.onclick=scanFace;qb.parentNode.insertBefore(f2,qb.nextSibling)}
   if(!on&&f2)f2.remove();
+  if(qb&&!document.getElementById('fpkTS')){var f3=document.createElement('button');f3.id='fpkTS';f3.type='button';f3.className='qa b2';f3.innerHTML='<span class="ic">📋</span><span class="tx"><b>Token status</b><small>Printed batches: entered / not yet</small></span>';f3.onclick=tokStatus;qb.parentNode.insertBefore(f3,(document.getElementById('fpkSF2')||qb).nextSibling)}
   var s=document.querySelector('#set .grid');
   if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Face recognition setup';a.onclick=setup;s.appendChild(a)}
   if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
@@ -667,5 +694,5 @@ setInterval(tidy,60000);addEventListener('scc-unlocked',function(){setTimeout(ti
 addEventListener('scc-unlocked',function(){var c=cfg();if(c.on&&c.scanner==='face')setTimeout(function(){huLoad().then(function(h){window._fpkH=h}).catch(function(){})},2500)});
 function scanFace(){var c=cfg();if(!c.on||c.scanner!=='face')return tst('Face recognition is off on this device (Admin → 🙂 Face recognition setup)','warning');if(el&&el.classList.contains('on'))return;return start({entry:true})}
 
-window.FPK={start:start,scanFace:scanFace,setup:setup,forget:forget,audit:audit,count:async function(){return (await load()).length}};
+window.FPK={tokStatus:tokStatus,start:start,scanFace:scanFace,setup:setup,forget:forget,audit:audit,count:async function(){return (await load()).length}};
 })();
