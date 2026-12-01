@@ -263,7 +263,7 @@ function later(ms,done){clearTimeout(resetT);resetT=setTimeout(win&&done?closeWi
 
 var win=false,winOrig=null;
 async function start(opt){
-  opt=opt||{};win=!!opt.win;
+  win=true; // full-screen kiosk removed: always the small window inside Register
   if(!window.SCC_READY||(S.vault&&!CR.key))return tst('Log in first, then start the kiosk','warning');
   if(typeof ROLE==='undefined'||!ROLE)return tst('Log in first, then start the kiosk','warning');
   var c=cfg();
@@ -375,13 +375,12 @@ async function setup(){
   if(typeof ROLE==='undefined'||ROLE!=='adm')return tst('Admin only','warning');
   var c=cfg(),n=0;try{n=(await load()).length}catch(e){}
   var opt=function(v,t){return '<option value="'+v+'"'+(c.scanner===v?' selected':'')+'>'+t+'</option>'};
-  var r=await Swal.fire({title:'🙂 Token kiosk (face / fingerprint)',width:560,showCancelButton:true,showDenyButton:n>0,denyButtonText:'Delete all '+n+' saved faces/fingerprints',confirmButtonText:'Save',
+  var r=await Swal.fire({title:'🙂 Face recognition',width:560,showCancelButton:true,showDenyButton:n>0,denyButtonText:'Delete all '+n+' saved faces',confirmButtonText:'Save',
     html:'<div style="text-align:left;font-size:.85rem;line-height:1.45">'+
-      '<p class="m">Patients are recognised by face (or fingerprint) and get <b>one token per day</b>. Face/fingerprint data stays only on this device ('+n+' saved).</p>'+
-      '<label style="display:block;background:#ecfeff;border-radius:.6rem;padding:.5rem;margin-bottom:.5rem"><input type="checkbox" id="fkOn" style="width:auto"'+(c.on?' checked':'')+'> <b>Use the token kiosk on THIS device</b> (e.g. the reception laptop). Off = no kiosk button here.</label>'+
-      '<label>How patients are recognised</label><select id="fkS" class="swal2-select" style="width:100%;margin:.3rem 0">'+
-        opt('face','📷 Face (camera, no scanner) · recommended')+opt('mantra','Mantra MFS100 fingerprint (MFS100 Client Service)')+opt('secugen','SecuGen Hamster (SecuGen WebAPI)')+opt('demo','Test mode, no scanner')+'</select>'+
-      '<label>Scanner service address (blank = default)</label><input id="fkU" class="swal2-input" style="margin:.3rem 0;width:100%;box-sizing:border-box" placeholder="'+E(URLS[c.scanner]||'')+'" value="'+E(c.url)+'">'+
+      '<p class="m">Register Walk-in scans the patient\'s face; each face gets <b>one token per day</b>. Face data stays only on this device ('+n+' saved).</p>'+
+      '<label style="display:block;background:#ecfeff;border-radius:.6rem;padding:.5rem;margin-bottom:.5rem"><input type="checkbox" id="fkOn" style="width:auto"'+(c.on?' checked':'')+'> <b>Use face recognition on THIS device</b> (the reception laptop). Register Walk-in will then scan the patient\'s face before giving a token.</label>'+
+      '<select id="fkS" style="display:none"><option value="face" selected>face</option></select>'+
+      '<div style="display:none"><label>Scanner service address</label><input id="fkU" class="swal2-input" style="margin:.3rem 0;width:100%;box-sizing:border-box" placeholder="'+E(URLS[c.scanner]||'')+'" value="'+E(c.url)+'"></div>'+
       '<label><input type="checkbox" id="fkL" style="width:auto"'+(c.live!==false?' checked':'')+'> Face: liveness checks (random actions + anti-photo/screen). Keep ON.</label><br>'+
       '<div id="fkCamBox"><label>Camera</label><select id="fkC" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">Default (front camera)</option></select>'+
       '<label>Infrared camera (Level 2, optional)</label><select id="fkI" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">None</option></select>'+
@@ -389,11 +388,11 @@ async function setup(){
       '<button type="button" id="fkIT" class="swal2-confirm swal2-styled" style="background:#475569;margin:.2rem 0">Test infrared camera</button><p id="fkIR" class="m" style="font-size:.8rem"></p></div>'+
       '<label><input type="checkbox" id="fkA" style="width:auto"'+(c.ask?' checked':'')+'> Ask new patients for name and mobile (optional for them)</label><br>'+
       '<label><input type="checkbox" id="fkP" style="width:auto"'+(c.print?' checked':'')+'> Print the token card</label><br>'+
-      '<label><input type="checkbox" id="fkO" style="width:auto"'+((only()||!c.on)?' checked':'')+'> <b>Tokens ONLY by face registration</b> (whole clinic, all devices; turns on with the kiosk): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
+      '<label><input type="checkbox" id="fkO" style="width:auto"'+((only()||!c.on)?' checked':'')+'> <b>Tokens ONLY by face registration</b> (whole clinic, all devices; turns on with face recognition): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
       '<p class="m" style="margin:.5rem 0 0"><b>Stopping resold tokens:</b> turn on Kiosk tokens only, keep the Admin PIN with the doctor, and check <b>🛡 Today\'s token audit</b> daily.</p>'+
-      '<details style="margin-top:.6rem"><summary><b>Face mode</b></summary><p>Works on the reception phone, tablet or a laptop webcam. The patient looks at the camera and does two random actions it asks for (blink, turn head, nod, open mouth). A photo or a recorded video cannot follow random instructions, and an anti-spoof check rejects photos and phone screens.</p><p><b>Mounting (matters as much as the software):</b> fix the tablet/phone on a stand at face height (about 1.5 m), in front of a plain wall, with light falling on the face from the front. Not facing a window. Do not let staff hold the device.</p><p>The first start downloads the face module (about 15 MB) once.</p></details>'+
+      '<details style="margin-top:.6rem"><summary><b>How it works</b></summary><p>Works with the laptop webcam. The patient looks at the camera and does two random actions it asks for (blink, turn head, nod, open mouth). A photo or a recorded video cannot follow random instructions, and an anti-spoof check rejects photos and phone screens.</p><p><b>Mounting (matters as much as the software):</b> fix the tablet/phone on a stand at face height (about 1.5 m), in front of a plain wall, with light falling on the face from the front. Not facing a window. Do not let staff hold the device.</p><p>The first start downloads the face module (about 15 MB) once.</p></details>'+
       '<details><summary><b>Level 2: infrared camera</b></summary><p>A Windows Hello webcam has a second, infrared camera. Phone and monitor screens show nothing in infrared, so screen replays are refused. Plug it into the reception Windows PC, then pick its "IR" camera above and tap <b>Test infrared camera</b>. If the IR picture is missing or black, this browser cannot use it: try Firefox, or return the camera.</p></details>'+
-      '<details><summary><b>Which fingerprint scanner works?</b></summary><p>Only scanners sold with a <b>non-Aadhaar SDK</b>: Mantra MFS100 (install "MFS100 Driver" + "MFS100 Client Service") or SecuGen Hamster Pro 20 (install "SecuGen WebAPI"). <b>Aadhaar L1 / RD service scanners (Morpho MSO 1300 E3 L1, Mantra MFS110 L1, Startek L1) will not work</b>: they lock the fingerprint for UIDAI only.</p><p>The scanner must be plugged into a <b>Windows</b> laptop/PC running this app in Chrome or Edge. Phones cannot read these scanners.</p></details>'+
+      
       '<button type="button" id="fkT" class="swal2-confirm swal2-styled" style="background:#0f766e;margin:.6rem 0 0">Test scanner</button><p id="fkR" class="m"></p></div>',
     didOpen:function(){
       var s=document.getElementById('fkS'),u=document.getElementById('fkU');
@@ -422,7 +421,7 @@ async function setup(){
     },
     preConfirm:function(){return{on:document.getElementById('fkOn').checked,scanner:document.getElementById('fkS').value,url:document.getElementById('fkU').value.trim(),ask:document.getElementById('fkA').checked,live:document.getElementById('fkL').checked,cam:document.getElementById('fkC').value,ir:document.getElementById('fkI').value,print:document.getElementById('fkP').checked,only:document.getElementById('fkO').checked}}});
   if(r.isDenied){
-    var y=await Swal.fire({title:'Delete all saved faces/fingerprints?',text:'Patients will be treated as new next time. Tokens and records are not touched.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#dc2626'});
+    var y=await Swal.fire({title:'Delete all saved faces?',text:'Patients will be treated as new next time. Tokens and records are not touched.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#dc2626'});
     if(y.isConfirmed){DB=[];await store();log('Fingerprint kiosk: all fingerprints deleted');tst('Fingerprints deleted','success')}
     return;
   }
@@ -431,8 +430,8 @@ async function setup(){
   var wasOnly=only();S.fpOnly=!!r.value.only;delete r.value.only;if(wasOnly!==S.fpOnly){S.rxMetaAt=Date.now();log('Face-registration-only tokens turned '+(S.fpOnly?'ON':'OFF')+' (Admin)');try{commit()}catch(e){}try{CloudSync.metaPut&&CloudSync.metaPut()}catch(e){}}
   if((c.live!==false)!==r.value.live)log('⚠️ Face liveness checks turned '+(r.value.live?'ON':'OFF')+' (Admin)');
   camOff();if((c.ir||'')!==(r.value.ir||''))log('Face kiosk infrared camera '+(r.value.ir?'set':'removed')+' (Admin)');
-  if(!!c.on!==!!r.value.on)log('Token kiosk '+(r.value.on?'switched ON':'switched OFF')+' on this device (Admin)');
-  setCfg(Object.assign(c,r.value));addButtons();log('Fingerprint kiosk settings saved ('+c.scanner+')');tst('Saved','success');
+  if(!!c.on!==!!r.value.on)log('Face recognition '+(r.value.on?'switched ON':'switched OFF')+' on this device (Admin)');
+  setCfg(Object.assign(c,r.value));addButtons();log('Face recognition settings saved');tst('Saved','success');
 }
 async function forget(qid){ // remove one patient's fingerprint (by queue entry)
   await load();var b=DB.length;DB=DB.filter(function(x){return x.lq!==qid});if(DB.length!==b){await store();log('Fingerprint deleted for one patient');return true}return false}
@@ -461,7 +460,7 @@ function wrap(){
     o.by=(typeof ROLE!=='undefined'&&ROLE)||'?';
     if(o.source!=='finger'&&only()&&ROLE!=='adm'&&!allow){
       log('⚠️ BLOCKED hand-made token '+(o.tokenNo||'')+' ('+o.by+' login, source '+(o.source||'?')+')');try{save()}catch(e){}
-      tst('Tokens are given only after face registration at the kiosk','error');
+      tst('Tokens are given only after face registration on the reception laptop','error');
       throw new Error('Fingerprint tokens only');
     }
     if(o.source!=='finger')o.hm=allow?'pin':'1';
@@ -477,7 +476,7 @@ function wrap(){
       return start({win:true});
     }
     if(!only()||ROLE==='adm')return walkin.apply(A,arguments);
-    if(!(await adminOk('Tokens are given only after the patient registers their face at the kiosk. Emergency only (kiosk camera not working): to make a token by hand,')))return;
+    if(!(await adminOk('Tokens are given only after the patient\'s face is registered on the reception laptop. Emergency only (camera not working): to make a token by hand,')))return;
     allow=true;try{return await walkin.apply(A,arguments)}finally{allow=false}
   };
   A.scan=async function(raw,src){
@@ -516,13 +515,10 @@ async function audit(){
 
 /* ---------- buttons ---------- */
 function addButtons(){
-  // the kiosk button appears only on devices where Admin switched it on (optional, default off)
-  var g=document.querySelector('#dtb .grid'),on=!!cfg().on,b=document.getElementById('fpkGo');
-  if(!on&&b){var rw=b.parentNode;rw.parentNode.removeChild(rw);b=null}
-  if(on&&g&&!b){b=document.createElement('button');b.id='fpkGo';b.type='button';b.className='g';b.textContent=cfg().scanner==='face'?'🙂 Token kiosk (face)':'🖐 Token kiosk (fingerprint)';b.onclick=start;
-    var row=document.createElement('div');row.className='grid';row.style.cssText='grid-template-columns:1fr;margin-top:.45rem';row.appendChild(b);g.parentNode.insertBefore(row,g.nextSibling)}
+  // face recognition lives inside Register Walk-in only (no full-screen kiosk button)
+  var b=document.getElementById('fpkGo');if(b){var rw=b.parentNode;rw.parentNode.removeChild(rw)}
   var s=document.querySelector('#set .grid');
-  if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Token kiosk setup (face / fingerprint)';a.onclick=setup;s.appendChild(a)}
+  if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Face recognition setup';a.onclick=setup;s.appendChild(a)}
   if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
 }
 function boot(){addButtons();wrap()}
