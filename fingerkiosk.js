@@ -328,20 +328,11 @@ async function scan(){
   if(mode==='entry')return entry(c,tpl);
   var rec=null;
   try{rec=await identify(c,tpl)}catch(e){pad.className='pad bad';icon('✋');setMsg('⚠️ '+E(e.message));later(5000);return}
-  if(rec){
-    var have=todaysToken(rec);
-    if(have){
-      var now=have.id&&S.act===have.id;
-      pad.className='pad ok';icon(now?'🟢':'✅');
-      if(have.id){have.fpAt=Date.now();have.fpN=(have.fpN||0)+1}
-      setMsg('Your token today'+(rec.name?' · '+E(rec.name):'')+'<div class="tok">'+E(have.tokenNo)+'</div>'+
-        (have.status==='Completed'?'<small>Already seen by the doctor today</small>':now?'<b style="color:#4ade80">Your turn now: please go in · లోపలికి వెళ్ళండి</b>':'<small>Only this token is yours. One token per person per day.</small>'));
-      log('Fingerprint check: '+have.tokenNo+(now?' (now serving, verified)':' (no new token given)'));
-      try{save()}catch(e){}
-      later(8000,1);return;
-    }
-    return issue(c,rec,null);
-  }
+  // already has a token today? check this laptop's list AND today's tokens from every device
+  var have=rec?todaysToken(rec):null,tm=null;
+  if(!have&&kind(c)==='face2'){tm=await todayMatch(c,tpl);if(tm&&tm.hit)have=tm.p}
+  if(have)return repeatVisit(c,rec,tpl,have);
+  if(rec)return issue(c,rec,null,{dupOf:tm&&tm.near?tm.p:null});
   var who={name:'',phone:''};
   if(c.ask){
     busy=true;
@@ -357,9 +348,10 @@ async function scan(){
       log('Fingerprint kiosk: refused 2nd token for same mobile ('+dup.tokenNo+')');later(8000,1);return}}
   rec={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^A-Za-z0-9_.-]/g,''),k:kind(c),t:tpl,name:who.name,phone:who.phone,at:Date.now()};
   DB.push(rec);
-  issue(c,rec,true);
+  issue(c,rec,true,{dupOf:tm&&tm.near?tm.p:null});
 }
-async function issue(c,rec,isNew){
+async function issue(c,rec,isNew,x){
+  x=x||{};
   try{
     // 2nd-visit fee if the last visit was within the clinic's window
     var vt='1st';
@@ -367,12 +359,13 @@ async function issue(c,rec,isNew){
     var n=S.ctr;while(S.q.some(function(p){return p.tokenNo===pad3(n)&&p.scanDate===td()}))n++;
     n=await A.wkNo(n);
     var ft=null;try{if(kind(c)==='face2'&&CR.key)ft=await CR.enc(q8(rec.t))}catch(e){}
-    var t=A.add({ft:ft||undefined,tokenNo:pad3(n),name:rec.name||'',visitType:vt,fee:S.fees[vt==='1st'?0:1],cardDate:td(),source:'finger',phone:rec.phone||undefined,fp:rec.id});
+    var nm=(rec.name||'')+(x.rep?' (2nd time today)':'');
+    var t=A.add({ft:ft||undefined,rep:x.rep?x.rep.tokenNo:undefined,repBy:x.rep?ROLE:undefined,dupOf:x.dupOf?x.dupOf.tokenNo:undefined,tokenNo:pad3(n),name:nm,visitType:vt,fee:S.fees[vt==='1st'?0:1],cardDate:td(),source:'finger',phone:rec.phone||undefined,fp:rec.id});
     rec.ld=td();rec.lt=t.tokenNo;rec.lq=t.id;
     await store();
-    log('Fingerprint kiosk: '+(isNew?'new':'returning')+' patient → '+t.tokenNo);
+    log((x.rep?'⚠️ 2nd visit SAME DAY (Admin PIN) → '+t.tokenNo+', first token '+x.rep.tokenNo:'Face registration: '+(isNew?'new':'returning')+' patient → '+t.tokenNo)+(x.dupOf?' · ⚠️ looks like '+x.dupOf.tokenNo:''));
     pad.className='pad ok';icon('✅');
-    setMsg((isNew?'Welcome':'Welcome back')+(rec.name?', '+E(rec.name):'')+'! Your token<div class="tok">'+E(t.tokenNo)+'</div><small>'+(vt==='2nd'?'Review visit':'')+'</small>');
+    setMsg((x.rep?'2nd visit today'+(rec.name?' · '+E(rec.name):'')+'. Your token':(isNew?'Welcome':'Welcome back')+(rec.name?', '+E(rec.name):'')+'! Your token')+'<div class="tok">'+E(t.tokenNo)+'</div><small>'+(x.rep?'Marked: 2nd time today':vt==='2nd'?'Review visit':'')+'</small>');
     if(c.print){try{A.card(t,c.style||S.cfg.cardStyle)}catch(e){console.warn(e)}}
     later(9000,1);
   }catch(e){
@@ -380,6 +373,34 @@ async function issue(c,rec,isNew){
     if(isNew)DB=DB.filter(function(x){return x!==rec});
     pad.className='pad bad';icon('✋');setMsg('⚠️ Could not make a token. Please ask at reception.');later(6000);
   }
+}
+async function todayMatch(c,tpl){ // best match among today's tokens on all devices
+  var d=td(),list=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d}),best=null,bs=0,thr=+c.thr||0.6;
+  for(var i=0;i<list.length;i++){var f=await faceOf(list[i]);if(!f)continue;var v=sim(tpl,f);if(v>bs){bs=v;best=list[i]}}
+  if(!best)return null;
+  return{p:best,s:bs,hit:bs>=thr,near:bs<thr&&bs>=thr-0.1};
+}
+function repeatVisit(c,rec,tpl,have){
+  var now=have.id&&S.act===have.id;
+  pad.className='pad ok';icon(now?'🟢':'✅');
+  if(have.id){have.fpAt=Date.now();have.fpN=(have.fpN||0)+1}
+  var done=have.status==='Completed'||have.status==='No-Show'||have.status==='Cancelled';
+  setMsg('Already registered today'+(rec&&rec.name?' · '+E(rec.name):have.name?' · '+E(have.name):'')+'<div class="tok">'+E(have.tokenNo)+'</div>'+
+    (done?'<small>Status: '+E(have.status)+'. One token per person per day.</small>':now?'<b style="color:#4ade80">Your turn now: please go in · లోపలికి వెళ్ళండి</b>':'<small>Only this token is yours. One token per person per day.</small>')+
+    '<br><button type="button" id="fpkAgain" style="margin-top:.5rem;background:#fff2;color:#fff;border:1px solid #fff6;min-height:2rem;font-size:.8rem;padding:.25rem .7rem">Another visit today (Admin PIN)</button>');
+  log('Face registration: same person again, no new token ('+have.tokenNo+', '+(have.status||'?')+')');
+  try{save()}catch(e){}
+  var b=document.getElementById('fpkAgain');
+  if(b)b.onclick=async function(){
+    clearTimeout(resetT);
+    if(!(await adminOk('This patient already has '+have.tokenNo+' today. A second token will be marked "2nd time today".'))){later(4000,1);return}
+    if(!rec){ // face known only from another device's token: keep it here too
+      rec={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).replace(/[^A-Za-z0-9_.-]/g,''),k:kind(c),t:tpl,name:(have.name||'').replace(/ \(2nd time today\)$/,''),phone:have.phone||'',at:Date.now()};
+      DB.push(rec);
+    }
+    issue(c,rec,false,{rep:have});
+  };
+  clearTimeout(resetT);resetT=setTimeout(closeWin,12000);
 }
 function pad3(n){return 'OPD-'+String(n).padStart(3,'0')}
 
@@ -478,6 +499,10 @@ function wrap(){
       throw new Error('Fingerprint tokens only');
     }
     if(o.source!=='finger')o.hm=allow?'pin':'1';
+    if(o.source!=='finger'&&o.phone){ // hand-made token for a mobile that already has one today = 2nd time today
+      var d0=(S.q||[]).concat(S.arch||[]).find(function(p){return p.phone===o.phone&&p.scanDate===td()&&p.status!=='Cancelled'});
+      if(d0&&!o.rep){o.rep=d0.tokenNo;o.repBy=o.by;o.name=(o.name||'')+' (2nd time today)';log('⚠️ 2nd visit SAME DAY (hand-made, same mobile as '+d0.tokenNo+')')}
+    }
     var t=add.call(A,o);
     if(o.source!=='finger')log('Hand-made token '+t.tokenNo+' by '+o.by+(allow?' (Admin PIN)':''));
     return t;
@@ -511,7 +536,7 @@ async function audit(){
   if(ROLE!=='doc'&&ROLE!=='adm')return tst('Doctor or Admin only','warning');
   var d=td(),q=(S.q||[]).concat(S.arch||[]).filter(function(p){return p.scanDate===d}).sort(function(a,b){return (+a.tokenNo.slice(4))-(+b.tokenNo.slice(4))});
   var n=function(p){return +String(p.tokenNo).slice(4)};
-  var hand=q.filter(function(p){return p.source!=='finger'});
+  var hand=q.filter(function(p){return p.source!=='finger'}),rep=q.filter(function(p){return p.rep}),dup=q.filter(function(p){return p.dupOf});
   var seen=q.filter(function(p){return p.calledAtTimestamp});
   // out of turn: called while a lower-numbered token was still waiting (not marked late/no-show before)
   var jump=seen.filter(function(p){return q.some(function(o){return n(o)<n(p)&&o.scannedAt<p.calledAtTimestamp&&(!o.calledAtTimestamp||o.calledAtTimestamp>p.calledAtTimestamp)&&o.status!=='No-Show'&&!o.lateShift})});
@@ -521,6 +546,8 @@ async function audit(){
   var li=function(a,f){return a.length?'<ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">'+a.map(function(p){return '<li>'+f(p)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0 .6rem">None ✅</p>'};
   Swal.fire({title:'🛡 Today\'s token audit',width:600,html:'<div style="text-align:left;font-size:.85rem">'+
     '<p><b>'+q.length+'</b> tokens · <b>'+(q.length-hand.length)+'</b> by fingerprint · <b>'+hand.length+'</b> hand-made · kiosk-only rule: <b>'+(only()?'ON':'OFF')+'</b></p>'+
+    '<b style="color:#991b1b">2nd visit the same day</b>'+li(rep,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · first token '+E(p.rep)+(p.source==='finger'?' · Admin PIN used on '+E(p.repBy||'?')+' login':' · hand-made by '+E(p.repBy||'?'))})+
+    '<b style="color:#991b1b">Possible same person (face looks like another token today)</b>'+li(dup,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' ≈ '+E(p.dupOf)})+
     '<b>Hand-made tokens</b>'+li(hand,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · by '+E(p.by||'?')+(p.hm==='pin'?' (Admin PIN)':'')+' · '+ft(p.scannedAt)})+
     '<b>Called out of turn</b>'+li(jump,function(p){return E(p.tokenNo)+' called at '+ft(p.calledAtTimestamp)+' while a lower number was waiting'})+
     '<b>Many kiosk tokens in a few minutes</b>'+(burst.length?'<ul style="margin:.2rem 0;padding-left:1.1rem">'+burst.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0">None ✅</p>')+
