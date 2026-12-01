@@ -261,8 +261,10 @@ function icon(x){if(isFace()&&camV){if(!pad.contains(camV)){pad.innerHTML='';pad
 function idle(){clearTimeout(resetT);busy=false;pad.className='pad';icon('👆');setMsg('Ready');if(isFace()&&el&&el.classList.contains('on'))setTimeout(function(){if(!busy)scan()},700)}
 function later(ms,done){clearTimeout(resetT);resetT=setTimeout(win&&done?closeWin:idle,win&&done?Math.min(ms||9000,7000):(ms||9000))}
 
-var win=false,winOrig=null;
+var win=false,winOrig=null,mode='reg',qrWas=false;
 async function start(opt){
+  opt=opt||{};mode=opt.entry?'entry':'reg';
+  if(mode==='entry'){qrWas=!!(document.getElementById('scan')&&document.getElementById('scan').classList.contains('on'));try{await A.stop()}catch(e){}} // the QR scanner holds the same webcam
   win=true; // full-screen kiosk removed: always the small window inside Register
   if(!window.SCC_READY||(S.vault&&!CR.key))return tst('Log in first, then start the kiosk','warning');
   if(typeof ROLE==='undefined'||!ROLE)return tst('Log in first, then start the kiosk','warning');
@@ -272,7 +274,8 @@ async function start(opt){
   var fm=c.scanner==='face';
   el.querySelector('#fpkSub').innerHTML=fm?'Look at the camera and follow the instructions · కెమెరా వైపు చూసి సూచనలు పాటించండి':'Put your <b>right thumb</b> on the scanner, then tap the circle · కుడి బొటనవేలు స్కానర్ మీద ఉంచి, వృత్తాన్ని నొక్కండి';
   el.querySelector('#fpkNote').textContent='One token per person per day. '+(fm?'Your face is turned into a number pattern (no photo is kept)':'Your fingerprint is kept')+' only on this clinic device, to recognise you on your next visit. It is not shared or used for anything else. Prefer not to? Please ask at reception.';
-  el.classList.toggle('win',win);el.querySelector('#fpkH').textContent=win?'🙂 Face registration · ముఖ నమోదు':((S.cfg&&S.cfg.name)||'Clinic');
+  el.querySelector('#fpkHand').style.display=mode==='entry'?'none':'';
+  el.classList.toggle('win',win);el.querySelector('#fpkH').textContent=mode==='entry'?'🙂 Scan Face · entry check':win?'🙂 Face registration · ముఖ నమోదు':((S.cfg&&S.cfg.name)||'Clinic');
   el.classList.add('on');document.body.classList.add('fpk-on');pad.className='pad';pad.textContent=fm?'🙂':'👆';
   setMsg(fm?'Starting camera…':'Connecting to scanner…');
   try{setMsg(E(await DRV[c.scanner].info(c)));idle()}catch(e){setMsg('⚠️ '+E(e.message)+'<br><small style="font-weight:400;opacity:.8">Admin: check the kiosk setup</small>')}
@@ -281,7 +284,7 @@ async function start(opt){
   try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}
   if(window.Kiosk&&Kiosk.on&&Kiosk.on())try{Kiosk.full()}catch(e){}
 }
-function closeWin(){if(!win||!el)return;capGen++;camOff();clearTimeout(resetT);busy=false;el.classList.remove('on','win');document.body.classList.remove('fpk-on');win=false}
+function closeWin(){if(!win||!el)return;capGen++;camOff();clearTimeout(resetT);busy=false;el.classList.remove('on','win');document.body.classList.remove('fpk-on');win=false;if(mode==='entry'&&qrWas&&document.getElementById('scan').classList.contains('on'))setTimeout(function(){try{A.start()}catch(e){}},300);mode='reg'}
 async function byHand(){ // emergency: no face (camera broken)
   if(!winOrig)return;
   if(only()&&ROLE!=='adm'){if(!(await adminOk('Tokens are given only after face registration. Emergency only (camera not working): to make a token by hand,')))return;}
@@ -314,6 +317,7 @@ async function scan(){
     if(e.message==='cancel')return idle();
     pad.className='pad bad';icon('✋');setMsg('⚠️ '+E(e.message));later(5000);return}
   setMsg('Checking…');
+  if(mode==='entry')return entry(c,tpl);
   var rec=null;
   try{rec=await identify(c,tpl)}catch(e){pad.className='pad bad';icon('✋');setMsg('⚠️ '+E(e.message));later(5000);return}
   if(rec){
@@ -354,7 +358,8 @@ async function issue(c,rec,isNew){
     if(rec.ld){var days=Math.round((new Date(td()+'T00:00:00')-new Date(rec.ld+'T00:00:00'))/864e5);if(days<=((S.cfg&&S.cfg.win)||10))vt='2nd'}
     var n=S.ctr;while(S.q.some(function(p){return p.tokenNo===pad3(n)&&p.scanDate===td()}))n++;
     n=await A.wkNo(n);
-    var t=A.add({tokenNo:pad3(n),name:rec.name||'',visitType:vt,fee:S.fees[vt==='1st'?0:1],cardDate:td(),source:'finger',phone:rec.phone||undefined,fp:rec.id});
+    var ft=null;try{if(kind(c)==='face2'&&CR.key)ft=await CR.enc(q8(rec.t))}catch(e){}
+    var t=A.add({ft:ft||undefined,tokenNo:pad3(n),name:rec.name||'',visitType:vt,fee:S.fees[vt==='1st'?0:1],cardDate:td(),source:'finger',phone:rec.phone||undefined,fp:rec.id});
     rec.ld=td();rec.lt=t.tokenNo;rec.lq=t.id;
     await store();
     log('Fingerprint kiosk: '+(isNew?'new':'returning')+' patient → '+t.tokenNo);
@@ -517,6 +522,12 @@ async function audit(){
 function addButtons(){
   // face recognition lives inside Register Walk-in only (no full-screen kiosk button)
   var b=document.getElementById('fpkGo');if(b){var rw=b.parentNode;rw.parentNode.removeChild(rw)}
+  var on=!!cfg().on&&cfg().scanner==='face',sg=document.querySelector('#scan .grid'),f1=document.getElementById('fpkSF');
+  if(on&&sg&&!f1){f1=document.createElement('button');f1.id='fpkSF';f1.type='button';f1.textContent='🙂 Scan Face';f1.onclick=scanFace;sg.appendChild(f1)}
+  if(!on&&f1)f1.remove();
+  var qb=document.querySelector('#rec .qa.b2'),f2=document.getElementById('fpkSF2');
+  if(on&&qb&&!f2){f2=document.createElement('button');f2.id='fpkSF2';f2.type='button';f2.className='qa b2';f2.innerHTML='<span class="ic">🙂</span><span class="tx"><b>Scan Face</b><small>Find the token by face, like the QR</small></span>';f2.onclick=scanFace;qb.parentNode.insertBefore(f2,qb.nextSibling)}
+  if(!on&&f2)f2.remove();
   var s=document.querySelector('#set .grid');
   if(s&&!document.getElementById('fpkSet')){var a=document.createElement('button');a.id='fpkSet';a.type='button';a.className='g';a.textContent='🙂 Face recognition setup';a.onclick=setup;s.appendChild(a)}
   if(s&&!document.getElementById('fpkAud')){var u=document.createElement('button');u.id='fpkAud';u.type='button';u.className='g';u.textContent='🛡 Today\'s token audit';u.onclick=audit;s.appendChild(u)}
@@ -525,5 +536,37 @@ function boot(){addButtons();wrap()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 addEventListener('scc-unlocked',function(){DB=null;boot()});
 
-window.FPK={start:start,setup:setup,forget:forget,audit:audit,count:async function(){return (await load()).length}};
+/* ---------- Scan Face = entry check, like scanning the QR ticket ----------
+   Each face token carries its face pattern (8-bit, encrypted with the clinic key) for that day only,
+   so any clinic device with face recognition on can find the token. tidy() removes it after the day. */
+function q8(v){var m=0;v.forEach(function(x){m=Math.max(m,Math.abs(x))});m=m||1;var b=new Int8Array(v.length);for(var i=0;i<v.length;i++)b[i]=Math.round(v[i]/m*127);
+  var s2='';for(var j=0;j<b.length;j++)s2+=String.fromCharCode(b[j]&255);return JSON.stringify({m:m,b:btoa(s2)})}
+function dq8(t){var o=JSON.parse(t),r=atob(o.b),v=new Array(r.length);for(var i=0;i<r.length;i++){var x=r.charCodeAt(i);if(x>127)x-=256;v[i]=x/127*o.m}return v}
+async function faceOf(p){
+  if(p.ft&&CR.key){try{return dq8(await CR.dec(p.ft))}catch(e){}}
+  try{await load();var r=(DB||[]).find(function(x){return x.lq===p.id&&(x.k||'fp')==='face2'});if(r)return r.t}catch(e){}
+  return null;
+}
+async function entry(c,tpl){
+  var d=td(),list=(S.q||[]).filter(function(p){return p.scanDate===d&&p.status!=='Cancelled'}),best=null,bs=0;
+  for(var i=0;i<list.length;i++){var f=await faceOf(list[i]);if(!f)continue;var x=sim(tpl,f);if(x>bs){bs=x;best=list[i]}}
+  if(!best||bs<(+c.thr||0.6)){
+    var rec=null;try{await load();rec=await identify(c,tpl)}catch(e){}
+    pad.className='pad bad';icon('✋');
+    setMsg(rec?'⛔ '+E(rec.name||'This patient')+' has <b>no token today</b>.<br><small>Please register first.</small>':'⛔ <b>No token today for this face.</b><br><small>Please register at reception.</small>');
+    log('🚫 Face entry check: no token today'+(rec&&rec.name?' ('+rec.name+')':''));later(6000,1);return;
+  }
+  best.fpAt=Date.now();best.fpBy=ROLE;
+  log('✅ Face entry check: '+best.tokenNo+' ('+best.status+')');try{commit()}catch(e){try{save()}catch(e2){}}
+  var docSide=ROLE==='doc'||(ROLE==='adm'&&A.dev&&A.dev()==='doc');
+  if(docSide&&best.status!=='Completed'){pad.className='pad ok';icon('✅');setMsg('✅ '+E(best.tokenNo)+(best.name?' · '+E(best.name):''));setTimeout(function(){closeWin();A.docScan(best)},900);return}
+  pad.className='pad ok';icon('✅');
+  setMsg('✅ Entry OK'+'<div class="tok">'+E(best.tokenNo)+'</div>'+(best.name?E(best.name)+' · ':'')+'<small>'+E(best.status||'')+'</small>');
+  later(7000,1);
+}
+function tidy(){if(!window.SCC_READY)return;var d=td(),ch=false;[S.q||[],S.arch||[]].forEach(function(l){l.forEach(function(p){if(p&&p.ft&&p.scanDate!==d){delete p.ft;ch=true}})});if(ch)try{save()}catch(e){}}
+setInterval(tidy,60000);addEventListener('scc-unlocked',function(){setTimeout(tidy,3000)});
+function scanFace(){var c=cfg();if(!c.on||c.scanner!=='face')return tst('Face recognition is off on this device (Admin → 🙂 Face recognition setup)','warning');if(el&&el.classList.contains('on'))return;return start({entry:true})}
+
+window.FPK={start:start,scanFace:scanFace,setup:setup,forget:forget,audit:audit,count:async function(){return (await load()).length}};
 })();
