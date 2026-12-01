@@ -529,6 +529,10 @@ function wrap(){
     // pre-printed batch cards (QR scan or typed card number) register as before: no face, no PIN.
     // They are counted against the printed batches in Today's token audit.
     if(raw&&!/^SCC[01]\./.test(String(raw).trim())){
+      // the camera reads the same card many times a second: handle it once
+      var key=String(raw).trim();if(cardBusy||(key===lastCard&&Date.now()-lastCardAt<6000))return;
+      lastCard=key;lastCardAt=Date.now();cardBusy=true;
+      try{
       var pt=String(qrRead(raw)).trim().split('|'),dg=(pt[0]||'').replace(/\D/g,''),tk=dg?pad3(+dg):'',cd=pt[1]||'',bid=String(pt[2]||'').toUpperCase();
       if(tk&&!(S.q||[]).some(function(p){return p.tokenNo===tk&&p.scanDate===td()})){ // a new card, not a token already in today's list
         var why=cardProblem(+dg,cd,bid,src);
@@ -539,6 +543,7 @@ function wrap(){
         }
       }
       allow='card';try{return await scanF.apply(A,arguments)}finally{allow=false}
+      }finally{cardBusy=false;lastCardAt=Date.now()}
     }
     return scanF.apply(A,arguments);
   };
@@ -573,6 +578,7 @@ async function audit(){
 }
 
 // printed A4 cards work only if their batch (ID inside the QR) was printed today, after the last reset/delete
+var cardBusy=false,lastCard='',lastCardAt=0;
 function cardProblem(num,cd,bid,src){
   var d=td(),vb=(S.batches||[]).filter(function(b){return (b.at||0)>(S.wipeAt||0)&&b.date===d});
   if(cd&&cd!==d)return 'it is dated '+cd+', not today (old card)';
@@ -583,7 +589,10 @@ function cardProblem(num,cd,bid,src){
     return '';
   }
   if(src==='manual')return vb.some(function(b){return num>=b.from&&num<=b.to})?'':'no batch printed today has this number';
-  return 'it was printed before batch IDs were added (please reprint cards)';
+  // cards printed before batch IDs existed: still accepted if dated today and nothing was reset/deleted today
+  var sod=new Date(d+'T00:00:00').getTime();
+  if(cd===d&&(S.wipeAt||0)<sod){log('Old-style card (no batch ID) accepted: dated today, no reset today');return ''}
+  return 'it was printed before batch IDs were added and the data was reset/deleted since (please reprint cards)';
 }
 
 /* ---------- buttons ---------- */
