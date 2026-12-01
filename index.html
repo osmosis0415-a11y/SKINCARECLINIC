@@ -1171,7 +1171,7 @@ dayRoll(){if(!window.SCC_READY||(S.vault&&!CR.key))return false;const td=today()
 archiveGone(list){const ids=new Set(S.arch.map(x=>x.id));let n=0;(list||[]).forEach(p=>{if(p&&p.id&&!ids.has(p.id)){S.arch.push(p);ids.add(p.id);n++}});return n},
 unclosedNote(){if(ROLE!=='adm'||!(S.unclosed||[]).length||A._ucShown)return;A._ucShown=1;
   Swal.fire({icon:'warning',title:'Day not closed',html:'<div style="text-align:left;font-size:.88rem">'+S.unclosed.map(d=>'<b>'+fd(d)+'</b>').join(', ')+' was not closed with 🌙 Close day, so its tokens were moved to past days automatically. <b>The cash was not counted.</b> Check the Finance report for that day.</div>',confirmButtonText:'OK, noted',showCancelButton:true,cancelButtonText:'Remind me later'}).then(r=>{if(r.isConfirmed){L('Unclosed day(s) noted: '+S.unclosed.join(', '));S.unclosed=[];commit()}})},
-wipeLocal(at){HIST.A=HIST.R=true;S.q=[];S.arch=[];S.log=[];S.act=null;S.ctr=1;UNDO=[];S.wipeAt=at;S.qb=null;S.batches=[];RXREC=[];window.RxPad&&RxPad.setRecords&&RxPad.setRecords([]);try{localStorage.removeItem('scc_rx_rec')}catch(e){}},
+wipeLocal(at){HIST.A=HIST.R=true;S.q=[];S.arch=[];S.log=[];S.act=null;S.ctr=1;UNDO=[];S.wipeAt=at;S.qb=null;S.deadBatches=(S.deadBatches||[]).concat((S.batches||[]).map(b=>b.id)).slice(-500);S.batches=[];RXREC=[];window.RxPad&&RxPad.setRecords&&RxPad.setRecords([]);try{localStorage.removeItem('scc_rx_rec')}catch(e){}},
 dev(){try{return localStorage.getItem('scc_device_role')||'any'}catch(e){return'any'}},
 lkLabel(){const d=A.dev(),el=$('lkd');if(el)el.textContent=d==='doc'?'👨‍⚕️ Doctor screen (Doctor or Admin PIN)':d==='rec'?'🧾 Reception phone (Reception or Admin PIN)':'Doctor · Reception · Admin'},
 async users(){

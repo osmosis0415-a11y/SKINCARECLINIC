@@ -596,7 +596,13 @@ function cardProblem(num,cd,bid,src,sl){
   if(cd&&cd!==d)return 'it is dated '+cd+', not today (old card)';
   if(bid){
     var b=vb.find(function(x){return String(x.id).toUpperCase()===bid});
-    if(!b)return 'its batch '+bid+' is not valid any more (cancelled by a reset/delete, not printed today, or wrong session)';
+    if(!b){
+      if((S.deadBatches||[]).some(function(x){return String(x).toUpperCase()===bid}))return 'its batch '+bid+' was cancelled by a reset/delete';
+      var known=(S.batches||[]).some(function(x){return String(x.id).toUpperCase()===bid}),sod0=new Date(d+'T00:00:00').getTime();
+      // printed on another device (no cloud sync): accept a card dated today if nothing was reset/deleted today
+      if(!known&&cd===d&&(S.wipeAt||0)<sod0){log('Card from a batch printed on another device accepted (dated today, no reset today): '+bid);return ''}
+      return 'its batch '+bid+' is not valid any more (cancelled by a reset/delete, not printed for today, or wrong session)';
+    }
     if(num<b.from||num>b.to)return 'this number is not part of its batch';
     return '';
   }
