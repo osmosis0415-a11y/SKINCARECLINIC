@@ -153,7 +153,7 @@ function sim(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length||
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var r=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1),t=a[i];a[i]=a[r];a[r]=t}return a}
 var capGen=0;
 async function faceCapture(){
-  var c=cfg(),live=c.live!==false,my=++capGen,h=await huLoad();window._fpkH=h;
+  var c=cfg(),live=c.live!==false,strict=c.strict===true,ent=mode==='entry',sawBlink=false,my=++capGen,h=await huLoad();window._fpkH=h;
   var v=await camOn();
   if(pad&&!pad.contains(v)){pad.innerHTML='';pad.appendChild(v)}
   var last='',say=function(m){if(m!==last){last=m;setMsg(m)}};
@@ -161,7 +161,7 @@ async function faceCapture(){
   var steady=0,embs=[],real=[],liv=[],irHits=0,irTries=0,b0=null,chal=null,ci=0,cs=null,t0=0,phase='look';
   function reset(){steady=0;embs=[];real=[];liv=[];irHits=0;irTries=0;b0=null;chal=null;ci=0;cs=null;phase='look';pad.className='pad'}
   while(true){
-    stop();await sleep(60);
+    stop();await sleep(25);
     var r=await h.detect(v);stop();
     var faces=(r.face||[]).filter(function(f){return (f.score||0)>0.5});
     if(!faces.length){if(phase!=='look'&&Date.now()-t0>3000)reset();if(phase==='look')say('Look at the camera · కెమెరా వైపు చూడండి');continue}
@@ -174,20 +174,25 @@ async function faceCapture(){
       var L=light(v);if(L<55){steady=0;say('More light on your face, please · ముఖంపై వెలుతురు కావాలి');continue}if(L>235){steady=0;say('Too bright behind or on you');continue}
       if(Math.abs(ang.yaw)>0.3||Math.abs(ang.pitch)>0.3){steady=0;say('Look straight at the camera');continue}
       if((f.faceScore||f.score||0)<0.7){steady=0;say('Hold still…');continue}
-      if(++steady<3){say('Hold still…');continue}
+      if(irV&&irTries<40){irTries++;try{var r0=await h.detect(irV);if((r0.face||[]).filter(function(x){return (x.score||0)>0.5}).length===1)irHits++}catch(e){}}
+      if(embs.length&&/blink/.test(g))sawBlink=true; // natural blink while standing still
+      if(++steady<2){say('Hold still…');continue}
       if(f.embedding&&f.embedding.length){embs.push(Array.from(f.embedding));if(typeof f.real==='number')real.push(f.real);if(typeof f.live==='number')liv.push(f.live)}
       say('Hold still…');
-      if(embs.length>=4){
+      if(embs.length>=(ent?2:3)){
         b0={yaw:ang.yaw,pitch:ang.pitch};
         if(!live)return mean(embs);
-        chal=shuffle(CH).slice(0,2);ci=0;cs=null;t0=Date.now();phase='chal';pad.className='pad busy';
+        if(ent&&!strict){verdict();return mean(embs)} // entry check: no instructions, passive anti-spoof only
+        if(strict)chal=shuffle(CH).slice(0,2);
+        else{chal=[{k:'blink',t:'Blink once 👁 · ఒకసారి కళ్ళు ఆర్పండి',quiet:2500}];if(sawBlink){verdict();return mean(embs)}} // a natural blink already seen = done
+        ci=0;cs=null;t0=Date.now();phase='chal';pad.className='pad busy';
       }
       continue;
     }
     // challenge phase: keep collecting anti-spoof / liveness scores and the IR check
     if(typeof f.real==='number')real.push(f.real);if(typeof f.live==='number')liv.push(f.live);
     if(irV&&irTries<40&&irTries%2===0){irTries++;try{var ri=await h.detect(irV);var fi=(ri.face||[]).filter(function(x){return (x.score||0)>0.5});if(fi.length===1)irHits++}catch(e){}}else if(irV)irTries++;
-    var ch=chal[ci];say((ci+1)+'/2 · '+ch.t);
+    var ch=chal[ci];say(ch.quiet&&Date.now()-t0<ch.quiet?'Hold still…':(chal.length>1?(ci+1)+'/'+chal.length+' · ':'')+ch.t);
     if(Date.now()-t0>9000){reset();say('Let\'s try again · మళ్ళీ ప్రయత్నిద్దాం');await sleep(900);continue}
     var done=false;
     if(ch.k==='blink'){if(/blink/.test(g))done=true}
@@ -198,11 +203,14 @@ async function faceCapture(){
     // same person after the action?
     if(f.embedding&&sim(Array.from(f.embedding),mean(embs))<0.55){reset();say('Face changed. Let\'s start again');await sleep(900);continue}
     ci++;cs=null;t0=Date.now();
-    if(ci<2){await sleep(250);continue}
+    if(ci<chal.length){await sleep(250);continue}
+    verdict();
+    return mean(embs);
+  }
+  function verdict(){
     var avgR=real.length?real.reduce(function(a,b){return a+b},0)/real.length:1,avgL=liv.length?liv.reduce(function(a,b){return a+b},0)/liv.length:1;
     if(avgR<(+c.realMin||0.5)||avgL<(+c.liveMin||0.5)){log('⚠️ Face kiosk: possible photo/screen refused (real '+avgR.toFixed(2)+', live '+avgL.toFixed(2)+')');throw new Error('Could not confirm a live face. Please ask at reception.')}
-    if(irV&&irHits<2){log('⚠️ Face kiosk: no face in infrared (screen or photo?) refused');throw new Error('Could not confirm a live face (infrared). Please ask at reception.')}
-    return mean(embs);
+    if(irV&&irTries>=4&&irHits<2){log('⚠️ Face kiosk: no face in infrared (screen or photo?) refused');throw new Error('Could not confirm a live face (infrared). Please ask at reception.')}
   }
 }
 DRV.face={
@@ -258,8 +266,8 @@ function mount(){
 }
 function setMsg(h){msg.innerHTML=h}
 function icon(x){if(isFace()&&camV){if(!pad.contains(camV)){pad.innerHTML='';pad.appendChild(camV)}return}pad.textContent=x}
-function idle(){clearTimeout(resetT);busy=false;pad.className='pad';icon('👆');setMsg('Ready');if(isFace()&&el&&el.classList.contains('on'))setTimeout(function(){if(!busy)scan()},700)}
-function later(ms,done){clearTimeout(resetT);resetT=setTimeout(win&&done?closeWin:idle,win&&done?Math.min(ms||9000,7000):(ms||9000))}
+function idle(){clearTimeout(resetT);busy=false;pad.className='pad';icon('👆');setMsg('Ready');if(isFace()&&el&&el.classList.contains('on'))setTimeout(function(){if(!busy)scan()},300)}
+function later(ms,done){clearTimeout(resetT);resetT=setTimeout(win&&done?closeWin:idle,win&&done?Math.min(ms||9000,4000):(ms||9000))}
 
 var win=false,winOrig=null,mode='reg',qrWas=false;
 async function start(opt){
@@ -391,6 +399,7 @@ async function setup(){
       '<label>Infrared camera (Level 2, optional)</label><select id="fkI" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">None</option></select>'+
       '<div id="fkPrev" style="display:flex;gap:.4rem;margin:.3rem 0"></div>'+
       '<button type="button" id="fkIT" class="swal2-confirm swal2-styled" style="background:#475569;margin:.2rem 0">Test infrared camera</button><p id="fkIR" class="m" style="font-size:.8rem"></p></div>'+
+      '<label><input type="checkbox" id="fkSt" style="width:auto"'+(c.strict?' checked':'')+'> Strict mode: 2 random actions (slower; use only if you suspect cheating)</label><br>'+
       '<label><input type="checkbox" id="fkA" style="width:auto"'+(c.ask?' checked':'')+'> Ask new patients for name and mobile (optional for them)</label><br>'+
       '<label><input type="checkbox" id="fkP" style="width:auto"'+(c.print?' checked':'')+'> Print the token card</label><br>'+
       '<label><input type="checkbox" id="fkO" style="width:auto"'+((only()||!c.on)?' checked':'')+'> <b>Tokens ONLY by face registration</b> (whole clinic, all devices; turns on with face recognition): any token made by hand, by card scan or typed number needs the Admin PIN</label>'+
@@ -424,7 +433,7 @@ async function setup(){
         var cc=Object.assign({},c,{scanner:s.value,url:u.value.trim()});
         try{o.textContent='✅ '+(await DRV[cc.scanner].info(cc))}catch(e){o.textContent='❌ '+e.message}};
     },
-    preConfirm:function(){return{on:document.getElementById('fkOn').checked,scanner:document.getElementById('fkS').value,url:document.getElementById('fkU').value.trim(),ask:document.getElementById('fkA').checked,live:document.getElementById('fkL').checked,cam:document.getElementById('fkC').value,ir:document.getElementById('fkI').value,print:document.getElementById('fkP').checked,only:document.getElementById('fkO').checked}}});
+    preConfirm:function(){return{on:document.getElementById('fkOn').checked,scanner:document.getElementById('fkS').value,url:document.getElementById('fkU').value.trim(),ask:document.getElementById('fkA').checked,live:document.getElementById('fkL').checked,strict:document.getElementById('fkSt').checked,cam:document.getElementById('fkC').value,ir:document.getElementById('fkI').value,print:document.getElementById('fkP').checked,only:document.getElementById('fkO').checked}}});
   if(r.isDenied){
     var y=await Swal.fire({title:'Delete all saved faces?',text:'Patients will be treated as new next time. Tokens and records are not touched.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#dc2626'});
     if(y.isConfirmed){DB=[];await store();log('Fingerprint kiosk: all fingerprints deleted');tst('Fingerprints deleted','success')}
@@ -566,6 +575,7 @@ async function entry(c,tpl){
 }
 function tidy(){if(!window.SCC_READY)return;var d=td(),ch=false;[S.q||[],S.arch||[]].forEach(function(l){l.forEach(function(p){if(p&&p.ft&&p.scanDate!==d){delete p.ft;ch=true}})});if(ch)try{save()}catch(e){}}
 setInterval(tidy,60000);addEventListener('scc-unlocked',function(){setTimeout(tidy,3000)});
+addEventListener('scc-unlocked',function(){var c=cfg();if(c.on&&c.scanner==='face')setTimeout(function(){huLoad().then(function(h){window._fpkH=h}).catch(function(){})},2500)});
 function scanFace(){var c=cfg();if(!c.on||c.scanner!=='face')return tst('Face recognition is off on this device (Admin → 🙂 Face recognition setup)','warning');if(el&&el.classList.contains('on'))return;return start({entry:true})}
 
 window.FPK={start:start,scanFace:scanFace,setup:setup,forget:forget,audit:audit,count:async function(){return (await load()).length}};
