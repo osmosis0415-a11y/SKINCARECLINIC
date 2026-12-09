@@ -11,6 +11,7 @@ var DEF={enabled:true,clinicEn:'',clinicTe:'',addrEn:'',addrTe:'',phone:'',noApp
   docEn:'',docTe:'',qual:'',fellow:'',spec:'',council:'',regNo:'',paper:'A5',header:'full',topMM:70,bottomMM:40,leftMM:9,rightMM:9,edgeMM:7,scale:100,
   telugu:true,showQR:true,printAt:'doctor',patientNote:'Not to buy medicines on old prescription.',pharmNote:'Not to supply medicines on old prescription.',
   teNote:'పై మందులు డాక్టర్ గారికి చూపించిన తరువాత వాడవలెను',footerAd:'',myDrugs:[]};
+var OPS=['DENTAL','ENT','PHYSICIAN','PAEDIATRIC','GYNAEC','OPHTHAL','ORTHO','PSYCHIATRY','SURGICAL'];
 var FORMS=['TAB','CAP','SYP','SUSP','DROPS','CREAM','OINT','GEL','LOTION','SOLN','SOAP','SHAMPOO','POWDER','SERUM','INJ','KIT','OTHER'];
 var DOSES=['1-0-0','0-1-0','0-0-1','1-0-1','1-1-1','1-1-1-1','½-0-½','0-0-½','Apply once daily','Apply twice daily','Apply at night','Apply thrice daily','Twice weekly','Once weekly','SOS (if needed)','As directed'];
 var TIMES=['After food','Before food','At bedtime','Empty stomach','With food','Leave 10 min & wash','—'];
@@ -73,7 +74,7 @@ function missing(rx,c){c=c||CFG;var m=[],p=rx.p||{};
   if(!String(p.place||'').trim())m.push('Patient address / place');
   var ag=parseFloat(p.age);if(!isNaN(ag)&&ag<12&&!String(p.wt||'').trim())m.push('Weight (child under 12)');
   if(!rx.date)m.push('Date');if(!String(rx.dx||'').trim())m.push('Diagnosis / provisional diagnosis');
-  var ms=(rx.m||[]);if(!ms.length)m.push('At least one medicine');
+  var ms=(rx.m||[]);if(!ms.length&&!String(rx.op||'').trim())m.push('At least one medicine (or an opinion advised)');
   ms.forEach(function(x,i){var b=[];if(!x.f)b.push('form');if(!x.g)b.push('generic name');if(NEEDS_STRENGTH.indexOf(x.f)>=0&&!String(x.s||'').trim()&&!/\d/.test(x.g||''))b.push('strength');if(!x.d)b.push('dose');if(!String(x.u||'').trim())b.push('duration');if(b.length)m.push('Medicine '+(i+1)+': '+b.join(', '))});
   if(!c.docEn)m.push("Doctor's name (Rx settings)");if(!c.qual)m.push("Doctor's qualification (Rx settings)");if(!c.regNo)m.push('Registration No. (Rx settings)');if(!c.council)m.push('Medical Council name (Rx settings)');
   return m}
@@ -127,7 +128,10 @@ RxPad={
    '<label>Saved prescription sets ★ and templates (edit before printing)</label><div>'+Object.keys(T).map(function(k){var on=(rx.tpls||[]).indexOf(k)>=0;return'<button class="chip" data-tpl="'+esc(k)+'" style="'+(on?'background:#0369a1;color:#fff':k.charAt(0)==='★'?'background:#dcfce7;color:#166534':'')+'">'+(on?'✓ ':'')+esc(k)+'</button>'}).join('')+'</div><p class="muted" style="margin:6px 0 0">Tap more than one for several diagnoses: each adds its diagnosis and medicines. Tap a ✓ one again to remove it.</p></div>'+
    '<div class="cd"><div class="row" style="justify-content:space-between"><b>℞ Medicines (generic names, CAPITALS)</b><button id="rxpAdd">＋ Add medicine</button></div><div id="rxM" style="margin-top:8px">'+(rx.m.length?rx.m.map(medRow).join(''):'<p class="muted">No medicines yet. Use a template or ＋ Add medicine.</p>')+'</div>'+(rx.m.length?'<button id="rxpAdd2" class="addb">＋ Add another medicine</button>':'')+
    '<datalist id="rxpDrugs">'+Object.keys(drugs).sort().map(function(d){return'<option value="'+esc(d)+'">'}).join('')+'</datalist></div>'+
-   '<div class="cd"><label>Investigations advised</label><input id="rxIn" value="'+esc(rx.inv)+'"><label>Advice / instructions</label><textarea id="rxAd">'+esc(rx.adv)+'</textarea>'+
+   '<div class="cd"><label>Investigations advised</label><input id="rxIn" value="'+esc(rx.inv)+'">'+
+   '<label>Opinion advised (referral)</label><input id="rxOp" value="'+esc(rx.op||'')+'" placeholder="e.g. DENTAL">'+
+   '<div class="row" style="flex-wrap:wrap;gap:4px;margin-top:4px">'+OPS.map(function(o){return'<button type="button" data-op="'+o+'" style="padding:4px 8px;font-size:12px;min-height:0">'+o+'</button>'}).join('')+'</div>'+
+   '<label>Advice / instructions</label><textarea id="rxAd">'+esc(rx.adv)+'</textarea>'+
    '<label>Review after</label><div class="row"><select id="rxRv" style="flex:1"><option value="">—</option>'+[[7,'1 week'],[14,'2 weeks'],[21,'3 weeks'],[30,'1 month'],[45,'6 weeks'],[60,'2 months'],[90,'3 months'],[180,'6 months']].map(function(x){return'<option value="'+x[0]+'"'+(String(rx.review)===String(x[0])?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><span class="muted" id="rxRvD"></span></div></div>'+
    '<p class="muted">'+(opts.storeNote||'Stored only on this device.')+' Sets and templates are starting points; the doctor must verify every medicine, dose and duration.</p></div>'+
    '<div class="bar">'+(canSet()?'<button id="rxpSet">⚙<span class="lg"> Rx</span> settings</button>':'')+'<button id="rxpSet2">★ Save<span class="lg"> as</span> set</button><button id="rxpSave">💾 Save</button><button'+(opts.finish&&opts.finish.show(rx)?'':' class="p"')+' id="rxpPrint">🖨 Print Rx</button>'+(opts.finish&&opts.finish.show(rx)?'<button class="p" id="rxpFin" style="background:#15803d;border-color:#15803d">'+esc(opts.finish.label(rx))+'</button>':'')+'</div>';
@@ -148,9 +152,9 @@ RxPad={
     if(!was){if(t.inv&&!rx.inv)rx.inv=t.inv;if(t.review&&!rx.review)rx.review=String(t.review);if(t.cc&&!rx.cc)rx.cc=t.cc}}
   function read(){var g=function(id){var e=root.querySelector('#'+id);return e?e.value:''};
    rx.p.name=up(g('rxN')).trim();rx.p.age=g('rxA');rx.p.sex=g('rxS');rx.p.place=g('rxPl');rx.p.phone=g('rxPh').replace(/\D/g,'').slice(-10);rx.p.wt=g('rxW');rx.date=g('rxD')||dk();
-   rx.cc=g('rxCC');rx.dx=up(g('rxDx')).trim();rx.allergy=up(g('rxAl'));rx.inv=g('rxIn');rx.adv=g('rxAd');rx.review=g('rxRv');
+   rx.cc=g('rxCC');rx.dx=up(g('rxDx')).trim();rx.allergy=up(g('rxAl'));rx.inv=g('rxIn');rx.op=up(g('rxOp')).trim();rx.adv=g('rxAd');rx.review=g('rxRv');
    root.querySelectorAll('#rxM .m').forEach(function(r){var m=rx.m[+r.dataset.i];r.querySelectorAll('[data-k]').forEach(function(f){m[f.dataset.k]=f.dataset.k==='g'?up(f.value).trim():f.value})})}
-  function bind(){
+  function bind(){root.querySelectorAll('[data-op]').forEach(function(b){b.onclick=function(){var e=root.querySelector('#rxOp'),a=e.value.split(',').map(function(x){return x.trim()}).filter(Boolean),o=b.dataset.op,i=a.indexOf(o);if(i<0)a.push(o);else a.splice(i,1);e.value=a.join(', ')}});
    var xb=root.querySelector('#rxpX');if(xb)xb.onclick=function(){root.remove()};
    var addMed=function(){read();rx.m.push({f:'TAB',g:'',s:'',d:'',t:'After food',u:''});draw();var rows=root.querySelectorAll('#rxM .m'),last=rows[rows.length-1];if(last){last.scrollIntoView({block:'center'});var g=last.querySelector('.gn');if(g)try{g.focus({preventScroll:true})}catch(e){}}};
    root.querySelector('#rxpAdd').onclick=addMed;var a2=root.querySelector('#rxpAdd2');if(a2)a2.onclick=addMed;
@@ -262,7 +266,7 @@ function print(rx,paperOverride){
    '</style></head><body>'+head+
    (!full&&c.handPt?'':'<div class="pt"><span>Name: <b>'+esc(rx.p.name)+'</b></span><span>Age: <b>'+esc(rx.p.age)+'</b></span><span>Sex: <b>'+esc(rx.p.sex)+'</b></span>'+(rx.p.wt?'<span>Wt: <b>'+esc(rx.p.wt)+' kg</b></span>':'')+'<span>Address: <b>'+esc(rx.p.place)+'</b></span><span style="margin-left:auto">Date: <b>'+dshow(rx.date)+'</b></span></div>')+
    (rx.cc?'<div class="sec"><span class="lb">C/O: </span>'+lines(rx.cc)+'</div>':'')+'<div class="sec"><span class="lb">Diagnosis: </span><b>'+esc(rx.dx||'—')+'</b>'+(rx.allergy?' &nbsp; <span class="lb">Allergy: </span>'+esc(rx.allergy):'')+'</div>'+
-   '<div class="rx">℞</div><ol>'+(meds||'<li>—</li>')+'</ol>'+(rx.inv?'<div class="sec"><span class="lb">Investigations: </span>'+esc(rx.inv)+'</div>':'')+(rx.adv?'<div class="sec"><span class="lb">Advice: </span>'+lines(rx.adv)+'</div>':'')+
+   '<div class="rx">℞</div><ol>'+(meds||'<li>—</li>')+'</ol>'+(rx.inv?'<div class="sec"><span class="lb">Investigations: </span>'+esc(rx.inv)+'</div>':'')+(rx.op?'<div class="sec"><span class="lb">Opinion advised: </span><b>'+esc(rx.op)+' OPINION</b></div>':'')+(rx.adv?'<div class="sec"><span class="lb">Advice: </span>'+lines(rx.adv)+'</div>':'')+
    '<div class="ft"><div><div class="sec" style="font-size:1.1em"><span class="lb">Review after: </span>'+(rv?'<b>'+dshow(rv)+'</b>':'________')+'</div>'+(qr?'<div class="qr"><img src="'+qr+'"><div class="small">Rx No. '+esc(rx.id)+'</div></div>':'<div class="small">Rx No. '+esc(rx.id)+'</div>')+'</div>'+
    (!full&&c.handSg?'':'<div class="sg"><div class="small">Signature &amp; stamp</div><div class="ln"><b>'+esc(c.docEn)+'</b><br>'+esc(c.qual)+'<br>Reg. No. '+esc(c.regNo)+(c.council?'<br><span class="small">'+esc(c.council)+'</span>':'')+'</div></div>')+'</div>'+
    (full?'<div class="notes">Instruction to Patient: '+esc(c.patientNote)+'<br>Instruction to Pharmacist: '+esc(c.pharmNote)+(c.teNote?'<br><span style="font-style:normal">'+esc(c.teNote)+'</span>':'')+'</div>'+(c.footerAd?'<div class="ad2">'+esc(c.footerAd)+'</div>':''):'')+
