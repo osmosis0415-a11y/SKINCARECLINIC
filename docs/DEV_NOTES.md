@@ -39,6 +39,7 @@ Rule: one feature per session; every release bumps the cache name in `sw.js` and
 Headless Chrome at 360 px: first-time setup → walk-in → token slip → backup → restore on a fresh profile. No console errors, no CSP violations.
 
 ## Changelog
+- **clinic-v78 (10 Dec 2026):** Pre-printed pad options in Rx settings: `handPt` (name/age/sex/date written by hand, patient line not printed) and `handSg` (pad has its own signature space, signature block not printed). Only apply when Header = Body only.
 - **clinic-v77 (10 Dec 2026):** Print opens the browser's own print preview directly (real pages) instead of the app's long scrolling preview. Old preview: localStorage `scc_pv`='app' (PrintView.setMode('app')).
 - **clinic-v76 (10 Dec 2026):** learning from daily use (learn.js): usual Rx per diagnosis, usual doses, learned waiting time on Reception.
 - **clinic-v56 (26 Nov 2026):** kiosk lock (kioskmode.js): keeps staff inside the app on a device; Admin portal button; device pinning guide.
