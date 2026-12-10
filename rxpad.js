@@ -149,7 +149,7 @@ RxPad={
        (t.m||[]).forEach(function(x){var key=up(x[1])+'|'+up(x[2]);if(have[key])return;have[key]=1;rx.m.push({f:x[0],g:x[1],s:x[2],d:x[3],t:x[4],u:x[5],n:x[6]||'',_t:k})});
        }
      rx.dx=dxs.join(' + ');
-    if(!was){if(t.inv&&!rx.inv)rx.inv=t.inv;if(t.review&&!rx.review)rx.review=String(t.review);if(t.cc&&!rx.cc)rx.cc=t.cc}}
+    if(!was){if(t.adv&&String(rx.adv||'').indexOf(t.adv)<0)rx.adv=(rx.adv?rx.adv+'\n':'')+t.adv;if(t.inv&&!rx.inv)rx.inv=t.inv;if(t.review&&!rx.review)rx.review=String(t.review);if(t.cc&&!rx.cc)rx.cc=t.cc}}
   function read(){var g=function(id){var e=root.querySelector('#'+id);return e?e.value:''};
    rx.p.name=up(g('rxN')).trim();rx.p.age=g('rxA');rx.p.sex=g('rxS');rx.p.place=g('rxPl');rx.p.phone=g('rxPh').replace(/\D/g,'').slice(-10);rx.p.wt=g('rxW');rx.date=g('rxD')||dk();
    rx.cc=g('rxCC');rx.dx=up(g('rxDx')).trim();rx.allergy=up(g('rxAl'));rx.inv=g('rxIn');rx.op=up(g('rxOp')).trim();rx.adv=g('rxAd');rx.review=g('rxRv');
@@ -200,6 +200,7 @@ RxPad={
    '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#0f172a"><input type="checkbox" id="rxsQR" style="width:auto;min-height:0"'+(s.showQR?' checked':'')+'> Print Rx QR'+(opts.qrEncode?' (encrypted: only this clinic app can read it)':' (doctor, reg. no., patient, date, Rx no.)')+'</label></div>'+
    '<div class="cd">'+F.map(function(f){var v=s[f[0]]||'';return'<label>'+f[1]+'</label>'+(f[0]==='hours'||f[0]==='addrEn'||f[0]==='addrTe'?'<textarea data-f="'+f[0]+'" placeholder="'+esc(f[2])+'">'+esc(v)+'</textarea>':'<input data-f="'+f[0]+'" placeholder="'+esc(f[2])+'" value="'+esc(v)+'">')}).join('')+'</div>'+
    '<div class="cd"><label>Saved prescription sets ★ (shared with all clinic phones)</label><div id="rxsSets">'+(Object.keys(sets()).length?Object.keys(sets()).sort().map(function(k){return'<div class="row" style="justify-content:space-between;border-bottom:1px solid #e2e8f0;padding:4px 0"><span><b>'+esc(k)+'</b> <span class="muted">'+esc(sets()[k].dx||'')+' · '+(sets()[k].m||[]).length+' medicine(s)</span></span><button class="d" data-delset="'+esc(k)+'">Delete</button></div>'}).join(''):'<p class="muted">None yet. In a prescription, add medicines and tap ★ Save as set.</p>')+'</div>'+
+   '<div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px"><button id="rxsLoadClinic">⬆ Load clinic sets (from sheet)</button><button id="rxsImp">⬆ Import from sheet</button><button id="rxsExp">⬇ Export sets (CSV)</button></div>'+
    '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#0f172a;margin-top:8px"><input type="checkbox" id="rxsHide" style="width:auto;min-height:0"'+(s.hideBuiltIn?' checked':'')+'> Show only my saved sets (hide the 8 starter templates)</label></div>'+
    '<div class="cd"><label>My common medicines (one per line, generic names)</label><textarea id="rxsMy" rows="5" placeholder="CETIRIZINE 10 MG">'+esc((s.myDrugs||[]).join('\n'))+'</textarea></div></div>'+
    '<div class="bar"><button class="p" id="rxsSave">Save settings</button><button id="rxsTest">🖨 Test print</button></div>';
@@ -209,6 +210,9 @@ RxPad={
   root.querySelector('#rxsX').onclick=function(){root.remove()};
   root.querySelectorAll('[data-delset]').forEach(function(b){b.onclick=function(){if(!confirm('Delete set '+b.dataset.delset+'?'))return;saveSet(b.dataset.delset,null);b.parentNode.remove()}});
   root.querySelector('#rxsSave').onclick=function(){rd();CFG=s;sv(P+'_cfg',CFG);opts.cfgStore&&opts.cfgStore.set(CFG);root.remove();opts.onSettings&&opts.onSettings(CFG);done&&done()};
+  root.querySelector('#rxsLoadClinic').onclick=function(){fetch('data/clinic-sets.json',{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){mergeSets(j.sets||{},function(){root.remove();RxPad.settings(done)})}).catch(function(){alert('Could not load the clinic sets file. Check the internet and try again.')})};
+  root.querySelector('#rxsImp').onclick=function(){importUI(function(){root.remove();RxPad.settings(done)})};
+  root.querySelector('#rxsExp').onclick=exportCSV;
   root.querySelector('#rxsCalA5').onclick=function(){rd();calibrate('A5',s)};root.querySelector('#rxsCalA4').onclick=function(){rd();calibrate('A4',s)};
   root.querySelector('#rxsTest').onclick=function(){rd();var old=CFG;CFG=s;print({id:'TEST',date:dk(),p:{name:'TEST PATIENT',age:'30',sex:'F',place:'NIZAMABAD',phone:'',wt:''},cc:'',dx:'TINEA CORPORIS',allergy:'NIL',inv:'',adv:'Keep area dry.',review:'14',
     m:[{f:'TAB',g:'TERBINAFINE',s:'250 MG',d:'1-0-0',t:'After food',u:'14 days'},{f:'CREAM',g:'LULICONAZOLE 1%',s:'',d:'Apply twice daily',t:'—',u:'4 weeks'}]});CFG=old}},
@@ -242,6 +246,30 @@ function calibrate(paper,c){var W=paper==='A4'?210:148,H=paper==='A4'?297:210,fu
    '1. Print with <b>Scale 100%</b> ("Actual size"), <b>Margins: None or Default</b>, <b>Headers and footers OFF</b>, paper '+paper+'.<br>2. The ruler marks must start at the paper edge, and the <b>100</b> mark must measure 100 mm from the edge.<br>3. The blue dashed box is where the prescription prints. On a pre-printed pad it must sit below your printed header and above the footer.<br>4. If it lands too high, low, left or right, change the margins in Rx settings and print this page again.</div></body></html>';
   frame(html,'Calibration page '+paper)}
 // female patient on isotretinoin: print the pregnancy warning (replaces the clinic's rubber stamp); skipped if the advice already says it
+// ---- prescription sets: import from the clinic's sheet (CSV/TSV paste or file) and export ----
+var COLS={dx:/^diag/i,f:/^form/i,g:/^generic|^medicine|^drug/i,s:/^strength/i,d:/^dose/i,t:/^when|^timing/i,u:/^duration|^days$/i,n:/^note/i,inv:/^invest/i,adv:/^advice/i,rv:/^review/i,cc:/^complaint|^c\/o|^findings/i};
+function parseTable(txt){txt=String(txt||'').replace(/^\uFEFF/,'').replace(/\r/g,'');var tab=txt.indexOf('\t')>=0,rows=[],cur=[],f='',q=false,i,c,sep=tab?'\t':',';
+  for(i=0;i<txt.length;i++){c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"'&&f==='')q=true;else if(c===sep){cur.push(f);f=''}else if(c==='\n'){cur.push(f);rows.push(cur);cur=[];f=''}else f+=c}
+  if(f!==''||cur.length){cur.push(f);rows.push(cur)}return rows.filter(function(r){return r.some(function(x){return String(x).trim()})})}
+function importRows(rows){if(rows.length<2)throw new Error('Need the header row and at least one medicine row.');var h=rows[0].map(function(x){return String(x).trim()}),ix={};
+  Object.keys(COLS).forEach(function(k){ix[k]=h.findIndex(function(x){return COLS[k].test(x)})});if(ix.dx<0||ix.g<0)throw new Error('Columns "Diagnosis" and "Generic name" are required (copy the header row too).');
+  var out={},last='';rows.slice(1).forEach(function(r){var v=function(k){return ix[k]>=0?String(r[ix[k]]==null?'':r[ix[k]]).trim():''},dx=up(v('dx'))||last;if(!dx)return;last=dx;
+    var g=up(v('g'));if(!g)return;var o=out[dx]=out[dx]||{dx:dx,m:[],inv:'',adv:'',review:'',cc:''};
+    if(v('inv'))o.inv=v('inv');if(v('adv'))o.adv=v('adv');if(v('cc'))o.cc=v('cc');var rv=parseInt(v('rv'),10);if(rv>0)o.review=String(rv);
+    o.m.push([up(v('f')),g,up(v('s')),v('d'),v('t'),v('u'),v('n')])});return out}
+function mergeSets(add,after){var ks=Object.keys(add);if(!ks.length)return alert('No sets with medicines were found.');var cur=Object.assign({},(opts.tplStore&&opts.tplStore.get())||{}),rep=ks.filter(function(k){return cur[k]});
+  if(!confirm('Load '+ks.length+' prescription set(s), '+ks.reduce(function(a,k){return a+add[k].m.length},0)+' medicines.'+(rep.length?'\n\nThese already exist and will be REPLACED:\n• '+rep.join('\n• '):'')+'\n\nMedicines without a dose or duration must be completed before printing.'))return;
+  ks.forEach(function(k){cur[k]=add[k]});if(opts.tplStore)opts.tplStore.set(cur);try{typeof toast==='function'?toast(ks.length+' set(s) loaded'):alert(ks.length+' set(s) loaded')}catch(e){};after&&after()}
+function importUI(after){var w=el('<div class="rxp" style="z-index:100001"><div class="w"><div class="row" style="justify-content:space-between"><h2>⬆ Import sets from sheet</h2><button id="ixX">✕</button></div><div class="cd">'+
+  '<p class="muted">In the sheet, select all cells from the header row (Diagnosis, Form, Generic name…) down, copy, and paste below. Or upload the sheet saved as CSV.</p>'+
+  '<textarea id="ixT" rows="8" placeholder="Paste copied cells here"></textarea><input type="file" id="ixF" accept=".csv,.tsv,.txt" style="margin-top:6px"></div><div class="bar"><button class="p" id="ixGo">Import</button></div></div></div>');document.body.appendChild(w);
+  w.querySelector('#ixX').onclick=function(){w.remove()};
+  w.querySelector('#ixF').onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){w.querySelector('#ixT').value=fr.result};fr.readAsText(f)};
+  w.querySelector('#ixGo').onclick=function(){try{var add=importRows(parseTable(w.querySelector('#ixT').value));mergeSets(add,function(){w.remove();after&&after()})}catch(e){alert(e.message||'Could not read the sheet.')}}}
+function csvCell(x){x=String(x==null?'':x);return/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
+function exportCSV(){var S_=sets(),rows=[['Diagnosis','Form','Generic name','Strength','Dose','When','Duration','Note','Investigations','Advice','Review (days)','Complaints']];
+  Object.keys(S_).forEach(function(k){var t=S_[k];(t.m||[]).forEach(function(m,i){rows.push([t.dx||k,m[0],m[1],m[2],m[3],m[4],m[5],m[6]||'',i?'':t.inv||'',i?'':t.adv||'',i?'':t.review||'',i?'':t.cc||''])})});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')],{type:'text/csv'}));a.download='prescription-sets.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000)}
 function isoWarn(rx){var p=rx.p||{};if(p.sex!=='F')return false;if(!(rx.m||[]).some(function(m){return/ISOTRETINOIN/i.test(m.g||'')}))return false;return!/AVOID PREGNANCY/i.test(rx.adv||'')}
 function lines(t){return String(t||'').split('\n').map(esc).join('<br>')}
 function print(rx,paperOverride){

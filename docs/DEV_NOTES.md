@@ -39,6 +39,7 @@ Rule: one feature per session; every release bumps the cache name in `sw.js` and
 Headless Chrome at 360 px: first-time setup → walk-in → token slip → backup → restore on a fresh profile. No console errors, no CSP violations.
 
 ## Changelog
+- **clinic-v81 (10 Dec 2026):** Rx settings: ⬆ Load clinic sets (data/clinic-sets.json, from the fill-in sheet: 13 sets, 34 medicines), ⬆ Import from sheet (paste cells or CSV; parseTable/importRows/mergeSets in rxpad.js, header row needs Diagnosis + Generic name), ⬇ Export sets CSV. Applying a set now also adds its Advice line (was skipped before).
 - **clinic-v80 (10 Dec 2026):** Rx print: for female patients with ISOTRETINOIN on the prescription, a boxed line "AVOID PREGNANCY DURING AND FOR 6 MONTHS AFTER STOPPING ISOTRETINOIN TREATMENT." prints after Advice (replaces the rubber stamp; skipped if advice already contains it). isoWarn() in rxpad.js.
 - **clinic-v79 (10 Dec 2026):** Rx pad: "Opinion advised (referral)" field `rx.op` with quick buttons (DENTAL, ENT, PHYSICIAN…); prints "Opinion advised: X OPINION"; a prescription with only an opinion and no medicine can print.
 - **clinic-v78 (10 Dec 2026):** Pre-printed pad options in Rx settings: `handPt` (name/age/sex/date written by hand, patient line not printed) and `handSg` (pad has its own signature space, signature block not printed). Only apply when Header = Body only.

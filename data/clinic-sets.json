@@ -1,0 +1,429 @@
+{
+"name": "Skin Care Clinic sets",
+"date": "2026-12-10",
+"sets": {
+"TINEA CRURIS": {
+"dx": "TINEA CRURIS",
+"m": [
+[
+"CAP",
+"ITRACONAZOLE (SUPRA-BIOAVAILABLE)",
+"130 MG",
+"1-0-0",
+"Before food",
+"60 days",
+"At 7 AM"
+],
+[
+"CREAM",
+"AMOROLFINE",
+"0.25%",
+"Apply at night",
+"—",
+"60 days",
+""
+],
+[
+"CREAM",
+"CICLOPIROX OLAMINE",
+"1%",
+"Apply once daily",
+"—",
+"60 days",
+"In the morning"
+]
+],
+"inv": "",
+"adv": "Apply coconut oil before applying the creams.",
+"review": "60",
+"cc": ""
+},
+"ACNE VULGARIS": {
+"dx": "ACNE VULGARIS",
+"m": [
+[
+"CAP",
+"ISOTRETINOIN",
+"20 MG",
+"Twice weekly",
+"",
+"",
+"Wednesday & Saturday, 9 PM"
+],
+[
+"GEL",
+"ADAPALENE + CLINDAMYCIN",
+"",
+"Apply at night",
+"—",
+"",
+"Strength to fill from tube"
+],
+[
+"CREAM",
+"MELACUTE (ingredients to confirm)",
+"",
+"Apply twice daily",
+"—",
+"",
+"Morning and evening"
+],
+[
+"TAB",
+"AZITHROMYCIN",
+"",
+"1-0-0",
+"After food",
+"3 days",
+"Morning. Azobact: strength to confirm"
+],
+[
+"LOTION",
+"MOISTURISING LOTION (CELSOFT)",
+"",
+"",
+"",
+"",
+""
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"TELOGEN EFFLUVIUM": {
+"dx": "TELOGEN EFFLUVIUM",
+"m": [
+[
+"SYP",
+"COLLOIDAL IRON + FOLIC ACID + VITAMIN B12",
+"",
+"1-0-1",
+"After food",
+"",
+"2.5 ml each time"
+],
+[
+"TAB",
+"MECOBALAMIN + MULTIVITAMIN + MULTIMINERAL",
+"",
+"",
+"",
+"",
+""
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"PERIORBITAL HYPERMELANOSIS": {
+"dx": "PERIORBITAL HYPERMELANOSIS",
+"m": [
+[
+"SERUM",
+"UNDER EYE SERUM (EPIDOVA)",
+"",
+"Apply at night",
+"",
+"",
+"Ingredients to confirm"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"PALMOPLANTAR PSORIASIS": {
+"dx": "PALMOPLANTAR PSORIASIS",
+"m": [
+[
+"CAP",
+"ACITRETIN",
+"25 MG",
+"Alternate days",
+"",
+"",
+"9 PM"
+],
+[
+"OINT",
+"COAL TAR + SALICYLIC ACID",
+"6% + 3%",
+"",
+"—",
+"",
+""
+],
+[
+"TAB",
+"CETIRIZINE",
+"10 MG",
+"0-0-1",
+"At bedtime",
+"",
+""
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"SCABIES": {
+"dx": "SCABIES",
+"m": [
+[
+"LOTION",
+"PERMETHRIN",
+"5%",
+"",
+"—",
+"",
+""
+],
+[
+"TAB",
+"IVERMECTIN",
+"12 MG",
+"As directed",
+"",
+"2 doses",
+"1 tablet today, 2nd tablet after 14 days"
+],
+[
+"TAB",
+"CETIRIZINE",
+"10 MG",
+"0-0-1",
+"At bedtime",
+"",
+"9 PM daily"
+],
+[
+"TAB",
+"AMOXICILLIN + CLAVULANIC ACID + LACTIC ACID BACILLUS",
+"500 MG + 125 MG",
+"1-0-1",
+"",
+"5 days",
+"9 AM and 9 PM. For secondary infection"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"LICHEN SIMPLEX CHRONICUS / SCROTAL DERMATITIS": {
+"dx": "LICHEN SIMPLEX CHRONICUS / SCROTAL DERMATITIS",
+"m": [
+[
+"CREAM",
+"MOISTURISER WITH HYALURONIC ACID (STAYMOIST MAX)",
+"",
+"",
+"—",
+"",
+""
+],
+[
+"TAB",
+"CETIRIZINE",
+"10 MG",
+"0-0-1",
+"At bedtime",
+"",
+"9 PM daily"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"ECZEMA": {
+"dx": "ECZEMA",
+"m": [
+[
+"OINT",
+"CALCITRIOL + CLOBETASOL PROPIONATE",
+"0.0003% + 0.05%",
+"",
+"—",
+"",
+""
+],
+[
+"CREAM",
+"MOISTURISER WITH HYALURONIC ACID (STAYMOIST MAX)",
+"",
+"",
+"—",
+"",
+""
+],
+[
+"TAB",
+"CETIRIZINE",
+"10 MG",
+"0-0-1",
+"At bedtime",
+"",
+"9 PM daily"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"VITILIGO": {
+"dx": "VITILIGO",
+"m": [
+[
+"OINT",
+"TACROLIMUS",
+"0.1%",
+"",
+"—",
+"",
+""
+],
+[
+"TAB",
+"MECOBALAMIN + MULTIVITAMIN + MULTIMINERAL",
+"",
+"0-1-0",
+"",
+"",
+"2 PM"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"FRICTIONAL DERMATITIS": {
+"dx": "FRICTIONAL DERMATITIS",
+"m": [
+[
+"LOTION",
+"PROPYLENE GLYCOL + SALICYLIC ACID 3% + ALOE VERA + GLYCERINE",
+"3%",
+"",
+"—",
+"",
+""
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"VERRUCA VULGARIS": {
+"dx": "VERRUCA VULGARIS",
+"m": [
+[
+"CAP",
+"ACITRETIN",
+"25 MG",
+"",
+"",
+"",
+""
+],
+[
+"CAP",
+"CHOLECALCIFEROL",
+"60,000 IU",
+"",
+"",
+"",
+""
+],
+[
+"TAB",
+"ZINC ACETATE",
+"50 MG",
+"",
+"",
+"",
+""
+],
+[
+"SOLN",
+"SALICYLIC ACID + LACTIC ACID",
+"16.7% + 16.7%",
+"",
+"—",
+"",
+"Apply on warts only"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"ERYTHRASMA": {
+"dx": "ERYTHRASMA",
+"m": [
+[
+"CREAM",
+"LULICONAZOLE",
+"1%",
+"Apply once daily",
+"—",
+"",
+"In the morning"
+],
+[
+"OINT",
+"MUPIROCIN",
+"2%",
+"Apply at night",
+"—",
+"",
+""
+],
+[
+"TAB",
+"CLARITHROMYCIN",
+"250 MG",
+"1-0-1",
+"",
+"",
+"9 AM and 9 PM"
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+},
+"POLYMORPHIC LIGHT ERUPTION": {
+"dx": "POLYMORPHIC LIGHT ERUPTION",
+"m": [
+[
+"CREAM",
+"DESONIDE",
+"0.05%",
+"Apply at night",
+"—",
+"",
+""
+]
+],
+"inv": "",
+"adv": "",
+"review": "",
+"cc": ""
+}
+}
+}
