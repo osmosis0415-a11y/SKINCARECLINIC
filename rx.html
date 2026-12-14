@@ -4,21 +4,36 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon-192.png">
 <style>
-
-*{box-sizing:border-box}body{margin:0;font-family:Lato,system-ui,"Noto Sans Telugu",sans-serif;background:#eef3ff;color:#191c21;font-size:16px}
-.w{max-width:560px;margin:0 auto;padding:16px}
-.c{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(2,132,199,.10);margin-bottom:12px}
-.hd{text-align:center;border-bottom:2px solid #dbe7ff;padding-bottom:10px;margin-bottom:10px}.hd h1{font-size:1.25rem;margin:0}.hd p{margin:2px 0;color:#424751;font-size:.9rem}
-.pt{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.95rem}.lb{color:#4f5461;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.dx{margin:10px 0 4px;font-weight:800}.icd{color:#4f5461;font-size:.8rem;font-weight:600}
-ol{padding-left:1.3rem;margin:8px 0}li{margin:0 0 12px}li b{font-size:1.02rem}.dl{color:#191c21}.te{color:#004485;font-weight:600}.nt{color:#424751;font-style:italic;font-size:.92rem}
-.adv{white-space:pre-wrap;background:#f9f9ff;border-radius:10px;padding:8px 10px;margin-top:6px}
-.warn{background:#ffe6d8;color:#5c2800;border-radius:14px;padding:12px 14px;font-size:.9rem;margin-bottom:12px}
-.ok{color:#424751;font-size:.8rem;text-align:center;margin:8px 0 20px}
-button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 16px;background:#0b5cad;color:#fff;width:100%;font-size:1rem;cursor:pointer}
-.err{text-align:center;padding:30px 10px}
-@media print{body{background:#fff}.c{box-shadow:none;padding:0}.np{display:none}.warn{border:1px solid #d9822b}}
-</style><link rel="stylesheet" href="theme.css"></head><body><main class="w" id="app"><div class="c err">Opening your prescription…</div></main>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,"Noto Sans Telugu",system-ui,sans-serif;background:#f9f9ff;color:#191c21;font-size:16px}
+.hd{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #c2c6d3;padding:10px 16px}
+.hdi{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.lgo{width:40px;height:40px;border-radius:12px;background:#dbe7ff;color:#004485;display:grid;place-items:center;flex:none;font-size:20px}
+.hdt{flex:1;min-width:0}.hdt b{display:block;font-family:Archivo,Lato,sans-serif;font-size:17px}.hdt small{color:#424751;font-size:12px}
+.ro{font-size:12px;font-weight:700;padding:5px 10px;border-radius:9999px;background:#e1e2e9;color:#424751}
+.w{max-width:560px;margin:0 auto;padding:14px 16px 100px}
+.c{background:#fff;border:1px solid #c2c6d3;border-radius:16px;padding:16px;margin-bottom:12px}
+.warn{display:flex;gap:10px;background:#ffdbca;color:#331200;border:1px solid #f5b183;border-radius:16px;padding:14px;margin-bottom:12px;font-weight:700;font-size:14px;line-height:1.35}
+.warn .te{color:#5c2800}
+.te{display:block;font-size:.9em;font-weight:600;color:#424751;margin-top:1px}
+.lb{font-size:13px;font-weight:700;color:#424751}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.doc b{font-family:Archivo,Lato,sans-serif;font-size:19px;color:#004485}.doc p{margin:3px 0 0;font-size:14px;color:#424751}
+.pill{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;background:#dbe7ff;color:#004485;white-space:nowrap}
+.pill.g{background:#e1e2e9;color:#191c21}
+.big{font-weight:700;font-size:18px;margin-top:2px}.mono{font-family:"Spline Sans Mono",ui-monospace,monospace;font-weight:600}
+.sep{border-top:1px solid #e1e2e9;margin:12px 0}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.mh h2{font-family:Archivo,Lato,sans-serif;font-size:18px;margin:0}
+ol{list-style:none;padding:0;margin:0}li{display:flex;gap:12px;padding:12px 0;border-top:1px solid #e1e2e9}li:first-child{border-top:0}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:#dbe7ff;color:#004485;display:grid;place-items:center;font-weight:700;font-size:14px}
+li b{font-size:17px}.dl{margin-top:3px}.dl strong{font-weight:700}.tel{color:#004485;font-weight:600;font-size:14px;margin-top:3px}.nt{color:#424751;font-style:italic;font-size:14px;margin-top:2px}
+.adv{white-space:pre-wrap;margin-top:4px}
+.rv{display:flex;gap:10px;align-items:center}.rv b{font-size:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #c2c6d3;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar button{display:block;width:100%;max-width:560px;margin:0 auto;min-height:56px;border:0;border-radius:14px;background:#004485;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.ok{color:#424751;font-size:13px;text-align:center;margin:8px 0}
+.err{text-align:center;padding:30px 16px}
+@media print{body{background:#fff}.bar,.hd,.np{display:none}.c{border:1px solid #999;break-inside:avoid}.w{padding:0}.warn{border:1px solid #999}}
+</style><link rel="stylesheet" href="theme.css"></head><body><header class="hd np"><div class="hdi"><div class="lgo" aria-hidden="true">℞</div><div class="hdt"><b id="hcn">Prescription</b><small>Patient Rx copy · రోగి కాపీ</small></div><span class="ro">Read-only</span></div></header><main class="w" id="app"><div class="c err">Opening your prescription…</div></main>
 <script src="rxcode.js"></script><script src="pics.js"></script>
 <script>
 (function(){
@@ -37,18 +52,21 @@ RxCode.read(location.href).then(function(r){
   if(!r)return fail('The QR code looks damaged or incomplete. Scan it again, closer and in good light.');
   var rv=addDays(r.date,parseInt(r.review,10));
   document.title='Prescription · '+(r.clinic||'Clinic')+' · '+dshow(r.date);
+  document.getElementById('hcn').textContent=r.clinic||'Prescription';
+  var meds=r.meds.map(function(m,i){var te=[TE_D[m.d]||'',TE_T[m.t]||'',teDur(m.u)].filter(Boolean).join(' · ');
+    return'<li><span class="n">'+(i+1)+'</span><div><b>'+esc(m.f?m.f.charAt(0)+m.f.slice(1).toLowerCase()+'. ':'')+esc(m.g)+(m.s?' '+esc(m.s):'')+'</b><div class="dl">'+[m.d,m.t&&m.t!=='—'?m.t:''].filter(Boolean).map(esc).join(' · ')+(m.u?' · <strong>'+esc(m.u)+'</strong>':'')+'</div>'+(window.DosePics?DosePics.html(m):'')+(te?'<div class="tel" lang="te">'+esc(te)+'</div>':'')+(m.n?'<div class="nt">'+esc(m.n)+'</div>':'')+'</div></li>'}).join('');
   app.innerHTML=
-   '<div class="warn np">📄 <b>Patient copy for your reference.</b> Buy medicines only with the original signed paper prescription. Do not reuse this prescription for a new problem.<br><span lang="te">ఇది మీ సమాచారం కోసం మాత్రమే. మందులు అసలు కాగితం ప్రిస్క్రిప్షన్‌తోనే కొనండి.</span></div>'+
-   '<div class="c"><div class="hd"><h1>'+esc(r.clinic||'Prescription')+'</h1>'+(r.doctor?'<p><b>Dr. '+esc(r.doctor)+'</b>'+(r.qual?', '+esc(r.qual):'')+'</p>':'')+(r.regNo?'<p>Reg. No. '+esc(r.regNo)+(r.council?' · '+esc(r.council):'')+'</p>':'')+'</div>'+
-   '<div class="pt"><span><span class="lb">Name</span><br><b>'+esc(r.name||'—')+'</b></span><span><span class="lb">Age / Sex</span><br><b>'+esc(r.age||'—')+' / '+esc(r.sex||'—')+'</b></span><span><span class="lb">Date</span><br><b>'+dshow(r.date)+'</b></span></div>'+
-   (r.dx?'<div class="dx"><span class="lb">Diagnosis</span><br>'+esc(r.dx)+(r.icd&&r.icd.length?' <span class="icd">(ICD-10: '+esc(r.icd.join(', '))+')</span>':'')+'</div>':'')+
-   '<div class="lb" style="margin-top:12px">℞ Medicines</div><ol>'+(r.meds.length?r.meds.map(function(m){var te=[TE_D[m.d]||'',TE_T[m.t]||'',teDur(m.u)].filter(Boolean).join(' — ');
-      return'<li><b>'+esc(m.f?m.f+'. ':'')+esc(m.g)+(m.s?' '+esc(m.s):'')+'</b><div class="dl">'+[m.d,m.t,m.u?'for '+m.u:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(window.DosePics?DosePics.html(m):'')+(te?'<div class="te" lang="te">'+esc(te)+'</div>':'')+(m.n?'<div class="nt">'+esc(m.n)+'</div>':'')+'</li>'}).join(''):'<li>—</li>')+'</ol>'+(window.DosePics&&r.meds.some(function(m){return/^(CREAM|OINT|GEL|LOTION)$/.test(m.f)})?DosePics.ftu():'')+
-   (r.op?'<div><span class="lb">Opinion advised</span><br><b>'+esc(r.op)+' OPINION</b></div>':'')+
-   (r.adv?'<div style="margin-top:8px"><span class="lb">Advice</span><div class="adv">'+esc(r.adv)+'</div></div>':'')+
-   (rv?'<p style="margin-top:12px"><span class="lb">Review on</span><br><b style="font-size:1.1rem">'+dshow(rv)+'</b></p>':'')+'</div>'+
-   '<button class="np" onclick="window.print()">⬇ Save as PDF / Print</button>'+
-   '<p class="ok np">🔒 This prescription was read from the QR on your paper. Nothing was sent to the internet.</p>';
+   '<div class="warn"><span aria-hidden="true">ⓘ</span><div>Patient copy. Buy medicines only with the original signed paper prescription. Do not reuse it for a new problem.<span class="te" lang="te">ఇది మీ సమాచారం కోసం మాత్రమే. మందులు అసలు కాగితం ప్రిస్క్రిప్షన్‌తోనే కొనండి.</span></div></div>'+
+   '<div class="c doc"><div class="row"><div>'+(r.doctor?'<b>Dr. '+esc(r.doctor)+'</b>':'<b>'+esc(r.clinic||'')+'</b>')+'<p>'+[r.qual,r.regNo?'Reg. No. '+r.regNo:'',r.council].filter(Boolean).map(esc).join(' · ')+'</p></div></div></div>'+
+   '<div class="c"><div class="row"><div style="flex:1;min-width:0"><div class="lb">Patient · రోగి</div><div class="big">'+esc(r.name||'—')+(r.age||r.sex?' · '+esc([r.age?r.age+' yrs':'',r.sex].filter(Boolean).join(' / ')):'')+'</div></div><div style="text-align:right"><div class="lb">Date · తేదీ</div><div class="mono">'+dshow(r.date)+'</div></div></div>'+
+   (r.dx?'<div class="sep"></div><div class="lb">Diagnosis · వ్యాధి నిర్ధారణ</div><div class="big">'+esc(r.dx)+'</div>'+(r.icd&&r.icd.length?'<div style="margin-top:6px"><span class="pill g">ICD-10: '+esc(r.icd.join(', '))+'</span></div>':''):'')+'</div>'+
+   '<div class="c"><div class="mh"><h2>Medicines · <span lang="te">మందులు</span></h2><span class="mono" style="font-size:13px;color:#424751">'+r.meds.length+' item'+(r.meds.length===1?'':'s')+'</span></div><ol>'+(meds||'<li>—</li>')+'</ol>'+
+   (window.DosePics&&r.meds.some(function(m){return/^(CREAM|OINT|GEL|LOTION)$/.test(m.f)})?DosePics.ftu():'')+'</div>'+
+   (r.op?'<div class="c"><div class="lb">Opinion advised · సలహా</div><div class="big">'+esc(r.op)+' OPINION</div></div>':'')+
+   (r.adv?'<div class="c"><div class="lb">Advice · సూచనలు</div><div class="adv">'+esc(r.adv)+'</div></div>':'')+
+   (rv?'<div class="c rv"><span aria-hidden="true" style="font-size:22px">📅</span><div><div class="lb">Review date · తదుపరి పరీక్ష</div><b>'+dshow(rv)+' (after '+esc(r.review)+' days)</b></div></div>':'')+
+   '<p class="ok np">🔒 Read from the QR on your paper. Nothing was sent to the internet.</p>'+
+   '<div class="bar np"><button onclick="window.print()">⬇ Save as PDF · PDF గా సేవ్ చేయండి</button></div>';
 });
 })();
 </script>
