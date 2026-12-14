@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Token Status — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Public Header (No Login, No Patient Names) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dermatology</span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Skin Care Clinic</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">చర్మ వైద్యశాల · Nizamabad</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">
+        <span class="w-2 h-2 rounded-full bg-light-success inline-block" aria-hidden="true"></span>
+        <span>Live</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-12">
+
+      <!-- Session & Live Queue Card -->
+      <section aria-label="Live queue status" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wb_sunny</span>
+            <span>Morning Session · ఉదయం సెషన్</span>
+          </span>
+          <span id="last-updated" class="font-mono text-label-sm text-light-on-surface-variant">Updated 10:42 AM</span>
+        </div>
+
+        <!-- Now Serving -->
+        <div class="bg-light-surface-container-low rounded-md p-gutter-lg text-center border border-light-outline-variant/60">
+          <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wide">Now serving</p>
+          <p class="font-body text-label-sm text-light-on-surface-variant mt-0.5">ఇప్పుడు చూస్తున్న టోకెన్</p>
+          <p id="now-serving-num" class="font-mono text-[56px] leading-none font-bold text-light-primary mt-gutter-sm tabular-nums">24</p>
+        </div>
+
+        <!-- Your Token + People Before You -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-primary text-light-on-primary rounded-md p-gutter-md flex flex-col justify-between">
+            <div>
+              <p class="font-label text-label-sm opacity-95">Your token</p>
+              <p class="font-body text-label-sm opacity-90">మీ టోకెన్</p>
+            </div>
+            <p id="your-token-num" class="font-mono text-[36px] leading-tight font-bold mt-gutter-xs tabular-nums">31</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Estimated wait</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant">సుమారు సమయం</p>
+            </div>
+            <p id="est-wait" class="font-headline text-headline-md text-light-on-surface mt-gutter-xs tabular-nums">~18 min</p>
+          </div>
+        </div>
+
+        <!-- People Ahead Banner -->
+        <div class="bg-light-secondary-container/50 border border-light-secondary-container rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">groups</span>
+          <div>
+            <p id="ahead-text" class="font-label text-label-lg text-light-on-surface">6 people before you</p>
+            <p id="ahead-te" class="font-body text-label-sm text-light-on-surface-variant">మీ ముందు 6 మంది ఉన్నారు · దయచేసి వేచి ఉండండి</p>
+          </div>
+        </div>
+
+        <!-- Queue Progress -->
+        <div>
+          <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant mb-1.5">
+            <span>Queue progress</span>
+            <span class="font-mono tabular-nums">24 / 31</span>
+          </div>
+          <div class="w-full h-2.5 bg-light-surface-container-high rounded-full overflow-hidden">
+            <div id="queue-progress-bar" class="h-full bg-light-primary rounded-full transition-all duration-300" style="width: 77%;"></div>
+          </div>
+        </div>
+
+        <!-- Check Another Token + Refresh -->
+        <div class="pt-gutter-xs flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <label for="token-input" class="sr-only">Enter your token number</label>
+            <input id="token-input" type="number" min="1" max="300" value="31" placeholder="Token #" class="w-28 min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-mono text-title-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            <button id="btn-refresh" type="button" class="flex-1 min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span>Refresh status · తాజాకరించండి</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clinic Timings & Address -->
+      <section aria-label="Clinic timings and location" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+          <div>
+            <p class="font-label text-label-md text-light-on-surface">Clinic Timings · క్లినిక్ వేళలు</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">10:00 AM – 2:30 PM &amp; 5:00 PM – 8:30 PM</p>
+            <p class="font-body text-label-sm text-light-error mt-0.5">Sunday Holiday · ఆదివారం సెలవు</p>
+          </div>
+        </div>
+        <div class="border-t border-light-outline-variant/60 pt-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+          <div>
+            <p class="font-label text-label-md text-light-on-surface">Dr. D. Srinivas, MD (Derm) Osm.</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant">Municipal Complex No. 25, 26, Tilak Garden, Khaleelwadi, Nizamabad</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Notice (Expandable, English + Telugu) -->
+      <section aria-label="Privacy notice" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+        <button id="btn-privacy-toggle" type="button" aria-expanded="false" aria-controls="privacy-content" class="w-full min-h-[48px] px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified_user</span>
+            <span>
+              <span class="block font-label text-label-md text-light-on-surface">Privacy notice</span>
+              <span class="block font-body text-label-sm text-light-on-surface-variant">గోప్యతా నోటీసు</span>
+            </span>
+          </span>
+          <span id="privacy-chevron" class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform" aria-hidden="true">expand_more</span>
+        </button>
+        <div id="privacy-content" hidden class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+          <p class="font-body text-label-md text-light-on-surface">
+            No patient names, phone numbers, or medical details are shown on this public page. Only token numbers are displayed to protect your privacy.
+          </p>
+          <p class="font-body text-label-sm text-light-on-surface-variant">
+            ఈ పబ్లిక్ పేజీలో రోగుల పేర్లు, ఫోన్ నంబర్లు లేదా వైద్య వివరాలు చూపబడవు. మీ గోప్యత కోసం కేవలం టోకెన్ నంబర్లు మాత్రమే కనిపిస్తాయి.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm rounded-md shadow-lg font-label text-label-md flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+      <span id="toast-msg">Status updated</span>
+    </div>
+
+  </div>
+
+  <script>
+    const servingEl = document.getElementById('now-serving-num');
+    const yourEl = document.getElementById('your-token-num');
+    const aheadTextEl = document.getElementById('ahead-text');
+    const aheadTeEl = document.getElementById('ahead-te');
+    const estWaitEl = document.getElementById('est-wait');
+    const progressEl = document.getElementById('queue-progress-bar');
+    const tokenInput = document.getElementById('token-input');
+    const btnRefresh = document.getElementById('btn-refresh');
+    const lastUpdatedEl = document.getElementById('last-updated');
+    const privacyToggle = document.getElementById('btn-privacy-toggle');
+    const privacyContent = document.getElementById('privacy-content');
+    const privacyChevron = document.getElementById('privacy-chevron');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+
+    let nowServing = 24;
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { toast.hidden = true; }, 2200);
+    }
+
+    function updateView() {
+      const yours = Math.max(1, parseInt(tokenInput.value, 10) || 31);
+      yourEl.textContent = yours;
+      const diff = Math.max(0, yours - nowServing - 1);
+      if (yours <= nowServing) {
+        aheadTextEl.textContent = yours === nowServing ? 'It is your turn now!' : 'Token already called';
+        aheadTeEl.textContent = yours === nowServing ? 'ఇప్పుడు మీ వంతు! దయచేసి లోపలికి రండి' : 'మీ టోకెన్ పిలవబడింది';
+        estWaitEl.textContent = '0 min';
+        progressEl.style.width = '100%';
+      } else {
+        aheadTextEl.textContent = `${diff} ${diff === 1 ? 'person' : 'people'} before you`;
+        aheadTeEl.textContent = `మీ ముందు ${diff} మంది ఉన్నారు · దయచేసి వేచి ఉండండి`;
+        const mins = Math.max(3, diff * 3);
+        estWaitEl.textContent = `~${mins} min`;
+        const pct = Math.min(96, Math.max(8, Math.round((nowServing / yours) * 100)));
+        progressEl.style.width = `${pct}%`;
+      }
+    }
+
+    btnRefresh.addEventListener('click', () => {
+      updateView();
+      const now = new Date();
+      lastUpdatedEl.textContent = 'Updated ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      showToast('Queue status refreshed');
+    });
+
+    tokenInput.addEventListener('change', updateView);
+
+    privacyToggle.addEventListener('click', () => {
+      const expanded = privacyToggle.getAttribute('aria-expanded') === 'true';
+      privacyToggle.setAttribute('aria-expanded', String(!expanded));
+      privacyContent.hidden = expanded;
+      privacyChevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+  </script>
+
+
+</body></html>

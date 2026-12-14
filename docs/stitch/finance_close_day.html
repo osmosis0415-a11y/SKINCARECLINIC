@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance &amp; Close Day — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Lato', 'Noto Sans Telugu', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky White Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface leading-tight">Finance</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant">15 Dec 2026 · ఆర్థిక వివరాలు</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button type="button" class="min-h-[44px] px-gutter-md rounded-md bg-light-error-container text-light-on-error-container font-label text-label-sm inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+          <span>Lock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Today's Totals (2x2 Grid) -->
+      <section aria-label="Today totals" class="grid grid-cols-2 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Patients today</p>
+          <p class="font-display text-headline-lg text-light-on-surface tabular-nums">142</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Collected</p>
+          <p class="font-display text-headline-lg text-light-success tabular-nums">₹48,400</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant">1st visits</p>
+          <p class="font-display text-headline-md text-light-primary tabular-nums">98 <span class="font-body text-label-sm text-light-on-surface-variant">(₹39,200)</span></p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant">2nd visits</p>
+          <p class="font-display text-headline-md text-light-primary tabular-nums">46 <span class="font-body text-label-sm text-light-on-surface-variant">(₹9,200)</span></p>
+        </article>
+      </section>
+
+      <!-- Fee Settings -->
+      <section aria-label="Fee settings" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface">Visit fee settings</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">1st visit (₹)</span>
+            <input type="number" value="400" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">2nd visit (₹)</span>
+            <input type="number" value="200" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+          </label>
+        </div>
+      </section>
+
+      <!-- Today's Visits Table -->
+      <section aria-label="Today visits table" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface">Today&#39;s visits</h2>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="min-h-[44px] px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">CSV</button>
+            <button type="button" class="min-h-[44px] px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">PDF</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+              <tr>
+                <th class="px-gutter-sm py-gutter-sm">#</th>
+                <th class="px-gutter-sm py-gutter-sm">Patient</th>
+                <th class="px-gutter-sm py-gutter-sm">Visit</th>
+                <th class="px-gutter-sm py-gutter-sm">Time</th>
+                <th class="px-gutter-sm py-gutter-sm text-right">Fee</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant/60 font-body text-label-md">
+              <tr>
+                <td class="px-gutter-sm py-gutter-sm font-mono text-light-primary">24</td>
+                <td class="px-gutter-sm py-gutter-sm font-semibold">Ramesh Kumar</td>
+                <td class="px-gutter-sm py-gutter-sm">1st</td>
+                <td class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">10:32</td>
+                <td class="px-gutter-sm py-gutter-sm text-right font-mono">₹400</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-sm py-gutter-sm font-mono text-light-primary">23</td>
+                <td class="px-gutter-sm py-gutter-sm font-semibold">Srinivas Rao</td>
+                <td class="px-gutter-sm py-gutter-sm">2nd</td>
+                <td class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">10:15</td>
+                <td class="px-gutter-sm py-gutter-sm text-right font-mono">₹200</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-sm py-gutter-sm font-mono text-light-primary">22</td>
+                <td class="px-gutter-sm py-gutter-sm font-semibold">Anitha Reddy</td>
+                <td class="px-gutter-sm py-gutter-sm">1st</td>
+                <td class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">10:02</td>
+                <td class="px-gutter-sm py-gutter-sm text-right font-mono">₹400</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Close Day Flow -->
+      <section aria-label="Close day summary" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Close day summary</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          142 patients seen · Total ₹48,400 · Ready to lock today&#39;s ledger.
+        </p>
+        <button type="button" class="min-h-[48px] w-full rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          Close day &amp; save report
+        </button>
+      </section>
+
+      <!-- Audit Log -->
+      <section aria-label="Audit log" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-light-on-surface">Audit log</h2>
+        <ul class="divide-y divide-light-outline-variant/60 font-body text-label-md text-light-on-surface-variant">
+          <li class="py-1.5 flex justify-between"><span>Finance unlocked by Admin</span><span class="font-mono">10:40 AM</span></li>
+          <li class="py-1.5 flex justify-between"><span>2nd visit fee verified (₹200)</span><span class="font-mono">09:05 AM</span></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (Phone) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 gap-gutter-xs">
+        <li>
+          <a href="#reception" class="min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-sm">Reception</span>
+          </a>
+        </li>
+        <li>
+          <a href="#scan" class="min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_scanner</span>
+            <span class="font-label text-label-sm">Scan</span>
+          </a>
+        </li>
+        <li>
+          <a href="#finance" aria-current="page" class="min-h-[52px] rounded-md bg-light-secondary-container/60 text-light-primary flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
+            <span class="font-label text-label-sm">Finance</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="w-full min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+            <span class="font-label text-label-sm">Menu</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

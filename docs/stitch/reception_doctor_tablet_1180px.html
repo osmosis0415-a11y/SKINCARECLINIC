@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reception &amp; Doctor Rx Pad — Skin Care Clinic (Tablet 1180px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky White Top Header (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dermatology</span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Skin Care Clinic · Nizamabad</h1>
+          <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Dr. D. Srinivas · MD Dermatology, Venereology &amp; Leprosy</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant/70" role="status" aria-label="Cloud sync active">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-success inline-block"></span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Synced</span>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+          Doctor
+        </span>
+        <button id="btn-open-drawer-tablet" type="button" aria-label="Open menu" class="w-[44px] h-[44px] rounded-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Two-Column Tablet Workspace -->
+    <main class="flex-1 max-w-[1180px] w-full mx-auto px-gutter-xl py-gutter-lg grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- LEFT COLUMN: Queue & Reception Controls (5 cols) -->
+      <section aria-label="Queue and reception controls" class="col-span-5 flex flex-col gap-gutter-lg">
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span>Register patient</span>
+          </button>
+          <button type="button" class="min-h-[44px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">photo_camera</span>
+            <span>Scan</span>
+          </button>
+        </div>
+
+        <!-- NOW SERVING Card -->
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">NOW SERVING · ప్రస్తుతం</p>
+              <h2 class="font-display text-headline-lg text-light-primary tabular-nums">Token 24</h2>
+              <p class="font-title text-title-md text-light-on-surface">Ramesh Kumar · 34M · Bodhan</p>
+            </div>
+            <label class="inline-flex items-center gap-gutter-xs min-h-[44px] cursor-pointer shrink-0">
+              <input type="checkbox" checked class="w-4 h-4 rounded text-light-primary border-light-outline focus:ring-light-primary">
+              <span class="font-label text-label-sm text-light-on-surface">Auto-pilot</span>
+            </label>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" class="min-h-[44px] px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center hover:opacity-90">
+              Call next
+            </button>
+            <button type="button" class="min-h-[44px] px-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md inline-flex items-center justify-center hover:bg-light-surface-container-low">
+              No show
+            </button>
+            <button type="button" class="min-h-[44px] px-gutter-sm rounded-md bg-light-success text-light-on-success font-label text-label-md inline-flex items-center justify-center hover:opacity-90">
+              Complete
+            </button>
+          </div>
+        </article>
+
+        <!-- Live Waiting Queue -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Live waiting queue</h2>
+            <span class="min-w-[28px] h-[24px] px-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </div>
+
+          <!-- Highlighted Current Patient -->
+          <article class="bg-light-secondary-container/35 border-2 border-light-primary rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="min-w-[40px] h-[36px] rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-md inline-flex items-center justify-center tabular-nums shrink-0">24</span>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface">Ramesh Kumar</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant">In consultation · Morning 1-80</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Active</span>
+          </article>
+
+          <!-- Next Patient 25 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="min-w-[40px] h-[36px] rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-md text-light-primary inline-flex items-center justify-center tabular-nums shrink-0">25</span>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-light-on-surface">Sita Devi</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">28F · Armoor · Morning 1-80</p>
+                </div>
+              </div>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Call</button>
+            </div>
+          </article>
+
+          <!-- Next Patient 26 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="min-w-[40px] h-[36px] rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-md text-light-primary inline-flex items-center justify-center tabular-nums shrink-0">26</span>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-light-on-surface">Mohammed Irfan</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">19M · Nizamabad · Morning 1-80</p>
+                </div>
+              </div>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">Rx</button>
+            </div>
+          </article>
+
+          <!-- Next Patient 12 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="min-w-[40px] h-[36px] rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-md text-light-primary inline-flex items-center justify-center tabular-nums shrink-0">12</span>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-light-on-surface">Padma Rao</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">42F · Kamareddy · Afternoon 1-60</p>
+                </div>
+              </div>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">Rx</button>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: Docked Prescription Pad (7 cols) -->
+      <section aria-label="Prescription pad" class="col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm flex flex-col overflow-hidden">
+
+        <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Patient Details Header Grid -->
+          <div class="grid grid-cols-6 gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <label class="col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Patient name</span>
+              <input type="text" value="Ramesh Kumar" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="col-span-1 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Age</span>
+              <input type="text" value="34" class="min-h-[44px] px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+            </label>
+            <label class="col-span-2 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Sex</span>
+              <select class="min-h-[44px] px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option selected>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label class="col-span-2 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Place</span>
+              <input type="text" value="Bodhan" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="col-span-2 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Mobile</span>
+              <input type="tel" value="98480 12345" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+            </label>
+            <label class="col-span-1 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Wt (kg)</span>
+              <input type="text" placeholder="Child" class="min-h-[44px] px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+            </label>
+            <label class="col-span-1 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Date</span>
+              <input type="text" value="15 Dec" class="min-h-[44px] px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+          </div>
+
+          <!-- Chief Complaints & Diagnosis + ICD-10 -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Chief complaints</span>
+              <input type="text" value="Itchy annular plaques on trunk × 3 weeks" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Known drug allergies</span>
+              <input type="text" value="None reported" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Diagnosis</span>
+              <input type="text" value="Tinea corporis" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="min-h-[36px] pl-gutter-md pr-gutter-xs py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm inline-flex items-center gap-1">
+                <span class="font-mono text-light-primary">B35.4</span> Tinea corporis
+                <button type="button" aria-label="Remove B35.4" class="w-7 h-7 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container-high"><span class="material-symbols-outlined text-[16px]">close</span></button>
+              </span>
+              <button type="button" class="min-h-[36px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">add</span> ICD-10
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Prescription Sets -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Saved prescription sets</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" aria-pressed="true" class="min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span> Tinea
+              </button>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Acne</button>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Scabies</button>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Melasma</button>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Pityriasis versicolor</button>
+            </div>
+          </div>
+
+          <!-- Red Safety Check Card -->
+          <div role="alert" class="bg-light-error-container border border-light-error/30 rounded-md p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-light-on-error-container shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-light-on-error-container">Safety check</h3>
+              <ul class="font-body text-body-md text-light-on-error-container list-disc pl-4">
+                <li>Topical steroid flagged: avoid steroid combinations on Tinea lesions.</li>
+                <li>Confirm liver history before systemic terbinafine &gt; 4 weeks.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Medicine List -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-md text-light-on-surface">Medicines</h3>
+              <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-md inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span> Add medicine
+              </button>
+            </div>
+
+            <!-- Medicine Row 1 -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/70 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-title text-title-md text-light-on-surface">1. Tab. Terbinafine <span class="font-mono text-mono-md text-light-primary">250 mg</span></p>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">Antifungal</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">1 tab · Once daily (Night after food) · 28 days · Avoid alcohol</p>
+            </div>
+
+            <!-- Medicine Row 2 (STEROID tag) -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/70 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-title text-title-md text-light-on-surface">2. Cream Mometasone <span class="font-mono text-mono-md text-light-primary">0.1%</span></p>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">STEROID</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Thin layer · Once at night · 5 days only · Non-tinea area</p>
+            </div>
+
+            <!-- Medicine Row 3 (ANTIBIOTIC tag) -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/70 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-title text-title-md text-light-on-surface">3. Oint. Mupirocin <span class="font-mono text-mono-md text-light-primary">2%</span></p>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">ANTIBIOTIC</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Apply locally · Twice daily · 7 days · On excoriated spots</p>
+            </div>
+          </div>
+
+          <!-- Opinion Advised, Investigations, Advice & Review -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Opinion advised</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Dental</button>
+                <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">ENT</button>
+                <button type="button" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Physician</button>
+              </div>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Review after (days)</span>
+              <input type="number" value="14" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Investigations</span>
+              <input type="text" value="KOH mount if needed" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Advice · సూచనలు</span>
+              <input type="text" value="Wash &amp; sun-dry clothes daily" class="min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+          </div>
+
+        </div>
+
+        <!-- Sticky Bottom Bar -->
+        <footer class="sticky bottom-0 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <button type="button" class="min-h-[48px] px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            Save as set
+          </button>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="min-h-[48px] px-gutter-xl rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:opacity-90">
+              Save
+            </button>
+            <button type="button" class="min-h-[48px] px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center gap-gutter-xs hover:opacity-90">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+              <span>Print Rx</span>
+            </button>
+          </div>
+        </footer>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+
+</body></html>

@@ -243,7 +243,7 @@ async function identify(c,tpl){ // 1:N — newest patients first, they are the l
 /* ---------- screen ---------- */
 var css=document.createElement('style');
 css.textContent=
-'#fpk{position:fixed;inset:0;z-index:2147482000;background:linear-gradient(160deg,#0c4a6e,#0f172a);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2rem;font-family:inherit;-webkit-user-select:none;user-select:none}'+
+'#fpk{position:fixed;inset:0;z-index:2147482000;background:linear-gradient(160deg,#003061,#191c21);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2rem;font-family:inherit;-webkit-user-select:none;user-select:none}'+
 '#fpk.on{display:flex}#fpk h1{margin:0 0 .2rem;font-size:clamp(1.3rem,4vw,2.2rem)}#fpk .sub{opacity:.8;margin:0 0 1.4rem;font-size:clamp(.85rem,2.4vw,1.1rem)}'+
 '#fpk .pad{width:min(62vw,15rem);aspect-ratio:1;border-radius:50%;border:4px solid #38bdf8;display:flex;align-items:center;justify-content:center;font-size:clamp(4rem,16vw,7rem);cursor:pointer;background:#0ea5e91f;transition:.2s}'+
 '#fpk .pad{overflow:hidden}#fpk .pad video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}'+
@@ -253,7 +253,7 @@ css.textContent=
 '#fpk .tok{font-size:clamp(3rem,14vw,6.5rem);font-weight:800;letter-spacing:.02em;line-height:1;margin:.3rem 0}'+
 '#fpk .note{position:absolute;bottom:calc(.8rem + env(safe-area-inset-bottom));left:0;right:0;font-size:.72rem;opacity:.6;padding:0 1rem}'+
 '#fpk .cnr{position:absolute;top:0;left:0;width:4.5rem;height:4.5rem}'+
-'#fpk.win{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,26rem);max-height:94vh;border-radius:1.2rem;padding:1rem 1rem 3.6rem;box-shadow:0 0 0 100vmax #0009}#fpk.win .cnr,#fpk.win .tm{display:none}#fpk.win .pad{width:min(70vw,13rem)}#fpk.win h1{font-size:1.15rem}#fpk .x{display:none;position:absolute;top:.5rem;right:.6rem;background:#fff2;color:#fff;border:0;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.1rem;min-height:0;padding:0}#fpk.win .x{display:block}#fpk .hand{display:none;margin-top:.4rem;background:transparent;color:#bae6fd;border:1px solid #bae6fd66;font-size:.8rem;min-height:2rem;padding:.25rem .7rem}#fpk.win .hand{display:inline-block}#fpk.win .note{position:static;margin:.6rem 0 0;padding:0}#fpk.win{padding-bottom:1rem;overflow:auto}#fpk.win .sub{margin-bottom:.8rem}'+
+'#fpk.win{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,26rem);max-height:94vh;border-radius:1.2rem;padding:1rem 1rem 3.6rem;box-shadow:0 0 0 100vmax #0009}#fpk.win .cnr,#fpk.win .tm{display:none}#fpk.win .pad{width:min(70vw,13rem)}#fpk.win h1{font-size:1.15rem}#fpk .x{display:none;position:absolute;top:.5rem;right:.6rem;background:#fff2;color:#fff;border:0;border-radius:50%;width:2.2rem;height:2.2rem;font-size:1.1rem;min-height:0;padding:0}#fpk.win .x{display:block}#fpk .hand{display:none;margin-top:.4rem;background:transparent;color:#c0d6ff;border:1px solid #bae6fd66;font-size:.8rem;min-height:2rem;padding:.25rem .7rem}#fpk.win .hand{display:inline-block}#fpk.win .note{position:static;margin:.6rem 0 0;padding:0}#fpk.win{padding-bottom:1rem;overflow:auto}#fpk.win .sub{margin-bottom:.8rem}'+
 'body.fpk-on .sw-ov{z-index:2147482500!important}body.fpk-on .sw-tst{z-index:2147482600!important}'+
 '#fpk .tm{position:absolute;top:.7rem;right:1rem;font-size:.85rem;opacity:.7}';
 document.head.appendChild(css);
@@ -429,7 +429,7 @@ async function setup(){
       '<div id="fkCamBox"><label>Camera</label><select id="fkC" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">Default (front camera)</option></select>'+
       '<label>Infrared camera (Level 2, optional)</label><select id="fkI" class="swal2-select" style="width:100%;margin:.3rem 0"><option value="">None</option></select>'+
       '<div id="fkPrev" style="display:flex;gap:.4rem;margin:.3rem 0"></div>'+
-      '<button type="button" id="fkIT" class="swal2-confirm swal2-styled" style="background:#475569;margin:.2rem 0">Test infrared camera</button><p id="fkIR" class="m" style="font-size:.8rem"></p></div>'+
+      '<button type="button" id="fkIT" class="swal2-confirm swal2-styled" style="background:#424751;margin:.2rem 0">Test infrared camera</button><p id="fkIR" class="m" style="font-size:.8rem"></p></div>'+
       '<label><input type="checkbox" id="fkSt" style="width:auto"'+(c.strict?' checked':'')+'> Strict mode: 2 random actions (slower; use only if you suspect cheating)</label><br>'+
       '<label><input type="checkbox" id="fkA" style="width:auto"'+(c.ask?' checked':'')+'> Ask new patients for name and mobile (optional for them)</label><br>'+
       '<label><input type="checkbox" id="fkP" style="width:auto"'+(c.print?' checked':'')+'> Print the token card</label><br>'+
@@ -466,7 +466,7 @@ async function setup(){
     },
     preConfirm:function(){return{on:document.getElementById('fkOn').checked,scanner:document.getElementById('fkS').value,url:document.getElementById('fkU').value.trim(),ask:document.getElementById('fkA').checked,live:document.getElementById('fkL').checked,strict:document.getElementById('fkSt').checked,cam:document.getElementById('fkC').value,ir:document.getElementById('fkI').value,print:document.getElementById('fkP').checked,only:document.getElementById('fkO').checked}}});
   if(r.isDenied){
-    var y=await Swal.fire({title:'Delete all saved faces?',text:'Patients will be treated as new next time. Tokens and records are not touched.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#dc2626'});
+    var y=await Swal.fire({title:'Delete all saved faces?',text:'Patients will be treated as new next time. Tokens and records are not touched.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#ba1a1a'});
     if(y.isConfirmed){DB=[];await store();log('Fingerprint kiosk: all fingerprints deleted');tst('Fingerprints deleted','success')}
     return;
   }
@@ -580,9 +580,9 @@ async function audit(){
   Swal.fire({title:'🛡 Today\'s token audit',width:600,html:'<div style="text-align:left;font-size:.85rem">'+
     '<p><b>'+q.length+'</b> tokens · <b>'+(q.length-hand.length)+'</b> by fingerprint · <b>'+hand.length+'</b> hand-made · kiosk-only rule: <b>'+(only()?'ON':'OFF')+'</b></p>'+
     '<b>A4 batch cards</b><p class="m" style="margin:.2rem 0 .3rem">Printed for today: <b>'+printed+'</b>'+(bt.length?' ('+bt.map(function(b){var c=function(k){return b.ses?b.ses+'-'+String(k).padStart(3,'0'):pad3(k)};return (b.sesName?E(b.sesName)+' ':'')+c(b.from)+'–'+c(b.to)+' by '+E(b.by||'?')+' at '+ft(b.at)}).join('; ')+')':'')+' · registered: <b>'+usedIn+'</b> · not used: <b>'+Math.max(0,printed-usedIn)+'</b></p>'+
-    (outB.length?'<p class="m" style="margin:0 0 .6rem;color:#991b1b">⚠️ Card tokens not from any batch printed today: '+outB.map(function(p){return E(p.tokenNo)}).join(', ')+'</p>':'')+
-    '<b style="color:#991b1b">2nd visit the same day</b>'+li(rep,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · first token '+E(p.rep)+(p.source==='finger'?' · Admin PIN used on '+E(p.repBy||'?')+' login':' · hand-made by '+E(p.repBy||'?'))})+
-    '<b style="color:#991b1b">Possible same person (face looks like another token today)</b>'+li(dup,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' ≈ '+E(p.dupOf)})+
+    (outB.length?'<p class="m" style="margin:0 0 .6rem;color:#930009">⚠️ Card tokens not from any batch printed today: '+outB.map(function(p){return E(p.tokenNo)}).join(', ')+'</p>':'')+
+    '<b style="color:#930009">2nd visit the same day</b>'+li(rep,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · first token '+E(p.rep)+(p.source==='finger'?' · Admin PIN used on '+E(p.repBy||'?')+' login':' · hand-made by '+E(p.repBy||'?'))})+
+    '<b style="color:#930009">Possible same person (face looks like another token today)</b>'+li(dup,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' ≈ '+E(p.dupOf)})+
     '<b>Hand-made tokens</b>'+li(hand,function(p){return E(p.tokenNo)+' '+E(p.name||'')+' · by '+E(p.by||'?')+(p.hm==='pin'?' (Admin PIN)':'')+' · '+ft(p.scannedAt)})+
     '<b>Called out of turn</b>'+li(jump,function(p){return E(p.tokenNo)+' called at '+ft(p.calledAtTimestamp)+' while a lower number was waiting'})+
     '<b>Many kiosk tokens in a few minutes</b>'+(burst.length?'<ul style="margin:.2rem 0;padding-left:1.1rem">'+burst.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>':'<p class="m" style="margin:.2rem 0">None ✅</p>')+
@@ -651,7 +651,7 @@ function tokStatus(){
   if(!bt.length)return Swal.fire({icon:'info',title:'📋 Token status',text:'No batches printed for today or later (after the last reset).'});
   var all=(S.q||[]).concat(S.arch||[]),uc=S.usedCards||{};
   var fdt=function(x){try{return new Date(x+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})}catch(e){return x}};
-  var col={w:'#e2e8f0;color:#475569',e:'#bfdbfe;color:#1e3a8a',c:'#bbf7d0;color:#14532d',x:'#fecaca;color:#7f1d1d'};
+  var col={w:'#e1e2e9;color:#424751',e:'#bfdbfe;color:#1e3a8a',c:'#bbf7d0;color:#14532d',x:'#ffc4bc;color:#7f1d1d'};
   var h='<div style="text-align:left;font-size:.8rem">',lastD='';
   bt.forEach(function(b){
     var z=b.ses||'',cells='',cnt={w:0,e:0,c:0,x:0};
@@ -663,7 +663,7 @@ function tokStatus(){
       cells+='<span title="'+E(code+(p&&p.name?' · '+p.name:'')+(p?' · '+p.status:''))+'" style="display:inline-block;min-width:1.9rem;margin:1px;padding:2px 0;border-radius:4px;text-align:center;font-weight:700;font-size:.72rem;background:'+col[st]+'">'+k+'</span>';
     }
     if(b.date!==lastD){h+='<h4 style="margin:.7rem 0 .2rem;font-size:.95rem">'+(b.date===d?'Today':'')+' '+E(fdt(b.date))+'</h4>';lastD=b.date}
-    h+='<div style="border:1px solid #e2e8f0;border-radius:.6rem;padding:.45rem;margin:.3rem 0"><b>'+E(b.sesName||'General')+'</b> · '+E(z?z+'-'+b.from+' to '+z+'-'+b.to:pad3(b.from)+' to '+pad3(b.to))+
+    h+='<div style="border:1px solid #e1e2e9;border-radius:.6rem;padding:.45rem;margin:.3rem 0"><b>'+E(b.sesName||'General')+'</b> · '+E(z?z+'-'+b.from+' to '+z+'-'+b.to:pad3(b.from)+' to '+pad3(b.to))+
       ' <small class="m">(printed '+E(ft(b.at))+' by '+E(b.by||'?')+')</small><br>'+
       '<small><b>'+(cnt.e+cnt.c+cnt.x)+'</b>/'+(b.to-b.from+1)+' entered · '+cnt.c+' seen · '+cnt.x+' no-show · '+cnt.w+' not yet</small><div style="margin-top:.3rem">'+cells+'</div></div>';
   });

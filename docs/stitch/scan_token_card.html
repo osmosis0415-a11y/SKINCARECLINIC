@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Token Card — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky White Top Header (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dermatology</span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Skin Care Clinic</h1>
+          <p class="hidden md:block font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dr. D. Srinivas · MD Dermatology</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-light-success inline-block mr-1" role="status" aria-label="Cloud sync active"></span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+          Reception
+        </span>
+        <button type="button" aria-label="Open menu" class="w-[44px] h-[44px] rounded-md text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scanner Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Camera Viewfinder with Square Guide -->
+      <section aria-label="QR camera scanner" class="rounded-lg bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg flex flex-col items-center gap-gutter-md relative">
+        <div class="w-full flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-title-lg text-light-inverse-on-surface">Scan token card</h2>
+            <p class="font-body text-label-sm text-light-inverse-on-surface/80">టోకెన్ కార్డ్ స్కాన్ చేయండి</p>
+          </div>
+          <button type="button" aria-label="Toggle torch" class="min-h-[44px] px-gutter-md rounded-md bg-white/10 text-light-inverse-on-surface font-label text-label-sm inline-flex items-center gap-1 hover:bg-white/20">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flashlight_on</span>
+            <span>Torch</span>
+          </button>
+        </div>
+
+        <!-- Square QR Frame -->
+        <div class="w-56 h-56 rounded-lg border-2 border-dashed border-light-inverse-primary flex flex-col items-center justify-center gap-gutter-sm bg-black/25">
+          <span class="material-symbols-outlined text-[48px] text-light-inverse-primary" aria-hidden="true">qr_code_scanner</span>
+          <p class="font-body text-label-sm text-light-inverse-on-surface/90 text-center px-gutter-md">
+            Hold token card QR inside the square
+          </p>
+        </div>
+
+        <!-- Snap / Upload & Type Token -->
+        <div class="w-full grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[48px] px-gutter-sm rounded-md bg-white/15 text-light-inverse-on-surface font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs hover:bg-white/25">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_a_photo</span>
+            <span>Snap / Upload</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-gutter-xs hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dialpad</span>
+            <span>Type token</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Interactive State Preview Switcher -->
+      <section aria-label="Scan result states" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Preview scan result">
+          <button type="button" role="tab" aria-selected="true" data-state="valid" class="scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Valid</button>
+          <button type="button" role="tab" aria-selected="false" data-state="used" class="scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Used</button>
+          <button type="button" role="tab" aria-selected="false" data-state="old" class="scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Old batch</button>
+          <button type="button" role="tab" aria-selected="false" data-state="wrong-date" class="scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Wrong date</button>
+          <button type="button" role="tab" aria-selected="false" data-state="rx" class="scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Rx QR</button>
+        </div>
+
+        <!-- State 1: Valid Card Confirm Sheet -->
+        <div id="state-valid" class="scan-panel bg-light-surface-container-lowest border-2 border-light-success rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-11 h-11 rounded-md bg-light-success-container text-light-on-success-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">verified</span>
+            </span>
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Valid card · Token 28</h3>
+              <p class="font-body text-label-md text-light-on-surface-variant">Morning 1-80 · 15 Dec 2026</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">Patient name · రోగి పేరు</span>
+              <input type="text" placeholder="Enter patient name" class="min-h-[48px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">Mobile number · మొబైల్</span>
+              <input type="tel" inputmode="numeric" placeholder="10-digit mobile" class="min-h-[48px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+            </label>
+          </div>
+
+          <button type="button" class="min-h-[52px] w-full rounded-md bg-light-success text-light-on-success font-label text-label-lg">
+            Confirm &amp; add to queue
+          </button>
+        </div>
+
+        <!-- State 2: Already Used Card (Red) -->
+        <div id="state-used" hidden class="scan-panel bg-light-error-container border border-light-error/40 rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+          <span class="w-12 h-12 rounded-md bg-light-error text-light-on-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">block</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-headline text-title-lg text-light-on-error-container">Already used card</h3>
+            <p class="font-body text-body-md text-light-on-error-container">This card was used at 10:42 AM for Token 24.</p>
+            <p class="font-body text-label-sm text-light-on-error-container/90">ఈ కార్డ్ ఇప్పటికే ఉపయోగించబడింది.</p>
+          </div>
+        </div>
+
+        <!-- State 3: Old Reset Batch (Red) -->
+        <div id="state-old" hidden class="scan-panel bg-light-error-container border border-light-error/40 rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+          <span class="w-12 h-12 rounded-md bg-light-error text-light-on-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">history</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-headline text-title-lg text-light-on-error-container">Old reset batch</h3>
+            <p class="font-body text-body-md text-light-on-error-container">This card is from an old reset batch. Issue a new token.</p>
+          </div>
+        </div>
+
+        <!-- State 4: Wrong Date (Amber) -->
+        <div id="state-wrong-date" hidden class="scan-panel bg-light-warning-container border border-light-warning/40 rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+          <span class="w-12 h-12 rounded-md bg-light-warning text-light-on-warning inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">event_busy</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-headline text-title-lg text-light-on-warning-container">Wrong date</h3>
+            <p class="font-body text-body-md text-light-on-warning-container">This card is dated 14 Dec 2026 (yesterday). Confirm before accepting.</p>
+          </div>
+        </div>
+
+        <!-- State 5: Prescription QR -->
+        <div id="state-rx" hidden class="scan-panel bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">prescriptions</span>
+            </span>
+            <div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Prescription QR</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Sita Devi · 28F · Last visit 01 Dec 2026</p>
+            </div>
+          </div>
+          <button type="button" class="min-h-[48px] w-full rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            Open patient record
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (Phone) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-4 gap-gutter-xs">
+        <li>
+          <a href="#reception" class="min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-sm">Reception</span>
+          </a>
+        </li>
+        <li>
+          <a href="#scan" aria-current="page" class="min-h-[52px] rounded-md bg-light-secondary-container/60 text-light-primary flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">qr_code_scanner</span>
+            <span class="font-label text-label-sm">Scan</span>
+          </a>
+        </li>
+        <li>
+          <a href="#finance" class="min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+            <span class="font-label text-label-sm">Finance</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="w-full min-h-[52px] rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+            <span class="font-label text-label-sm">Menu</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.scan-tab');
+      var panels = document.querySelectorAll('.scan-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-state');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.id !== 'state-' + target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Rx Copy — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">prescriptions</span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface leading-tight">Skin Care Clinic</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant">Patient Rx Copy · రోగి కాపీ</p>
+        </div>
+      </div>
+
+      <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">
+        Read-only
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-24">
+
+      <!-- Amber Patient Copy Notice -->
+      <div role="note" class="bg-light-warning-container border border-light-warning/40 rounded-md p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[22px] text-light-on-warning-container shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <div>
+          <p class="font-label text-label-md text-light-on-warning-container">
+            Patient copy, buy medicines only with the original paper
+          </p>
+          <p class="font-body text-label-sm text-light-on-warning-container mt-0.5">
+            రోగి కాపీ — అసలు కాగితం ప్రిస్క్రిప్షన్‌తో మాత్రమే మందులు కొనండి
+          </p>
+        </div>
+      </div>
+
+      <!-- Clinic & Doctor Details -->
+      <section aria-label="Doctor and clinic details" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <p class="font-headline text-title-md text-light-primary">Dr. D. Srinivas</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant">M.D (Derm) Osm. · R.No. 37094</p>
+          </div>
+          <span class="font-mono text-label-md px-gutter-sm py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container tabular-nums">
+            TKN #24
+          </span>
+        </div>
+        <p class="font-body text-label-sm text-light-on-surface-variant">
+          Municipal Complex No. 25, 26, Tilak Garden, Khaleelwadi, Nizamabad · Cell: 7207896169
+        </p>
+      </section>
+
+      <!-- Patient & Diagnosis -->
+      <section aria-label="Patient and diagnosis" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/60 pb-gutter-sm">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Patient · రోగి</p>
+            <p class="font-title text-title-md text-light-on-surface">Ramesh Kumar · 34 yrs / M</p>
+          </div>
+          <div class="text-right">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Date · తేదీ</p>
+            <p class="font-mono text-label-md text-light-on-surface">14 Dec 2026</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Diagnosis · వ్యాధి నిర్ధారణ</p>
+            <p class="font-title text-title-md text-light-on-surface">Tinea Cruris</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant">చర్మపు ఫంగల్ ఇన్ఫెక్షన్</p>
+          </div>
+          <span class="font-mono text-label-sm px-gutter-sm py-1 rounded-sm bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+            ICD-10: B35.6
+          </span>
+        </div>
+      </section>
+
+      <!-- Numbered Medicines -->
+      <section aria-label="Prescribed medicines" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface">Medicines · మందులు</h2>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">3 items</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-md divide-y divide-light-outline-variant/60">
+          <!-- Med 1 -->
+          <li class="pt-0 flex items-start gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-title text-title-md text-light-on-surface">Tab. Terbinafine 250 mg</p>
+              <p class="font-body text-body-md text-light-on-surface mt-0.5">1-0-0 (Morning after food) · <span class="font-semibold">14 days</span></p>
+              <p class="font-body text-label-sm text-light-primary mt-1">రోజుకు ఒకసారి ఉదయం భోజనం తర్వాత · 14 రోజులు</p>
+            </div>
+          </li>
+
+          <!-- Med 2 -->
+          <li class="pt-gutter-md flex items-start gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-title text-title-md text-light-on-surface">Luliconazole 1% Cream</p>
+              <p class="font-body text-body-md text-light-on-surface mt-0.5">Apply twice daily on affected area · <span class="font-semibold">21 days</span></p>
+              <p class="font-body text-label-sm text-light-primary mt-1">రోజుకు రెండుసార్లు ప్రభావిత భాగంపై రాయండి · 21 రోజులు</p>
+            </div>
+          </li>
+
+          <!-- Med 3 -->
+          <li class="pt-gutter-md flex items-start gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-md inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-title text-title-md text-light-on-surface">Tab. Levocetirizine 5 mg</p>
+              <p class="font-body text-body-md text-light-on-surface mt-0.5">0-0-1 (At night if itching) · <span class="font-semibold">10 days</span></p>
+              <p class="font-body text-label-sm text-light-primary mt-1">రాత్రిపూట దురద ఉంటే ఒకటి వేసుకోండి · 10 రోజులు</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Advice & Review Date -->
+      <section aria-label="Advice and review date" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div>
+          <p class="font-label text-label-md text-light-on-surface">Advice · సూచనలు</p>
+          <p class="font-body text-body-md text-light-on-surface mt-0.5">
+            Keep area clean and dry. Wear loose cotton clothes. Do not apply steroid creams.
+          </p>
+          <p class="font-body text-label-sm text-light-on-surface-variant mt-1">
+            శరీరాన్ని శుభ్రంగా, పొడిగా ఉంచండి. వదులైన కాటన్ దుస్తులు ధరించండి. స్టెరాయిడ్ క్రీమ్‌లు వాడకండి.
+          </p>
+        </div>
+
+        <div class="border-t border-light-outline-variant/60 pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">event</span>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Review date · తదుపరి పరీక్ష</p>
+              <p class="font-title text-title-md text-light-on-surface">28 Dec 2026 (After 14 days)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <div class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm">
+      <button id="btn-save-pdf" type="button" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
+        <span>Save as PDF · PDF గా సేవ్ చేయండి</span>
+      </button>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm rounded-md shadow-lg font-label text-label-md flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+      <span>Preparing PDF copy...</span>
+    </div>
+
+  </div>
+
+  <script>
+    const btnPdf = document.getElementById('btn-save-pdf');
+    const toast = document.getElementById('toast');
+    btnPdf.addEventListener('click', () => {
+      toast.hidden = false;
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { toast.hidden = true; }, 2200);
+    });
+  </script>
+
+
+</body></html>

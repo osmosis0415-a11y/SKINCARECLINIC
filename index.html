@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Skin Care Clinic</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://localhost:8003 http://localhost:8004 https://localhost:8443 https://127.0.0.1:8003 https://127.0.0.1:8443 https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://script.google.com https://script.googleusercontent.com https://www.gstatic.com; frame-src 'self' blob: https://*.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="description" content="Private clinic staff app. Not for public use."><link rel="icon" href="icon-192.png"><style>@font-face{font-family:"Plus Jakarta Sans";src:url("vendor/PlusJakartaSans.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}</style><script>(function(){var last=0;function rec(m){try{if(Date.now()-last<2000)return;last=Date.now();m=String(m||'').slice(0,180);var k='scc_errlog',a=JSON.parse(localStorage.getItem(k)||'[]');a.push({t:Date.now(),m:m});localStorage.setItem(k,JSON.stringify(a.slice(-50)));if(typeof L==='function')L('App error: '+m)}catch(e){}}window.addEventListener('error',function(e){if(e.message)rec(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)});window.addEventListener('unhandledrejection',function(e){var r=e.reason;rec('Promise: '+(r&&r.message||r))})})();</script><script src="vendor/icons.js"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0284c7">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Skin Care Clinic</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://localhost:8003 http://localhost:8004 https://localhost:8443 https://127.0.0.1:8003 https://127.0.0.1:8443 https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://script.google.com https://script.googleusercontent.com https://www.gstatic.com; frame-src 'self' blob: https://*.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="description" content="Private clinic staff app. Not for public use."><link rel="icon" href="icon-192.png"><style></style><script>(function(){var last=0;function rec(m){try{if(Date.now()-last<2000)return;last=Date.now();m=String(m||'').slice(0,180);var k='scc_errlog',a=JSON.parse(localStorage.getItem(k)||'[]');a.push({t:Date.now(),m:m});localStorage.setItem(k,JSON.stringify(a.slice(-50)));if(typeof L==='function')L('App error: '+m)}catch(e){}}window.addEventListener('error',function(e){if(e.message)rec(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)});window.addEventListener('unhandledrejection',function(e){var r=e.reason;rec('Promise: '+(r&&r.message||r))})})();</script><script src="vendor/icons.js"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b5cad">
 <script src="vendor/qrcode.min.js"></script>
 <script src="vendor/html5-qrcode.min.js"></script>
 <script src="vendor/dialogs.js"></script>
@@ -6,26 +6,26 @@
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:0.875rem 'Plus Jakarta Sans',system-ui,sans-serif;background:#f8fafc;color:#0f172a;padding-bottom:6.5rem}
-header{background:#fff;border-bottom:1px solid #e2e8f0;padding:0.75rem 1rem calc(0.75rem + env(safe-area-inset-top));position:sticky;top:0;z-index:5;box-shadow:0 1px 0.5rem #0000000d}
+body{margin:0;font:0.875rem 'Lato',system-ui,sans-serif;background:#f9f9ff;color:#191c21;padding-bottom:6.5rem}
+header{background:#fff;border-bottom:1px solid #e1e2e9;padding:0.75rem 1rem calc(0.75rem + env(safe-area-inset-top));position:sticky;top:0;z-index:5;box-shadow:0 1px 0.5rem #0000000d}
 .hd{display:flex;align-items:center;gap:0.875rem;max-width:56.25rem;margin:auto}.ht{flex:1;min-width:0}
-.lg{width:3.5rem;height:3.5rem;border-radius:1.125rem;background:linear-gradient(135deg,#0ea5e9,#0369a1);color:#fff;display:grid;place-items:center;box-shadow:0 0.5rem 1rem -0.375rem #0284c799;flex:none}
+.lg{width:3.5rem;height:3.5rem;border-radius:1.125rem;background:linear-gradient(135deg,#0b5cad,#004485);color:#fff;display:grid;place-items:center;box-shadow:0 0.5rem 1rem -0.375rem #0284c799;flex:none}
 h1{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:0}
-header small{color:#0284c7;font-weight:700;display:block;font-size:0.8125rem;letter-spacing:.08em;text-transform:uppercase;margin-top:0.125rem}
+header small{color:#0b5cad;font-weight:700;display:block;font-size:0.8125rem;letter-spacing:.08em;text-transform:uppercase;margin-top:0.125rem}
 svg.lucide{width:1.375rem;height:1.375rem}.lg svg{width:1.625rem;height:1.625rem}
-button,.b{background:#0284c7;color:#fff;border:0;border-radius:0.75rem;padding:0.625rem 0.875rem;font-weight:700;cursor:pointer;font-size:0.8125rem;display:inline-block;min-height:2.75rem;touch-action:manipulation}
-.g{background:#e2e8f0;color:#0f172a}.r{background:#dc2626}.ok{background:#059669}.am{background:#d97706}
-.lt{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
-.ib{background:#f1f5f9;color:#334155;width:2.875rem;height:2.875rem;padding:0;display:grid;place-items:center;border-radius:1rem;border:1px solid #e2e8f0;flex:none}
-.ib.s{background:#f0f9ff;color:#0369a1;border-color:#bae6fd}.ib.e{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.ib.w{background:#fffbeb;color:#b45309;border-color:#fde68a}.ib.t{color:#94a3b8}
+button,.b{background:#0b5cad;color:#fff;border:0;border-radius:0.75rem;padding:0.625rem 0.875rem;font-weight:700;cursor:pointer;font-size:0.8125rem;display:inline-block;min-height:2.75rem;touch-action:manipulation}
+.g{background:#e1e2e9;color:#191c21}.r{background:#ba1a1a}.ok{background:#006d30}.am{background:#9b4500}
+.lt{background:#ffe6d8;color:#9b4500;border:1px solid #ffd2b8}
+.ib{background:#f2f3fb;color:#2e3036;width:2.875rem;height:2.875rem;padding:0;display:grid;place-items:center;border-radius:1rem;border:1px solid #e1e2e9;flex:none}
+.ib.s{background:#eef3ff;color:#004485;border-color:#c0d6ff}.ib.e{background:#ecfbef;color:#005323;border-color:#a8edbb}.ib.w{background:#fff6f0;color:#9b4500;border-color:#ffd2b8}.ib.t{color:#727783}
 main{max-width:56.25rem;margin:auto;padding:0.875rem}section{display:none}section.on{display:block}
-.c{background:#fff;border:1px solid #e2e8f0;border-radius:1.625rem;padding:1.25rem;margin-bottom:1rem;box-shadow:0 0.625rem 0.9375rem -0.1875rem #00000008}
-input,select,textarea{width:100%;padding:0.625rem;border:1px solid #cbd5e1;border-radius:1rem;font:inherit;font-size:1rem;margin:0.25rem 0;background:#f8fafc}
+.c{background:#fff;border:1px solid #e1e2e9;border-radius:1.625rem;padding:1.25rem;margin-bottom:1rem;box-shadow:0 0.625rem 0.9375rem -0.1875rem #00000008}
+input,select,textarea{width:100%;padding:0.625rem;border:1px solid #c2c6d3;border-radius:1rem;font:inherit;font-size:1rem;margin:0.25rem 0;background:#f9f9ff}
 .row{display:flex;gap:0.5rem;align-items:center;justify-content:space-between}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.125rem,1fr));gap:0.5rem}
-.big{font-size:3.5rem;font-weight:900;text-align:center;margin:0.375rem 0}.m{color:#64748b;font-size:0.6875rem}
-table{width:100%;border-collapse:collapse;font-size:0.75rem}td,th{padding:0.375rem 0.25rem;border-bottom:1px solid #e2e8f0;text-align:left}
-html.min #hd,html.min .qa small,html.min .qa.b3,html.min #ql .sr,html.min .sr,html.min #dhi,html.min label:has(#ap),html.min #ql .m,html.min #ql .ib.w,html.min #ql .ib.s,html.min #ql .ib.t,html.min #dtut,html.min #dut{display:none!important}html.min:not(.r-adm) #bkb{display:none!important}html.min .qa{padding:.7rem .9rem!important;min-height:0!important}html.min .qa b{font-size:1.15rem}html.min #ql .c{padding:.55rem .7rem!important}html.min #dtk{font-size:4.5rem}html.min #cnb{min-height:5rem!important;font-size:1.5rem!important}html.min #minb{background:#16a34a;color:#fff}#dtb{display:none}html.r-doc #dtb{display:block}html.r-doc #qac,html.r-doc #bkb,html.r-doc #ub,html.r-doc #ap,html.r-doc label:has(#ap),html.r-doc #ql .ib.t,html.r-doc #ql .ib.w,html.r-doc #ql .ib.s{display:none!important}html.r-doc #cnb{display:none!important}html.r-rec #ub{display:none!important}html.entry.r-rec #cnb,html.entry.r-rec #ap,html.entry.r-rec label:has(#ap){display:none!important} /* doctor: no Call Next; patients come in by reception scan */html.r-doc #wrx{min-height:3.5rem;font-size:1.1rem}
+.big{font-size:3.5rem;font-weight:900;text-align:center;margin:0.375rem 0}.m{color:#4f5461;font-size:0.6875rem}
+table{width:100%;border-collapse:collapse;font-size:0.75rem}td,th{padding:0.375rem 0.25rem;border-bottom:1px solid #e1e2e9;text-align:left}
+html.min #hd,html.min .qa small,html.min .qa.b3,html.min #ql .sr,html.min .sr,html.min #dhi,html.min label:has(#ap),html.min #ql .m,html.min #ql .ib.w,html.min #ql .ib.s,html.min #ql .ib.t,html.min #dtut,html.min #dut{display:none!important}html.min:not(.r-adm) #bkb{display:none!important}html.min .qa{padding:.7rem .9rem!important;min-height:0!important}html.min .qa b{font-size:1.15rem}html.min #ql .c{padding:.55rem .7rem!important}html.min #dtk{font-size:4.5rem}html.min #cnb{min-height:5rem!important;font-size:1.5rem!important}html.min #minb{background:#006d30;color:#fff}#dtb{display:none}html.r-doc #dtb{display:block}html.r-doc #qac,html.r-doc #bkb,html.r-doc #ub,html.r-doc #ap,html.r-doc label:has(#ap),html.r-doc #ql .ib.t,html.r-doc #ql .ib.w,html.r-doc #ql .ib.s{display:none!important}html.r-doc #cnb{display:none!important}html.r-rec #ub{display:none!important}html.entry.r-rec #cnb,html.entry.r-rec #ap,html.entry.r-rec label:has(#ap){display:none!important} /* doctor: no Call Next; patients come in by reception scan */html.r-doc #wrx{min-height:3.5rem;font-size:1.1rem}
 /* Laptop, PC and tablet (any login): fits one screen, no page scrolling. Left = quick actions + Now Serving. Right = waiting queue (scrolls inside its own box) + today's prescriptions. Phones are unchanged. */
 @media(min-width:40rem) and (min-height:30rem){
 main,.hd{max-width:100rem}
@@ -76,40 +76,40 @@ html.r-doc #dtb{display:flex!important;gap:.4rem;align-items:stretch}#dtb>.grid{
 #dtk{font-size:clamp(2.5rem,min(8cqi,9vh),4.5rem)!important}
 #qac .qa b{font-size:.95rem}
 }
-@media(min-width:40rem) and (min-height:30rem) and (max-height:52rem){#cnb{min-height:3rem!important;font-size:1.15rem!important}#rec>.c{margin-bottom:.5rem}#dtb .grid button{min-height:2.3rem}#dtb .grid,#dtb>button{margin-top:.3rem!important}#dhi{display:none}html.r-doc #cnb{min-height:3.6rem!important;font-size:1.3rem!important}#dtb+.c .grid button,#wrx,#qrx{min-height:2.5rem!important;padding-top:.35rem;padding-bottom:.35rem}#dnm{font-size:1.1rem}}html.r-doc .nodoc,html.r-rec .norec,html:not(.r-adm) .adm{display:none!important}html:not(.r-adm) #cloudChip{pointer-events:none}#rolec:empty{display:none}#rolec{font-size:.7rem;font-weight:800;padding:.2rem .5rem;border-radius:999px;background:#e0f2fe;color:#0369a1;margin-left:auto;margin-right:.4rem;white-space:nowrap}
+@media(min-width:40rem) and (min-height:30rem) and (max-height:52rem){#cnb{min-height:3rem!important;font-size:1.15rem!important}#rec>.c{margin-bottom:.5rem}#dtb .grid button{min-height:2.3rem}#dtb .grid,#dtb>button{margin-top:.3rem!important}#dhi{display:none}html.r-doc #cnb{min-height:3.6rem!important;font-size:1.3rem!important}#dtb+.c .grid button,#wrx,#qrx{min-height:2.5rem!important;padding-top:.35rem;padding-bottom:.35rem}#dnm{font-size:1.1rem}}html.r-doc .nodoc,html.r-rec .norec,html:not(.r-adm) .adm{display:none!important}html:not(.r-adm) #cloudChip{pointer-events:none}#rolec:empty{display:none}#rolec{font-size:.7rem;font-weight:800;padding:.2rem .5rem;border-radius:999px;background:#dbe7ff;color:#004485;margin-left:auto;margin-right:.4rem;white-space:nowrap}
 #lock{position:fixed;inset:0;background:#0f172ae6;z-index:50;display:flex;align-items:center;justify-content:center}#lock div{background:#fff;padding:1.5rem;border-radius:1.25rem;width:18.75rem;text-align:center}
-#off{display:none;background:#f59e0b;text-align:center;padding:0.25rem;font-weight:700}#ps,#pb,#pr{display:none}
+#off{display:none;background:#d9822b;text-align:center;padding:0.25rem;font-weight:700}#ps,#pb,#pr{display:none}
 .swal2-popup{max-width:92vw}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;border-bottom:1px solid #e2e8f0;padding-bottom:0.875rem;margin-bottom:1rem}
-.sh .t{display:flex;align-items:center;gap:0.5rem;font-size:0.875rem;font-weight:800;letter-spacing:.08em;color:#94a3b8;text-transform:uppercase}.sh .t.d{color:#0f172a;font-size:1.125rem;letter-spacing:0;text-transform:none}
-.chip{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6.1875rem;padding:0.4375rem 0.9375rem;font-weight:700;font-size:0.8125rem;color:#475569;white-space:nowrap}.chip.bl{background:#f0f9ff;border-color:#bae6fd;color:#0369a1;font-weight:800}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;border-bottom:1px solid #e1e2e9;padding-bottom:0.875rem;margin-bottom:1rem}
+.sh .t{display:flex;align-items:center;gap:0.5rem;font-size:0.875rem;font-weight:800;letter-spacing:.08em;color:#727783;text-transform:uppercase}.sh .t.d{color:#191c21;font-size:1.125rem;letter-spacing:0;text-transform:none}
+.chip{background:#f2f3fb;border:1px solid #e1e2e9;border-radius:6.1875rem;padding:0.4375rem 0.9375rem;font-weight:700;font-size:0.8125rem;color:#424751;white-space:nowrap}.chip.bl{background:#eef3ff;border-color:#c0d6ff;color:#004485;font-weight:800}
 .qa{display:flex;align-items:center;gap:0.875rem;width:100%;text-align:left;border-radius:1.375rem;padding:1rem;margin-bottom:0.875rem;color:#fff;min-height:4.875rem;box-shadow:0 0.75rem 1.125rem -0.625rem #2563eb88}
 .qa .ic{background:#ffffff33;border-radius:1rem;width:3.375rem;height:3.375rem;display:grid;place-items:center;flex:none}.qa .ic svg{width:1.625rem;height:1.625rem}
 .qa .tx{flex:1}.qa b{display:block;font-size:1.0625rem;font-weight:800;line-height:1.25}.qa small{display:block;font-size:0.8125rem;opacity:.85;font-weight:500;margin-top:0.1875rem}.qa>svg:last-child{opacity:.7;flex:none}
-.b1{background:linear-gradient(90deg,#0284c7,#2563eb)}.b2{background:linear-gradient(90deg,#059669,#0d9488)}.b3{background:linear-gradient(90deg,#4f46e5,#7c3aed)}
-.sr{position:relative;margin-bottom:0.75rem}.sr svg{position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:#94a3b8;width:1.25rem;height:1.25rem}.sr input{padding:0.875rem 0.875rem 0.875rem 2.75rem;border-radius:1.125rem;margin:0}
+.b1{background:linear-gradient(90deg,#0b5cad,#0b5cad)}.b2{background:linear-gradient(90deg,#006d30,#0d9488)}.b3{background:linear-gradient(90deg,#4f46e5,#7c3aed)}
+.sr{position:relative;margin-bottom:0.75rem}.sr svg{position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:#727783;width:1.25rem;height:1.25rem}.sr input{padding:0.875rem 0.875rem 0.875rem 2.75rem;border-radius:1.125rem;margin:0}
 #ql .row.c{border-radius:1.25rem;padding:0.875rem;margin:0.5rem 0;box-shadow:none}
-nav{position:fixed;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:space-around;flex-wrap:nowrap;gap:0;background:#fffffff5;border-top:1px solid #e2e8f0;padding:0.5rem 0.375rem calc(0.5rem + env(safe-area-inset-bottom));z-index:20;backdrop-filter:blur(0.5rem)}
-nav button,nav button.on{flex:1;background:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:0.25rem;font-size:0.75rem;font-weight:800;padding:0.25rem 0.125rem;min-height:3.375rem;border-radius:0.75rem;line-height:1.2}
-nav button.on{color:#2563eb}nav button svg{width:1.625rem;height:1.625rem}nav button[data-t=fin] svg{color:#f59e0b}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:space-around;flex-wrap:nowrap;gap:0;background:#fffffff5;border-top:1px solid #e1e2e9;padding:0.5rem 0.375rem calc(0.5rem + env(safe-area-inset-bottom));z-index:20;backdrop-filter:blur(0.5rem)}
+nav button,nav button.on{flex:1;background:none;color:#727783;display:flex;flex-direction:column;align-items:center;gap:0.25rem;font-size:0.75rem;font-weight:800;padding:0.25rem 0.125rem;min-height:3.375rem;border-radius:0.75rem;line-height:1.2}
+nav button.on{color:#0b5cad}nav button svg{width:1.625rem;height:1.625rem}nav button[data-t=fin] svg{color:#d9822b}
 #ov{position:fixed;inset:0;background:#0f172a99;z-index:40;display:none}#ov.on{display:block}
 #dr{position:fixed;top:0;right:0;height:100%;width:18.75rem;max-width:85%;background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s;box-shadow:-0.625rem 0 1.875rem #0003;overflow-y:auto}#dr.on{transform:none}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;margin-bottom:0.5rem}
-.mi{display:flex;align-items:center;gap:0.875rem;width:calc(100% - 1.5rem);margin:0.375rem 0.75rem 0;background:none;color:#334155;text-align:left;padding:0.75rem;border-radius:1rem;font-size:0.875rem}
-.mi .ic{width:2.5rem;height:2.5rem;border-radius:0.75rem;display:grid;place-items:center;background:#e0f2fe;color:#0284c7;flex:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1rem;background:#f9f9ff;border-bottom:1px solid #e1e2e9;margin-bottom:0.5rem}
+.mi{display:flex;align-items:center;gap:0.875rem;width:calc(100% - 1.5rem);margin:0.375rem 0.75rem 0;background:none;color:#2e3036;text-align:left;padding:0.75rem;border-radius:1rem;font-size:0.875rem}
+.mi .ic{width:2.5rem;height:2.5rem;border-radius:0.75rem;display:grid;place-items:center;background:#dbe7ff;color:#0b5cad;flex:none}
 .lchips{display:flex;gap:0.375rem;justify-content:center;flex-wrap:wrap;margin:0.625rem 0}
-.lchips button{min-height:2.25rem;padding:0.375rem 0.75rem;border-radius:0.625rem;background:#f1f5f9;color:#0f172a;font-weight:800;border:1px solid #cbd5e1}
-.lchips button.on{background:#0284c7;color:#fff;border-color:#0284c7}
+.lchips button{min-height:2.25rem;padding:0.375rem 0.75rem;border-radius:0.625rem;background:#f2f3fb;color:#191c21;font-weight:800;border:1px solid #c2c6d3}
+.lchips button.on{background:#0b5cad;color:#fff;border-color:#0b5cad}
 
 /* Optional Toggle Grid in Settings & Modals */
 .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:0.5rem;margin:0.625rem 0}
-.opt-item{display:flex;align-items:center;gap:0.5rem;background:#f8fafc;border:1px solid #e2e8f0;padding:0.5rem 0.75rem;border-radius:0.75rem;font-size:0.78125rem;font-weight:700;color:#334155;cursor:pointer}
-.opt-item input{width:1.125rem;height:1.125rem;margin:0;accent-color:#0284c7;flex:none}
+.opt-item{display:flex;align-items:center;gap:0.5rem;background:#f9f9ff;border:1px solid #e1e2e9;padding:0.5rem 0.75rem;border-radius:0.75rem;font-size:0.78125rem;font-weight:700;color:#2e3036;cursor:pointer}
+.opt-item input{width:1.125rem;height:1.125rem;margin:0;accent-color:#0b5cad;flex:none}
 
 /* Token Card Designs (Shared between Live Preview & Print) */
-.tk-stage{background:#e2e8f0;border-radius:1.125rem;padding:1rem;display:flex;justify-content:center;align-items:center;overflow-x:auto;margin:0.625rem 0}
+.tk-stage{background:#e1e2e9;border-radius:1.125rem;padding:1rem;display:flex;justify-content:center;align-items:center;overflow-x:auto;margin:0.625rem 0}
 .tk{
-  border:0.09375rem solid #0f172a;
+  border:0.09375rem solid #191c21;
   padding:0.375rem 0.625rem;
   text-align:center;
   font-family:Arial,Helvetica,sans-serif;
@@ -127,23 +127,23 @@ nav button.on{color:#2563eb}nav button svg{width:1.625rem;height:1.625rem}nav bu
 }
 .tk .q{display:flex;justify-content:center;align-items:center}
 .tk .q img,.tk .q canvas{width:18.5mm!important;height:18.5mm!important}
-.tk-ses{background:#0f172a;color:#fff}
+.tk-ses{background:#191c21;color:#fff}
 .tk-vbadge{display:inline-block;font-size:0.5rem;font-weight:900;padding:1px 0.3125rem;border-radius:0.25rem;text-transform:uppercase;letter-spacing:.04em;margin-left:0.25rem;vertical-align:middle}
-.tk-v1{background:#e0f2fe;color:#0369a1;border:1px solid #0284c7}
-.tk-v2{background:#d1fae5;color:#047857;border:1px solid #059669}
-.tk.v-acc-1{border-top:0.21875rem solid #0284c7}
-.tk.v-acc-2{border-top:0.21875rem solid #059669}
-.tk-te-hd{font-size:0.5625rem;font-weight:800;color:#1e293b;line-height:1.15;margin:1px 0}
-.tk-ph{font-size:0.53125rem;font-weight:800;color:#0f172a;line-height:1.1}
-.tk-addr{font-size:0.4375rem;font-weight:600;color:#334155;line-height:1.1;margin-top:1px}
+.tk-v1{background:#dbe7ff;color:#004485;border:1px solid #0b5cad}
+.tk-v2{background:#d1fae5;color:#005323;border:1px solid #006d30}
+.tk.v-acc-1{border-top:0.21875rem solid #0b5cad}
+.tk.v-acc-2{border-top:0.21875rem solid #006d30}
+.tk-te-hd{font-size:0.5625rem;font-weight:800;color:#191c21;line-height:1.15;margin:1px 0}
+.tk-ph{font-size:0.53125rem;font-weight:800;color:#191c21;line-height:1.1}
+.tk-addr{font-size:0.4375rem;font-weight:600;color:#2e3036;line-height:1.1;margin-top:1px}
 
 /* Design 1: Classic Stamped Slip */
 .tk-classic .tk-top{font-size:0.59375rem;font-weight:700;letter-spacing:.04em}
 .tk-classic .tk-doc{font-size:1.0625rem;font-weight:900;letter-spacing:.02em;line-height:1.05;margin-top:1px}
 .tk-classic .tk-deg{font-size:0.5625rem;font-weight:700;text-align:right;width:84%;margin:0 auto;line-height:1.1}
 .tk-classic .tk-cln{font-size:0.84375rem;font-weight:900;letter-spacing:.03em;margin-bottom:1px}
-.tk-classic .tk-mid{display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:0.65625rem;font-weight:700;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;padding:0.125rem 0}
-.tk-classic .tk-no{font-size:1.1875rem;font-weight:900;color:#b91c1c;display:inline-block;line-height:1.05;margin-left:0.1875rem}
+.tk-classic .tk-mid{display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:0.65625rem;font-weight:700;border-top:1px solid #c2c6d3;border-bottom:1px solid #c2c6d3;padding:0.125rem 0}
+.tk-classic .tk-no{font-size:1.1875rem;font-weight:900;color:#ba1a1a;display:inline-block;line-height:1.05;margin-left:0.1875rem}
 .tk-classic .tk-dt{font-size:0.71875rem;font-weight:800;border-bottom:1px solid #000;padding:0 0.1875rem}
 .tk-classic .tk-apt{font-size:0.625rem;font-weight:600;line-height:1.2}
 .tk-classic .tk-apt b{font-size:0.75rem;font-weight:900;display:block}
@@ -151,42 +151,42 @@ nav button.on{color:#2563eb}nav button svg{width:1.625rem;height:1.625rem}nav bu
 .tk-classic .tk-te{font-size:0.5625rem;font-weight:700;line-height:1.2}
 
 /* Design 2: Split Boarding-Pass Stub */
-.tk.tk-split{flex-direction:row;padding:0;border:0.09375rem solid #0f172a}
+.tk.tk-split{flex-direction:row;padding:0;border:0.09375rem solid #191c21}
 .tk-split .sp-l{width:62%;padding:0.375rem 0.5rem;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
-.tk-split .sp-r{width:38%;border-left:0.09375rem dashed #475569;padding:0.3125rem;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:#f8fafc}
-.tk-split .sp-pill{display:inline-block;background:#0f172a;color:#fff;font-size:0.5rem;font-weight:800;padding:0.09375rem 0.3125rem;border-radius:0.25rem;letter-spacing:.04em;width:fit-content}
+.tk-split .sp-r{width:38%;border-left:0.09375rem dashed #424751;padding:0.3125rem;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:#f9f9ff}
+.tk-split .sp-pill{display:inline-block;background:#191c21;color:#fff;font-size:0.5rem;font-weight:800;padding:0.09375rem 0.3125rem;border-radius:0.25rem;letter-spacing:.04em;width:fit-content}
 .tk-split .sp-doc{font-size:0.90625rem;font-weight:900;line-height:1.1;margin-top:0.125rem}
-.tk-split .sp-deg{font-size:0.5rem;font-weight:700;color:#334155}
-.tk-split .sp-cln{font-size:0.71875rem;font-weight:900;letter-spacing:.02em;color:#0284c7;border-bottom:1px solid #cbd5e1;padding-bottom:0.125rem}
+.tk-split .sp-deg{font-size:0.5rem;font-weight:700;color:#2e3036}
+.tk-split .sp-cln{font-size:0.71875rem;font-weight:900;letter-spacing:.02em;color:#0b5cad;border-bottom:1px solid #c2c6d3;padding-bottom:0.125rem}
 .tk-split .sp-info{font-size:0.5625rem;line-height:1.3;font-weight:700}
-.tk-split .sp-info b{font-size:0.65625rem;display:block;color:#0f172a}
-.tk-split .sp-te{font-size:0.5rem;font-weight:700;line-height:1.15;border-top:1px solid #cbd5e1;padding-top:0.125rem}
-.tk-split .sp-th{font-size:0.53125rem;font-weight:900;letter-spacing:.08em;background:#0f172a;color:#fff;width:100%;text-align:center;padding:0.125rem 0;border-radius:0.1875rem}
-.tk-split .sp-no{font-size:1.5rem;font-weight:900;color:#b91c1c;line-height:1}
-.tk-split .sp-dt{font-size:0.5625rem;font-weight:800;border-top:1px solid #cbd5e1;width:100%;text-align:center;padding-top:0.125rem}
+.tk-split .sp-info b{font-size:0.65625rem;display:block;color:#191c21}
+.tk-split .sp-te{font-size:0.5rem;font-weight:700;line-height:1.15;border-top:1px solid #c2c6d3;padding-top:0.125rem}
+.tk-split .sp-th{font-size:0.53125rem;font-weight:900;letter-spacing:.08em;background:#191c21;color:#fff;width:100%;text-align:center;padding:0.125rem 0;border-radius:0.1875rem}
+.tk-split .sp-no{font-size:1.5rem;font-weight:900;color:#ba1a1a;line-height:1}
+.tk-split .sp-dt{font-size:0.5625rem;font-weight:800;border-top:1px solid #c2c6d3;width:100%;text-align:center;padding-top:0.125rem}
 
 /* Design 3: Bold Elderly-Friendly Badge */
-.tk.tk-badge{padding:0;border:0.125rem solid #0f172a}
-.tk-badge .bg-hd{background:#0f172a;color:#fff;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center}
+.tk.tk-badge{padding:0;border:0.125rem solid #191c21}
+.tk-badge .bg-hd{background:#191c21;color:#fff;padding:0.25rem 0.5rem;display:flex;justify-content:space-between;align-items:center}
 .tk-badge .bg-hd b{font-size:0.78125rem;font-weight:900;letter-spacing:.02em}
-.tk-badge .bg-hd span{font-size:0.5rem;font-weight:700;background:#fff;color:#0f172a;padding:0.09375rem 0.3125rem;border-radius:0.25rem}
-.tk-badge .bg-sub{font-size:0.625rem;font-weight:900;background:#f1f5f9;padding:0.15625rem 0.5rem;border-bottom:1px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center}
+.tk-badge .bg-hd span{font-size:0.5rem;font-weight:700;background:#fff;color:#191c21;padding:0.09375rem 0.3125rem;border-radius:0.25rem}
+.tk-badge .bg-sub{font-size:0.625rem;font-weight:900;background:#f2f3fb;padding:0.15625rem 0.5rem;border-bottom:1px solid #c2c6d3;display:flex;justify-content:space-between;align-items:center}
 .tk-badge .bg-body{display:flex;align-items:center;justify-content:space-between;padding:0.25rem 0.625rem;flex:1}
-.tk-badge .bg-box{border:0.125rem solid #0f172a;border-radius:0.625rem;padding:0.1875rem 0.5625rem;text-align:center;min-width:25mm}
+.tk-badge .bg-box{border:0.125rem solid #191c21;border-radius:0.625rem;padding:0.1875rem 0.5625rem;text-align:center;min-width:25mm}
 .tk-badge .bg-box small{font-size:0.46875rem;font-weight:800;display:block;text-transform:uppercase}
-.tk-badge .bg-box b{font-size:1.625rem;font-weight:900;line-height:1;color:#b91c1c}
+.tk-badge .bg-box b{font-size:1.625rem;font-weight:900;line-height:1;color:#ba1a1a}
 .tk-badge .bg-meta{text-align:right;font-size:0.5625rem;font-weight:700;line-height:1.3}
 .tk-badge .bg-meta b{font-size:0.65625rem;display:block}
-.tk-badge .bg-ft{background:#fef3c7;border-top:1px solid #0f172a;padding:0.15625rem 0.375rem;font-size:0.53125rem;font-weight:800;line-height:1.2}
+.tk-badge .bg-ft{background:#ffe6d8;border-top:1px solid #191c21;padding:0.15625rem 0.375rem;font-size:0.53125rem;font-weight:800;line-height:1.2}
 
 /* Design 4: Compact Mini Grid (20 per A4, 44.5mm x 52mm) */
-.tk.tk-mini{width:44.5mm;height:52mm;border:1px dashed #334155;padding:0.21875rem;font-size:0.45rem}
-.tk-mini .mn-top{font-size:0.425rem;font-weight:800;background:#0f172a;color:#fff;padding:1px 0.1875rem;border-radius:0.125rem}
+.tk.tk-mini{width:44.5mm;height:52mm;border:1px dashed #2e3036;padding:0.21875rem;font-size:0.45rem}
+.tk-mini .mn-top{font-size:0.425rem;font-weight:800;background:#191c21;color:#fff;padding:1px 0.1875rem;border-radius:0.125rem}
 .tk-mini .mn-doc{font-size:0.59375rem;font-weight:900;line-height:1.05;margin-top:1px}
-.tk-mini .mn-cln{font-size:0.4875rem;font-weight:800;color:#0369a1}
-.tk-mini .mn-no{font-size:0.9375rem;font-weight:900;color:#b91c1c;line-height:1.05}
+.tk-mini .mn-cln{font-size:0.4875rem;font-weight:800;color:#004485}
+.tk-mini .mn-no{font-size:0.9375rem;font-weight:900;color:#ba1a1a;line-height:1.05}
 .tk-mini .q img,.tk-mini .q canvas{width:25mm!important;height:25mm!important;image-rendering:pixelated}
-.tk-mini .mn-ft{font-size:0.40625rem;font-weight:700;line-height:1.12;border-top:1px solid #cbd5e1;padding-top:0.09375rem}
+.tk-mini .mn-ft{font-size:0.40625rem;font-weight:700;line-height:1.12;border-top:1px solid #c2c6d3;padding-top:0.09375rem}
 
 /* Design 5: 80mm Thermal POS Receipt */
 .tk.tk-thermal{width:72mm;height:auto;min-height:74mm;border:1px solid #000;border-top:0.1875rem dashed #000;border-bottom:0.1875rem dashed #000;padding:0.4375rem;font-family:'Courier New',monospace}
@@ -237,26 +237,26 @@ nav button.on{color:#2563eb}nav button svg{width:1.625rem;height:1.625rem}nav bu
     print-color-adjust:exact;
   }
 }
-html{font-size:calc(16px*var(--s,1))}.sz{margin:.875rem .75rem 0;padding:.75rem;border-radius:1rem;background:#f8fafc}.sz b{display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.375rem}.sz input{padding:0;margin:0;border:0;background:none;accent-color:#2563eb;height:2rem}
+html{font-size:calc(16px*var(--s,1))}.sz{margin:.875rem .75rem 0;padding:.75rem;border-radius:1rem;background:#f9f9ff}.sz b{display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.375rem}.sz input{padding:0;margin:0;border:0;background:none;accent-color:#0b5cad;height:2rem}
 @media print{html{font-size:16px!important}}
-.bk{display:flex;gap:.75rem;align-items:center;justify-content:space-between;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:1.25rem;padding:.75rem 1rem;margin-bottom:1rem}.bk b{display:block;font-size:.95rem}.bk small{display:block;font-size:.75rem;opacity:.85}.bk button{background:#d97706;flex:none}
+.bk{display:flex;gap:.75rem;align-items:center;justify-content:space-between;background:#fff6f0;border:1px solid #f5b183;color:#7a3600;border-radius:1.25rem;padding:.75rem 1rem;margin-bottom:1rem}.bk b{display:block;font-size:.95rem}.bk small{display:block;font-size:.75rem;opacity:.85}.bk button{background:#9b4500;flex:none}
 </style>
 <style id="ux1">
 /* UX pass 1 (Nov 2026): readability, contrast, tap size */
-nav button,nav button.on{color:#64748b}nav button.on{color:#1d4ed8}
-.sh .t{color:#64748b}
-.ok{background:#047857}.am{background:#b45309}
-#dnm{color:#0369a1!important}.m{font-size:.75rem}
+nav button,nav button.on{color:#4f5461}nav button.on{color:#0b5cad}
+.sh .t{color:#4f5461}
+.ok{background:#005323}.am{background:#9b4500}
+#dnm{color:#004485!important}.m{font-size:.75rem}
 #rolec{font-size:.78rem;padding:.45rem .7rem;min-height:2.25rem!important}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.bk button:not(.bkx){background:#b45309}
-.bk .bkx{order:9;background:transparent;color:#92400e;border:1px solid #fcd34d;min-width:2.75rem;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d9822b;outline-offset:2px}
+.bk button:not(.bkx){background:#9b4500}
+.bk .bkx{order:9;background:transparent;color:#7a3600;border:1px solid #f5b183;min-width:2.75rem;padding:0}
 .qbs{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .ib.qb{width:auto;min-width:3rem;height:3rem;padding:.2rem .35rem;display:flex;flex-direction:column;gap:.05rem;font-size:1rem;line-height:1}
-.ib.qb small{font-size:.66rem;font-weight:800;color:#334155;letter-spacing:.01em}
-.ib.qx{margin-left:.5rem;background:#fff;border-color:#fecaca}.ib.qx,.ib.qx small{color:#b91c1c}
+.ib.qb small{font-size:.66rem;font-weight:800;color:#2e3036;letter-spacing:.01em}
+.ib.qx{margin-left:.5rem;background:#fff;border-color:#ffc4bc}.ib.qx,.ib.qx small{color:#ba1a1a}
 .nsb{grid-template-columns:1fr 1fr 1fr!important}.nsb button{min-height:2.9rem!important;padding:.5rem .3rem}
-.nsx{background:#fff;color:#b45309;border:2px solid #f59e0b}.nsc{background:#0369a1}
+.nsx{background:#fff;color:#9b4500;border:2px solid #d9822b}.nsc{background:#004485}
 @media (max-width:600px){
  header{padding-top:calc(.5rem + env(safe-area-inset-top));padding-bottom:.5rem}
  header h1{font-size:1rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -270,17 +270,17 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  .qa{min-height:3.6rem;padding:.7rem .85rem;margin-bottom:.6rem;border-radius:1.1rem}.qa small{display:none}.qa .ic{width:2.6rem;height:2.6rem;border-radius:.8rem}.qa .ic svg{width:1.3rem;height:1.3rem}.qa b{font-size:1rem}
  #qac .sh{padding-bottom:.6rem;margin-bottom:.7rem}
 }
-</style></head><body>
-<div id="stw" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#b91c1c;color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));font-weight:700;font-size:.9rem;text-align:center">⚠ This browser is not saving data here. The PIN, password and patients will be lost when the page is refreshed. Open the app from the website link or the home-screen icon instead of a downloaded file.</div><div id="lock"><div><h3>🔒 Enter your PIN</h3><p class="m" id="lkd" style="margin:-.3rem 0 .5rem;font-size:.8rem">Doctor · Reception · Admin</p><input id="pin" type="password" aria-label="PIN" autocomplete="current-password" inputmode="numeric" maxlength="6" style="text-align:center;font-size:1.375rem" onkeydown="if(event.key==='Enter')A.pin()"><p id="lkm" style="color:#b91c1c;font-weight:700;font-size:.85rem;min-height:1.1em;margin:.4rem 0 0"></p><button onclick="A.pin()" style="width:100%;margin-top:0.375rem">Unlock</button><button onclick="A.resetPinPrompt()" class="g" style="width:100%;margin-top:0.5rem;background:#f1f5f9;color:#64748b;font-size:0.6875rem;min-height:2.25rem">Forgot PIN? Reset</button></div></div>
+</style><link rel="stylesheet" href="theme.css"></head><body>
+<div id="stw" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#ba1a1a;color:#fff;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));font-weight:700;font-size:.9rem;text-align:center">⚠ This browser is not saving data here. The PIN, password and patients will be lost when the page is refreshed. Open the app from the website link or the home-screen icon instead of a downloaded file.</div><div id="lock"><div><h3>🔒 Enter your PIN</h3><p class="m" id="lkd" style="margin:-.3rem 0 .5rem;font-size:.8rem">Doctor · Reception · Admin</p><input id="pin" type="password" aria-label="PIN" autocomplete="current-password" inputmode="numeric" maxlength="6" style="text-align:center;font-size:1.375rem" onkeydown="if(event.key==='Enter')A.pin()"><p id="lkm" style="color:#ba1a1a;font-weight:700;font-size:.85rem;min-height:1.1em;margin:.4rem 0 0"></p><button onclick="A.pin()" style="width:100%;margin-top:0.375rem">Unlock</button><button onclick="A.resetPinPrompt()" class="g" style="width:100%;margin-top:0.5rem;background:#f2f3fb;color:#4f5461;font-size:0.6875rem;min-height:2.25rem">Forgot PIN? Reset</button></div></div>
 <div id="off">Offline mode</div>
 <header><div class="hd"><div class="lg"><i data-lucide="activity"></i></div><div class="ht"><h1 id="hn"></h1><small id="hd"></small></div><button id="rolec" type="button" onclick="A.logout()" title="Switch user / Lock" style="border:0;min-height:0;cursor:pointer"></button><button class="ib" onclick="A.menu(1)" aria-label="Open menu" title="Menu"><i data-lucide="menu"></i></button></div></header>
 <nav id="nav"><button data-t="rec" class="on"><i data-lucide="monitor"></i>Reception</button><button data-t="scan"><i data-lucide="scan"></i>Scan</button><button data-t="fin" class="adm"><i data-lucide="lock"></i>Finance</button><button onclick="A.menu(1)"><i data-lucide="menu"></i>Menu</button></nav>
 <div id="ov" onclick="A.menu(0)"></div><aside id="dr"><div class="dh"><b>Clinic Management</b><button class="ib" onclick="A.menu(0)" aria-label="Close menu" title="Close"><i data-lucide="x"></i></button></div>
-<button class="mi" onclick="A.go('rec');A.menu(0)"><span class="ic"><i data-lucide="monitor"></i></span>Reception</button><button class="mi" onclick="A.go('scan');A.menu(0)"><span class="ic"><i data-lucide="scan"></i></span>Scan</button><button class="mi adm" onclick="A.go('fin');A.menu(0)"><span class="ic"><i data-lucide="lock"></i></span>Finance</button><button class="mi adm" onclick="A.go('set');A.menu(0)"><span class="ic"><i data-lucide="settings"></i></span>🛡 Admin portal</button><button class="mi adm" onclick="A.go('ana');A.menu(0)"><span class="ic">📊</span>Live analytics</button><button class="mi norec" onclick="A.meds();A.menu(0)"><span class="ic">💊</span>Medicine list</button><button class="mi norec" onclick="A.find();A.menu(0)"><span class="ic"><i data-lucide="search"></i></span>Patient records</button><button class="mi" id="minb" onclick="A.minimal();A.menu(0)"><span class="ic">⚡</span><span id="minl">Minimal mode: Off</span></button><button class="mi" onclick="A.testPrint();A.menu(0)"><span class="ic">🖨</span>Printer check (test slip)</button><button class="mi" onclick="A.shortcuts();A.menu(0)"><span class="ic">⌨</span>Keyboard shortcuts</button><button class="mi" onclick="window.open('privacy.html','_blank','noopener')"><span class="ic">🛡</span>Privacy notice (print for wall)</button><button class="mi" onclick="A.logout();A.menu(0)"><span class="ic"><i data-lucide="lock"></i></span>Switch user / Lock</button><button class="mi" onclick="A.lang();A.menu(0)"><span class="ic"><i data-lucide="languages"></i></span><span id="lbt">తెలుగు</span></button><div class="sz"><b><span>Text size</span><span id="szv">100%</span></b><input type="range" id="sz" aria-label="Text size" min="85" max="160" step="5" value="100" oninput="A.size(this.value)"></div><div id="hl" style="margin:.75rem;padding:.7rem .8rem;border-radius:.9rem;background:#f8fafc;border:1px solid #e2e8f0;font-size:.8rem;line-height:1.7"></div></aside>
+<button class="mi" onclick="A.go('rec');A.menu(0)"><span class="ic"><i data-lucide="monitor"></i></span>Reception</button><button class="mi" onclick="A.go('scan');A.menu(0)"><span class="ic"><i data-lucide="scan"></i></span>Scan</button><button class="mi adm" onclick="A.go('fin');A.menu(0)"><span class="ic"><i data-lucide="lock"></i></span>Finance</button><button class="mi adm" onclick="A.go('set');A.menu(0)"><span class="ic"><i data-lucide="settings"></i></span>🛡 Admin portal</button><button class="mi adm" onclick="A.go('ana');A.menu(0)"><span class="ic">📊</span>Live analytics</button><button class="mi norec" onclick="A.meds();A.menu(0)"><span class="ic">💊</span>Medicine list</button><button class="mi norec" onclick="A.find();A.menu(0)"><span class="ic"><i data-lucide="search"></i></span>Patient records</button><button class="mi" id="minb" onclick="A.minimal();A.menu(0)"><span class="ic">⚡</span><span id="minl">Minimal mode: Off</span></button><button class="mi" onclick="A.testPrint();A.menu(0)"><span class="ic">🖨</span>Printer check (test slip)</button><button class="mi" onclick="A.shortcuts();A.menu(0)"><span class="ic">⌨</span>Keyboard shortcuts</button><button class="mi" onclick="window.open('privacy.html','_blank','noopener')"><span class="ic">🛡</span>Privacy notice (print for wall)</button><button class="mi" onclick="A.logout();A.menu(0)"><span class="ic"><i data-lucide="lock"></i></span>Switch user / Lock</button><button class="mi" onclick="A.lang();A.menu(0)"><span class="ic"><i data-lucide="languages"></i></span><span id="lbt">తెలుగు</span></button><div class="sz"><b><span>Text size</span><span id="szv">100%</span></b><input type="range" id="sz" aria-label="Text size" min="85" max="160" step="5" value="100" oninput="A.size(this.value)"></div><div id="hl" style="margin:.75rem;padding:.7rem .8rem;border-radius:.9rem;background:#f9f9ff;border:1px solid #e1e2e9;font-size:.8rem;line-height:1.7"></div></aside>
 <main>
 <section id="rec" class="on"><div id="bkb" class="bk" style="display:none"><span><b id="bkt"></b><small>Phone data can be lost if the phone is reset or lost.</small></span><button onclick="A.backup()">Back up now</button><button class="bkx" aria-label="Hide for today" title="Hide for today" onclick="A.bkHide()">✕</button></div><div class="c" id="qac"><div class="sh"><span class="t"><i data-lucide="user-plus"></i>Quick Actions</span><span class="chip" id="dt"></span></div><button class="qa b1" onclick="A.walkin()"><span class="ic"><i data-lucide="user-plus"></i></span><span class="tx"><b>Register Walk-in &amp; Print QR Card</b><small>Optional design picker, visit type &amp; instant print</small></span><i data-lucide="chevron-right"></i></button><button class="qa b2" onclick="A.go('scan')"><span class="ic"><i data-lucide="scan"></i></span><span class="tx"><b>Scan QR Ticket</b><small>Smart visit-type auto-detection</small></span><i data-lucide="chevron-right"></i></button><button class="qa b3" onclick="A.batch()"><span class="ic"><i data-lucide="printer"></i></span><span class="tx"><b>Print A4 Batch Cards</b><small>All 5 token designs &amp; optional fields</small></span><i data-lucide="chevron-right"></i></button><button class="am" id="ub" onclick="A.undo()" style="display:none;width:100%"></button></div>
-<div class="c" id="dtb"><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><button onclick="A.walkin()" title="W">➕ Register patient</button><button class="g" onclick="A.go('scan')" title="S">📷 Scan</button><button class="g" id="dub" onclick="A.undo()">↩ Undo</button></div><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:.45rem"><button style="background:#0f766e" onclick="A.quickRx(true)">⚡ Quick Rx (not in queue)</button><button id="bellb" style="background:#d97706" title="B" onclick="A.bell()">🔔 Call reception</button></div><p class="m" id="dut" style="margin:.35rem 0 0;font-size:.78rem"></p></div><div class="c"><div class="row"><span class="m">NOW SERVING</span><label><input type="checkbox" id="ap" style="width:auto" onchange="S.auto=this.checked;commit()"> Auto-Pilot</label></div>
-<div class="big" id="dtk">#---</div><p id="dnm" style="text-align:center;font-weight:800;color:#0284c7"></p><p id="dhi" class="m" style="text-align:center"></p>
+<div class="c" id="dtb"><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><button onclick="A.walkin()" title="W">➕ Register patient</button><button class="g" onclick="A.go('scan')" title="S">📷 Scan</button><button class="g" id="dub" onclick="A.undo()">↩ Undo</button></div><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:.45rem"><button style="background:#0f766e" onclick="A.quickRx(true)">⚡ Quick Rx (not in queue)</button><button id="bellb" style="background:#9b4500" title="B" onclick="A.bell()">🔔 Call reception</button></div><p class="m" id="dut" style="margin:.35rem 0 0;font-size:.78rem"></p></div><div class="c"><div class="row"><span class="m">NOW SERVING</span><label><input type="checkbox" id="ap" style="width:auto" onchange="S.auto=this.checked;commit()"> Auto-Pilot</label></div>
+<div class="big" id="dtk">#---</div><p id="dnm" style="text-align:center;font-weight:800;color:#0b5cad"></p><p id="dhi" class="m" style="text-align:center"></p>
 <button class="ok" id="cnb" style="width:100%;min-height:3.75rem;font-size:1.25rem" title="Shortcut: N" onclick="A.next()">📢 Call Next</button><div class="grid norec" style="grid-template-columns:2fr 1fr;margin-top:.5rem"><button id="wrx" style="background:#7c3aed" onclick="A.rx()">📝 Write prescription for this patient</button><button id="qrx" style="background:#0f766e" title="Ready prescriptions" onclick="A.quickRx()">⚡ Quick Rx</button></div><div class="grid nsb" style="margin-top:0.5rem"><button class="nsx" onclick="A.done('No-Show')">✕ No Show</button><button class="lt" onclick="A.late()">⏳ Late</button><button class="nsc" onclick="A.done('Completed')">✔ Complete</button></div></div>
 <div class="c"><div class="sh"><span class="t d"><i data-lucide="users"></i>Live Waiting Queue</span><span class="chip bl" id="wc"></span></div><div class="sr"><i data-lucide="search"></i><input id="srch" type="search" aria-label="Search patients" placeholder="Search patient name or token number..." oninput="render()"></div><div id="ql"></div></div><div class="c norec" id="trx" style="display:none"><div class="sh"><span class="t d">📝 Today's prescriptions</span><span class="chip bl" id="trxc"></span></div><div id="trxl"></div></div><div class="c norec" id="rxc" style="display:none"><b>Rx pad</b><input id="rd" placeholder="Diagnosis"><select onchange="A.med(this)"><option value="">+ Common drug…</option><option>Tab. Cetirizine 10mg - 1 OD x 5 days</option><option>Cap. Doxycycline 100mg - 1 BD x 7 days</option><option>Clindamycin Gel - Apply night</option><option>Moisturizing Cream - Apply twice daily</option></select><textarea id="rb" rows="5" placeholder="Medications and dosage"></textarea>
 <div class="grid"><button onclick="A.rx()">🖨 Print Rx</button><button class="g" onclick="window.RxPad&&RxPad.settings()">⚙ Rx format</button><button class="g" onclick="$('rd').value=$('rb').value=''">Clear</button></div></div></section>
@@ -300,7 +300,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 <div class="c" style="overflow-x:auto"><b>Audit log</b><table><thead><tr><th>When</th><th>Action</th><th>Token / Patient</th></tr></thead><tbody id="lg"></tbody></table></div></section>
 <section id="ana"><div class="sh" style="margin:.2rem 0 .6rem"><span class="t d">📊 Live analytics</span></div><div id="anab"></div></section>
 <section id="set">
-<div class="c" style="border:2px solid #0284c7"><div class="sh"><span class="t d">🛡 Admin portal</span><span class="chip bl">Admin only</span></div>
+<div class="c" style="border:2px solid #0b5cad"><div class="sh"><span class="t d">🛡 Admin portal</span><span class="chip bl">Admin only</span></div>
 <p class="m" style="margin:0 0 .5rem;font-size:.8rem">PINs and passwords can only be changed here. Changes reach every clinic phone signed in to the cloud.</p>
 <div class="grid"><button onclick="A.clinicWizard()">🏥 Clinic details (name, doctor, Reg. No., fees)</button><button class="g" onclick="A.pairQR()">📲 Add a new device (QR)</button><button onclick="A.cloudSetup()">☁ Clinic cloud (connect / switch)</button><button onclick="A.users()">👥 Logins: Doctor / Reception PINs &amp; this phone's role</button><button class="g" onclick="A.secret('pin')">🔑 Change Admin PIN</button><button class="g" onclick="A.secret('pass')">🔒 Change finance password</button><button class="g" onclick="A.newRec()">🧾 New recovery code</button>
 <button class="g" onclick="window.RxPad&&RxPad.settings()">📝 Rx format &amp; saved prescription sets</button><button class="g" onclick="A.meds()">💊 Clinic medicine list</button><button class="g" onclick="A.find()">🔎 Patient records</button><button class="g" onclick="A.devices()">📱 Clinic devices / lost phone</button><button class="g" onclick="A.clinicLog()">📜 Full clinic log (all phones)</button><button class="g" onclick="A.testBackup()">🧪 Test a backup (monthly)</button><button class="g" onclick="A.go('ana')">📊 Live analytics</button><button class="g" onclick="A.printers()">🖨 Printer setup (A4 / A5)</button><button class="g" onclick="A.guides()">📄 Staff guides (A4 / A5)</button></div>
@@ -346,7 +346,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
   <input id="stm" placeholder="Appointment time (e.g. 9:30 AM to 2:00 PM)">
   <input id="swt" placeholder="Waiting time text (e.g. Waiting Time : 2 to 12 Hrs Approximately)">
   <input id="slt" placeholder="Telugu late arrival text">
-  <div class="c" style="background:#f0f9ff;margin:.5rem 0;padding:.75rem"><b>📢 Token announcement</b><p class="m" style="margin:.2rem 0 .4rem;font-size:.8rem">Each call is spoken in every ticked language, one after another. Use {num} for the token number and {name} for the patient's name.</p>
+  <div class="c" style="background:#eef3ff;margin:.5rem 0;padding:.75rem"><b>📢 Token announcement</b><p class="m" style="margin:.2rem 0 .4rem;font-size:.8rem">Each call is spoken in every ticked language, one after another. Use {num} for the token number and {name} for the patient's name.</p>
    <label class="opt-item"><input type="checkbox" id="an_en"> English</label><input id="at_en">
    <label class="opt-item"><input type="checkbox" id="an_te"> తెలుగు Telugu</label><input id="at_te">
    <label class="opt-item"><input type="checkbox" id="an_hi"> हिन्दी Hindi</label><input id="at_hi">
@@ -358,7 +358,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
   <label>Return-visit window (days)<input id="swin" type="number" min="0"></label>
   <button onclick="A.cfg()" style="width:100%;margin-top:0.375rem">Save Settings</button>
 </div>
-<div class="c"><b>Security &amp; backup</b><div class="grid" style="margin-top:0.375rem"><button class="g" onclick="A.secret('pin')">Change PIN</button><button class="g" onclick="A.secret('pass')">Change password</button><button class="g" onclick="A.users()">👥 Doctor / Reception PINs</button><button class="r" onclick="A.fresh()">🧹 Start fresh</button><button class="g" onclick="A.newRec()">New recovery code</button><button class="g" onclick="A.backup()">⬇ Backup</button><label class="b g" style="text-align:center">⬆ Restore<input type="file" accept=".json" hidden onchange="A.restore(event)"></label></div><p class="m" id="bks" style="margin:0.5rem 0 0"></p><div id="dsk" style="margin-top:.75rem;padding-top:.6rem;border-top:1px solid #e2e8f0"></div><button class="g" style="width:100%;margin-top:.5rem" onclick="A.find()">🔎 Find &amp; print a patient's records</button></div></section>
+<div class="c"><b>Security &amp; backup</b><div class="grid" style="margin-top:0.375rem"><button class="g" onclick="A.secret('pin')">Change PIN</button><button class="g" onclick="A.secret('pass')">Change password</button><button class="g" onclick="A.users()">👥 Doctor / Reception PINs</button><button class="r" onclick="A.fresh()">🧹 Start fresh</button><button class="g" onclick="A.newRec()">New recovery code</button><button class="g" onclick="A.backup()">⬇ Backup</button><label class="b g" style="text-align:center">⬆ Restore<input type="file" accept=".json" hidden onchange="A.restore(event)"></label></div><p class="m" id="bks" style="margin:0.5rem 0 0"></p><div id="dsk" style="margin-top:.75rem;padding-top:.6rem;border-top:1px solid #e1e2e9"></div><button class="g" style="width:100%;margin-top:.5rem" onclick="A.find()">🔎 Find &amp; print a patient's records</button></div></section>
 </main>
 <div id="ps"></div><div id="pb"></div><div id="pr"></div>
 <script>
@@ -621,7 +621,7 @@ function slipHTML(num,dtStr,qrAttr,ptName,styleOverride,isSingle,visitType,optsO
     return `<div class="tk tk-badge ${vAcc}" ${sAttr}>
       <div class="bg-hd"><b>${cln}</b>${o.showValidity?`<span>VALID ${win} DAYS</span>`:''}</div>
       <div class="bg-sub"><span>Dr.D.SRINIVAS <small>MD (DERM) Osm</small></span><span>${dtStr}</span></div>
-      ${teHdRow||phRow?`<div style="padding:1px 0.5rem;display:flex;justify-content:space-between;background:#f8fafc">${teHdRow}${phRow}</div>`:''}
+      ${teHdRow||phRow?`<div style="padding:1px 0.5rem;display:flex;justify-content:space-between;background:#f9f9ff">${teHdRow}${phRow}</div>`:''}
       <div class="bg-body">
         <div class="bg-box"><small>TOKEN</small><b>${num}</b>${vBadge}${pTag}</div>
         ${qrBox}
@@ -778,7 +778,7 @@ async newRec(){
   Swal.fire({icon:'info',title:'Your new recovery code',html:'<p style="font-size:1.6rem;font-weight:800;letter-spacing:.15em;text-align:center;margin:.5rem 0">'+rc.slice(0,4)+'-'+rc.slice(4)+'</p><p class="m" style="text-align:center">Write it down. It is shown only once.</p>'});
 },
 async wipePrompt(){
-  const r=await Swal.fire({icon:'warning',title:'Erase everything?',text:'Without the password or recovery code, the only way in is to erase ALL data on this phone (patients, archive, settings). You can then restore a backup and set a new PIN. Type ERASE to confirm.',input:'text',inputPlaceholder:'ERASE',showCancelButton:true,confirmButtonText:'Erase all data',confirmButtonColor:'#dc2626'});
+  const r=await Swal.fire({icon:'warning',title:'Erase everything?',text:'Without the password or recovery code, the only way in is to erase ALL data on this phone (patients, archive, settings). You can then restore a backup and set a new PIN. Type ERASE to confirm.',input:'text',inputPlaceholder:'ERASE',showCancelButton:true,confirmButtonText:'Erase all data',confirmButtonColor:'#ba1a1a'});
   if(!r.isConfirmed||(r.value||'').trim().toUpperCase()!=='ERASE')return;
   try{localStorage.removeItem(KEY)}catch(e){}
   try{await IDB.put('{}')}catch(e){}
@@ -810,7 +810,7 @@ async join(){
   $('lock').style.display='flex';$('lkm').textContent='Joined. Enter your clinic PIN.';setTimeout(()=>$('pin').focus(),300);return true},
 async pairScan(){
   let sc=null,got=null;const stop=async()=>{if(sc){try{if(sc.isScanning)await sc.stop();sc.clear()}catch(e){}sc=null}};
-  const r=await Swal.fire({title:'📷 Join my clinic',html:'<p style="font-size:.85rem;text-align:left">On the <b>Admin</b> phone open <b>Admin → 📲 Add a new device</b>, then point this camera at the QR.</p><div id="jqr" style="width:100%;max-width:320px;margin:.4rem auto;border-radius:12px;overflow:hidden;background:#0f172a;min-height:200px"></div><label class="m" style="display:block;margin-top:.4rem;cursor:pointer;text-decoration:underline">Camera not working? Use a photo of the QR<input id="jqf" type="file" accept="image/*" style="display:none"></label><p id="jqm" class="m" style="color:#b91c1c;min-height:1em"></p>',
+  const r=await Swal.fire({title:'📷 Join my clinic',html:'<p style="font-size:.85rem;text-align:left">On the <b>Admin</b> phone open <b>Admin → 📲 Add a new device</b>, then point this camera at the QR.</p><div id="jqr" style="width:100%;max-width:320px;margin:.4rem auto;border-radius:12px;overflow:hidden;background:#191c21;min-height:200px"></div><label class="m" style="display:block;margin-top:.4rem;cursor:pointer;text-decoration:underline">Camera not working? Use a photo of the QR<input id="jqf" type="file" accept="image/*" style="display:none"></label><p id="jqm" class="m" style="color:#ba1a1a;min-height:1em"></p>',
     showCancelButton:true,showConfirmButton:false,cancelButtonText:'Cancel',
     didOpen:()=>{const ok=t=>{if(!CloudSync.pairParse(t)){$('jqm').textContent='That is not the clinic pairing QR.';return}got=t;stop().then(()=>Swal.clickConfirm())};
       $('jqf').onchange=async e=>{const f=e.target.files[0];if(!f)return;await stop();try{const q=new Html5Qrcode('jqr');const t=await q.scanFile(f,true);q.clear();ok(t)}catch(x){$('jqm').textContent='Could not read a QR in that photo.'}};
@@ -892,13 +892,13 @@ async devices(){
   const ago=t=>{if(!t)return'never';const m=Math.round((Date.now()-t)/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
   const mode={any:'all logins',doc:'Doctor only',rec:'Reception only'};
   const r=await Swal.fire({title:'📱 Clinic devices',html:'<div style="text-align:left;font-size:.85rem"><label class="m">Name of THIS phone</label><input id="dvn" class="swal2-input" placeholder="e.g. Reception desk phone" value="'+esc(localStorage.getItem('scc_device_name')||'')+'"><div style="margin-top:.6rem">'+
-    list.map(d=>'<div style="border:1px solid #e2e8f0;border-radius:.7rem;padding:.5rem .6rem;margin:.35rem 0;'+(d.revoked?'background:#fee2e2':'')+'"><b>'+esc(d.name||d.id)+'</b>'+(d.me?' <span class="chip">this phone</span>':'')+'<br><span class="m">'+esc(d.os||'')+' · '+(mode[d.mode]||'all logins')+' · last seen '+ago(d.seen)+(d.revoked?' · <b style="color:#b91c1c">REPORTED LOST</b>':'')+'</span><div style="margin-top:.35rem">'+
+    list.map(d=>'<div style="border:1px solid #e1e2e9;border-radius:.7rem;padding:.5rem .6rem;margin:.35rem 0;'+(d.revoked?'background:#ffdad5':'')+'"><b>'+esc(d.name||d.id)+'</b>'+(d.me?' <span class="chip">this phone</span>':'')+'<br><span class="m">'+esc(d.os||'')+' · '+(mode[d.mode]||'all logins')+' · last seen '+ago(d.seen)+(d.revoked?' · <b style="color:#ba1a1a">REPORTED LOST</b>':'')+'</span><div style="margin-top:.35rem">'+
       (d.me?'':d.revoked?'<button class="g" onclick="A.devAct(\''+d.id+'\',\'undo\')">Undo lost</button> <button class="g" onclick="A.devAct(\''+d.id+'\',\'rm\')">Remove</button>':'<button class="r" onclick="A.devAct(\''+d.id+'\',\'lost\')">📵 Lost / stolen</button> <button class="g" onclick="A.devAct(\''+d.id+'\',\'rm\')">Remove</button>')+'</div></div>').join('')+'</div></div>',confirmButtonText:'Save name',showCancelButton:true,cancelButtonText:'Close'});
   if(r.isConfirmed){try{localStorage.setItem('scc_device_name',($('dvn').value||'').trim())}catch(e){}CloudSync.devBeat();toast('Saved')}},
 async devAct(id,what){
   if(what==='rm'){await CloudSync.devRemove(id);L('Device removed from list ('+id+')');return A.devices()}
   if(what==='undo'){await CloudSync.revoke(id,false);L('Device lost report undone ('+id+')');return A.devices()}
-  const c=await Swal.fire({icon:'warning',title:'Report this phone lost?',html:'<div style="text-align:left;font-size:.86rem">When it next goes online, the app on that phone <b>erases all clinic data and signs out</b>.<br><br>Next you will set <b>new PINs</b> for everyone (the old ones stop working on all phones).<br><br>Also change the <b>clinic cloud password</b>: Firebase console → Authentication → the clinic login → Reset password.</div>',showCancelButton:true,confirmButtonText:'Report lost',confirmButtonColor:'#dc2626'});
+  const c=await Swal.fire({icon:'warning',title:'Report this phone lost?',html:'<div style="text-align:left;font-size:.86rem">When it next goes online, the app on that phone <b>erases all clinic data and signs out</b>.<br><br>Next you will set <b>new PINs</b> for everyone (the old ones stop working on all phones).<br><br>Also change the <b>clinic cloud password</b>: Firebase console → Authentication → the clinic login → Reset password.</div>',showCancelButton:true,confirmButtonText:'Report lost',confirmButtonColor:'#ba1a1a'});
   if(!c.isConfirmed)return A.devices();
   let how='shared';try{how=await CloudSync.revoke(id,true)}catch(e){return Swal.fire({icon:'error',title:'Could not report it',text:'Check the internet and try again. '+(e&&e.message||'')})}
   L('📵 Phone reported lost ('+id+(how==='blocked'?', cloud login blocked':', shares the cloud login')+')');
@@ -908,19 +908,19 @@ async devAct(id,what){
 async clinicLog(){
   if(ROLE!=='adm')return toast('Only Admin','warning');
   let L2;try{L2=await CloudSync.logFetch(31)}catch(e){return Swal.fire({icon:'info',title:'Cloud log not available',text:(e&&e.message)||'Turn on cloud sync on this phone.'})}
-  const h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Clinic audit log</title><style>body{font:12px system-ui;margin:12mm}h1{font-size:17px;margin:0}table{width:100%;border-collapse:collapse;margin-top:8px}td,th{border:1px solid #cbd5e1;padding:3px 5px;text-align:left}th{background:#e2e8f0}</style></head><body><h1>'+esc(S.cfg.name)+': audit log, all phones, last 31 days</h1><div>'+L2.length+' entries · printed '+new Date().toLocaleString('en-IN')+'</div><table><tr><th>When</th><th>Phone</th><th>Login</th><th>Action</th><th>Token / patient</th></tr>'+
+  const h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Clinic audit log</title><style>body{font:12px system-ui;margin:12mm}h1{font-size:17px;margin:0}table{width:100%;border-collapse:collapse;margin-top:8px}td,th{border:1px solid #c2c6d3;padding:3px 5px;text-align:left}th{background:#e1e2e9}</style></head><body><h1>'+esc(S.cfg.name)+': audit log, all phones, last 31 days</h1><div>'+L2.length+' entries · printed '+new Date().toLocaleString('en-IN')+'</div><table><tr><th>When</th><th>Phone</th><th>Login</th><th>Action</th><th>Token / patient</th></tr>'+
     L2.map(e=>'<tr><td>'+new Date(e.t).toLocaleString('en-IN')+'</td><td>'+esc(e.d||'')+'</td><td>'+esc(e.r?ROLES[e.r]?ROLES[e.r].n:e.r:'')+'</td><td>'+esc(e.a)+'</td><td>'+esc(e.k||'')+' '+esc(e.n||'')+'</td></tr>').join('')+'</table></body></html>';
   PrintView.open(h,{title:'Clinic audit log · '+L2.length+' entries (31 days)'})},
 async closeDay(){
   if(ROLE!=='adm')return toast('Only Admin','warning');
   const c=S.q.filter(p=>p.status==='Completed'),exp=c.reduce((s,p)=>s+(p.fee||0),0),ns=S.q.filter(p=>p.status==='No-Show').length,wt=S.q.filter(p=>p.status==='Waiting'||p.status==='Serving').length;
   const rxLeft=RXREC.filter(x=>x.date===today()&&!A.rxDone(x)).length,cs=window.CloudSync?CloudSync.status():'off',bk=A.lastBk();
-  const ck=(good,yes,no)=>`<div style="color:${good?'#15803d':'#b45309'}">${good?'✅':'⚠️'} ${good?yes:no}</div>`;
+  const ck=(good,yes,no)=>`<div style="color:${good?'#005323':'#9b4500'}">${good?'✅':'⚠️'} ${good?yes:no}</div>`;
   const list=ck(!wt,'No patients left waiting',wt+' patient(s) still waiting or with the doctor')
     +ck(!rxLeft,'All of today\'s prescriptions printed',rxLeft+' prescription(s) not printed yet')
     +(cs==='off'?'':ck(cs==='on','Cloud synced','Cloud is not synced ('+cs+'): check internet before closing'))
     +ck(DISK.ok||(bk&&Date.now()-bk<6*3600e3),DISK.ok?'Hard-disk folder connected (backup saves automatically)':'Backup made in the last few hours','No recent backup: keep "Save a backup" ticked below');
-  const r=await Swal.fire({title:'🌙 Close the day',html:`<div style="text-align:left;font-size:.88rem;background:#f8fafc;border-radius:.75rem;padding:.6rem .75rem;margin-bottom:.6rem;line-height:1.8"><b>End-of-day checklist</b>${list}</div><div style="text-align:left;font-size:.88rem">Tokens: <b>${S.q.length}</b> · Seen: <b>${c.length}</b> · No-shows: <b>${ns}</b>${wt?` · <b style="color:#b45309">Still waiting: ${wt}</b>`:''}<br>Cash expected: <b style="font-size:1.1rem">₹${exp.toLocaleString('en-IN')}</b><br><br>
+  const r=await Swal.fire({title:'🌙 Close the day',html:`<div style="text-align:left;font-size:.88rem;background:#f9f9ff;border-radius:.75rem;padding:.6rem .75rem;margin-bottom:.6rem;line-height:1.8"><b>End-of-day checklist</b>${list}</div><div style="text-align:left;font-size:.88rem">Tokens: <b>${S.q.length}</b> · Seen: <b>${c.length}</b> · No-shows: <b>${ns}</b>${wt?` · <b style="color:#9b4500">Still waiting: ${wt}</b>`:''}<br>Cash expected: <b style="font-size:1.1rem">₹${exp.toLocaleString('en-IN')}</b><br><br>
     <label class="m">Cash counted in hand ₹ (required)</label><input id="cd1" type="number" min="0" class="swal2-input" inputmode="numeric">
     <label class="m">If it does not match, why?</label><input id="cd2" class="swal2-input" placeholder="e.g. 1 patient paid by UPI / free review">
     <label style="display:block;margin-top:.5rem"><input type="checkbox" id="cd3" checked style="width:auto"> Download today's finance PDF</label>
@@ -939,9 +939,9 @@ async testBackup(){
   i.onchange=()=>{const f=i.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{let d;try{d=await A.readBackup(rd.result);if(!Array.isArray(d.q))throw 0}catch(e){if(e&&e.message==='cancel')return;L('🧪 Backup test FAILED (unreadable file)');commit();return Swal.fire({icon:'error',title:'❌ This backup cannot be read',text:'The file is damaged or is not a clinic backup. Check the hard-disk folder and make a new backup now.'})}
     const vis=[...(d.arch||[]),...d.q],rx=d.rx||[],ds=vis.map(p=>p.scanDate).filter(Boolean).sort(),mine=new Set(vis.map(p=>p.id)),cur=[...S.arch,...S.q],have=cur.filter(p=>mine.has(p.id)).length,pc=cur.length?Math.round(have*100/cur.length):100,age=d.backupAt?Math.round((Date.now()-d.backupAt)/864e5):null;
     S.lastBkTest=Date.now();L('🧪 Backup test passed ('+vis.length+' visits, '+rx.length+' prescriptions)');commit();
-    Swal.fire({icon:pc>=90&&(age===null||age<=7)?'success':'warning',title:'✅ Backup can be restored',html:'<div style="text-align:left;font-size:.88rem">File: <b>'+esc(f.name)+'</b><br>Visits: <b>'+vis.length+'</b>'+(ds.length?' ('+fd(ds[0])+' to '+fd(ds[ds.length-1])+')':'')+'<br>Prescriptions: <b>'+rx.length+'</b><br>'+(age!==null?'Saved: <b>'+(age===0?'today':age+' day(s) ago')+'</b><br>':'')+'It contains <b>'+pc+'%</b> of the visits on this phone.'+(pc<90?'<br><b style="color:#b45309">Older than this phone\'s data: make a fresh backup.</b>':'')+'<br><br><span class="m">Nothing on this phone was changed. Next check due in 30 days.</span></div>'})};rd.readAsText(f)};
+    Swal.fire({icon:pc>=90&&(age===null||age<=7)?'success':'warning',title:'✅ Backup can be restored',html:'<div style="text-align:left;font-size:.88rem">File: <b>'+esc(f.name)+'</b><br>Visits: <b>'+vis.length+'</b>'+(ds.length?' ('+fd(ds[0])+' to '+fd(ds[ds.length-1])+')':'')+'<br>Prescriptions: <b>'+rx.length+'</b><br>'+(age!==null?'Saved: <b>'+(age===0?'today':age+' day(s) ago')+'</b><br>':'')+'It contains <b>'+pc+'%</b> of the visits on this phone.'+(pc<90?'<br><b style="color:#9b4500">Older than this phone\'s data: make a fresh backup.</b>':'')+'<br><br><span class="m">Nothing on this phone was changed. Next check due in 30 days.</span></div>'})};rd.readAsText(f)};
   i.click()},
-shortcuts(){Swal.fire({title:'⌨ Keyboard shortcuts',html:'<div style="text-align:left;font-size:.9rem;line-height:1.9">On a computer keyboard, when no text box is selected:<br>'+A.SC.map(k=>'<b style="display:inline-block;min-width:2.2rem;text-align:center;background:#e2e8f0;border-radius:.4rem;margin-right:.5rem">'+k[0]+'</b>'+k[1]).join('<br>')+'</div>'})},
+shortcuts(){Swal.fire({title:'⌨ Keyboard shortcuts',html:'<div style="text-align:left;font-size:.9rem;line-height:1.9">On a computer keyboard, when no text box is selected:<br>'+A.SC.map(k=>'<b style="display:inline-block;min-width:2.2rem;text-align:center;background:#e1e2e9;border-radius:.4rem;margin-right:.5rem">'+k[0]+'</b>'+k[1]).join('<br>')+'</div>'})},
 SC:[['N','Call next patient'],['C','Complete current patient'],['X','No-show'],['L','Late (push back)'],['R','Write / open prescription (Doctor, Admin)'],['W','Register walk-in'],['S','Scan screen'],['Q','Queue screen'],['?','Show this list']],
 key(e){if(!ROLE||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tg=(t&&t.tagName)||'';if(/INPUT|TEXTAREA|SELECT/.test(tg)||(t&&t.isContentEditable))return;
   if(document.querySelector('.sw-ov')||document.getElementById('rxpRoot')||document.getElementById('rxpSetRoot')||$('lock').style.display!=='none')return;
@@ -951,17 +951,17 @@ key(e){if(!ROLE||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tg=(t&&t
 bell(){const b=$('bellb'),st=window.CloudSync&&CloudSync.status&&CloudSync.status();
   if(!window.CloudSync||!CloudSync.bell||st!=='on'){Swal.fire({icon:'warning',title:'Bell needs cloud sync',text:'This phone is not connected to the clinic cloud right now, so reception cannot hear the bell. Check the internet / ☁ cloud sign-in.'});return}
   if(A._bellT&&Date.now()-A._bellT<4000)return;A._bellT=Date.now();
-  CloudSync.bell('Doctor is calling reception').then(()=>{if(b){b.textContent='🔔 Ringing…';b.style.background='#b45309'}toast('🔔 Calling reception…');
-    clearTimeout(A._bellW);A._bellW=setTimeout(()=>{if(b){b.textContent='🔔 Call reception';b.style.background='#d97706'}toast('No answer from reception yet. Tap 🔔 again if needed.','warning')},60000)})
+  CloudSync.bell('Doctor is calling reception').then(()=>{if(b){b.textContent='🔔 Ringing…';b.style.background='#9b4500'}toast('🔔 Calling reception…');
+    clearTimeout(A._bellW);A._bellW=setTimeout(()=>{if(b){b.textContent='🔔 Call reception';b.style.background='#9b4500'}toast('No answer from reception yet. Tap 🔔 again if needed.','warning')},60000)})
    .catch(()=>Swal.fire({icon:'error',title:'Bell not sent',text:'Could not reach the clinic cloud. Check the internet and try again.'}))},
-bellAcked(x){clearTimeout(A._bellW);const b=$('bellb');if(b){b.textContent='✓ Reception responded';b.style.background='#16a34a';setTimeout(()=>{b.textContent='🔔 Call reception';b.style.background='#d97706'},6000)}
+bellAcked(x){clearTimeout(A._bellW);const b=$('bellb');if(b){b.textContent='✓ Reception responded';b.style.background='#006d30';setTimeout(()=>{b.textContent='🔔 Call reception';b.style.background='#9b4500'},6000)}
   toast('✓ Reception responded'+(x&&x.ack&&x.ack.name?' ('+String(x.ack.name).replace(/[<>&"']/g,'')+')':''))},
 _tone(){try{const C=A._ac||(A._ac=new (window.AudioContext||window.webkitAudioContext)());if(C.state==='suspended')C.resume();const t=C.currentTime;
   [[988,0],[784,.28],[988,.56],[784,.84]].forEach(([f,d])=>{const o=C.createOscillator(),g=C.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.9,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.26);o.connect(g);g.connect(C.destination);o.start(t+d);o.stop(t+d+.3)})}catch(e){}},
 ring(b){if(!A.desk())return;A.bellStop();
   const o=document.createElement('div');o.id='bellOv';o.setAttribute('role','alertdialog');
   o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(120,53,15,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;color:#fff;text-align:center;padding:1.5rem;font-family:inherit';
-  o.innerHTML='<div style="font-size:5rem;line-height:1;animation:bellSh .5s infinite alternate">🔔</div><div style="font-size:2rem;font-weight:900">Doctor is calling</div><div style="font-size:1.2rem">డాక్టర్ గారు పిలుస్తున్నారు · डॉक्टर बुला रहे हैं</div><button id="bellOk" style="font-size:1.4rem;padding:1rem 2.6rem;border-radius:1rem;border:0;background:#fff;color:#92400e;font-weight:900;min-width:12rem">OK, coming</button><style>@keyframes bellSh{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}</style>';
+  o.innerHTML='<div style="font-size:5rem;line-height:1;animation:bellSh .5s infinite alternate">🔔</div><div style="font-size:2rem;font-weight:900">Doctor is calling</div><div style="font-size:1.2rem">డాక్టర్ గారు పిలుస్తున్నారు · डॉक्टर बुला रहे हैं</div><button id="bellOk" style="font-size:1.4rem;padding:1rem 2.6rem;border-radius:1rem;border:0;background:#fff;color:#7a3600;font-weight:900;min-width:12rem">OK, coming</button><style>@keyframes bellSh{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}</style>';
   document.body.appendChild(o);
   const beat=()=>{A._tone();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}};beat();A._ringI=setInterval(beat,2500);A._ringT=setTimeout(()=>A.bellStop(),90000);
   $('bellOk').onclick=()=>{A.bellStop();window.CloudSync&&CloudSync.bellAck&&CloudSync.bellAck(b)}},
@@ -1003,10 +1003,10 @@ guidePrint(which,paper){
    ['Old prescription QR: <b>Scan</b> it to reprint or repeat it.','పాత ప్రిస్క్రిప్షన్ QR: <b>స్కాన్</b> చేసి మళ్ళీ ప్రింట్ లేదా రిపీట్ చేయండి.'],
    ['You can also register walk-ins (key W). Lock the app when you leave the room.','మీరు కూడా వాక్-ఇన్ నమోదు చేయవచ్చు (W కీ). గది వదిలేటప్పుడు యాప్ లాక్ చేయండి.']];
   const a4=paper==='A4',sheet=(title,te,list,keys)=>`<section><header><div><b>${esc(S.cfg.name)}</b><br><span>${title} · <span class="te">${te}</span></span></div><div class="pin">PIN: ________</div></header><ol>${list.map(x=>`<li><div>${x[0]}</div><div class="te">${x[1]}</div></li>`).join('')}</ol>${keys?`<div class="keys"><b>Keyboard (PC):</b> ${A.SC.map(k=>'<kbd>'+k[0]+'</kbd> '+k[1]).join(' · ')}</div>`:''}<footer>Help: ask the Admin · సహాయం కోసం అడ్మిన్‌ను అడగండి</footer></section>`;
-  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Staff guide</title><style>@page{size:${paper};margin:${a4?'10mm':'7mm'}}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Telugu","Nirmala UI","Gautami",sans-serif;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-   section{page-break-after:always;font-size:${a4?'12.5pt':'8.6pt'};line-height:1.32}section:last-child{page-break-after:auto}header{display:flex;justify-content:space-between;align-items:center;background:#0369a1;color:#fff;padding:${a4?'3mm 4mm':'2mm 3mm'};border-radius:2mm}header b{font-size:1.35em}.pin{border:1px solid #fff;padding:1mm 2mm;border-radius:1mm;font-size:.9em}
-   ol{margin:${a4?'4mm':'2.5mm'} 0 0;padding-left:${a4?'7mm':'5mm'}}li{margin:0 0 ${a4?'3mm':'1.6mm'};padding-bottom:${a4?'2mm':'1.2mm'};border-bottom:1px solid #e2e8f0}li::marker{font-weight:800;color:#0369a1}.te{color:#334155}li .te{margin-top:.6mm;font-size:.97em}
-   .keys{background:#f1f5f9;border-radius:1.5mm;padding:${a4?'2.5mm':'1.6mm'};font-size:.9em}kbd{display:inline-block;border:1px solid #64748b;border-radius:1mm;padding:0 1.2mm;font-weight:800;background:#fff}footer{margin-top:${a4?'3mm':'2mm'};font-size:.85em;color:#64748b;text-align:center}</style></head><body>
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Staff guide</title><style>@page{size:${paper};margin:${a4?'10mm':'7mm'}}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Telugu","Nirmala UI","Gautami",sans-serif;color:#191c21;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   section{page-break-after:always;font-size:${a4?'12.5pt':'8.6pt'};line-height:1.32}section:last-child{page-break-after:auto}header{display:flex;justify-content:space-between;align-items:center;background:#004485;color:#fff;padding:${a4?'3mm 4mm':'2mm 3mm'};border-radius:2mm}header b{font-size:1.35em}.pin{border:1px solid #fff;padding:1mm 2mm;border-radius:1mm;font-size:.9em}
+   ol{margin:${a4?'4mm':'2.5mm'} 0 0;padding-left:${a4?'7mm':'5mm'}}li{margin:0 0 ${a4?'3mm':'1.6mm'};padding-bottom:${a4?'2mm':'1.2mm'};border-bottom:1px solid #e1e2e9}li::marker{font-weight:800;color:#004485}.te{color:#2e3036}li .te{margin-top:.6mm;font-size:.97em}
+   .keys{background:#f2f3fb;border-radius:1.5mm;padding:${a4?'2.5mm':'1.6mm'};font-size:.9em}kbd{display:inline-block;border:1px solid #4f5461;border-radius:1mm;padding:0 1.2mm;font-weight:800;background:#fff}footer{margin-top:${a4?'3mm':'2mm'};font-size:.85em;color:#4f5461;text-align:center}</style></head><body>
    ${which!=='doc'?sheet('Reception guide','రిసెప్షన్ గైడ్',REC,true):''}${which!=='rec'?sheet('Doctor guide','డాక్టర్ గైడ్',DOC,true):''}</body></html>`;
   PrintView.open(html,{title:'Staff guides · '+paper,onPaper:z=>A.guidePrint(which,z)});L('Staff guide printed ('+which+', '+paper+')')},
 anaRender(){const el=$('anab');if(!el||!$('ana').classList.contains('on'))return;
@@ -1016,7 +1016,7 @@ anaRender(){const el=$('anab');if(!el||!$('ana').classList.contains('on'))return
   const rev=C.reduce((a,p)=>a+(p.fee||0),0),pend=W.reduce((a,p)=>a+(p.fee||0),0)+(SV?SV.fee||0:0),rxT=RXREC.filter(x=>x.date===t).length,first=Q.filter(p=>p.visitType==='1st').length;
   const last60=C.filter(p=>p.completedAtTimestamp>Date.now()-3600e3).length,ac=avg(ct),eta=W.length&&ac?Math.round(W.length*ac/60000):0;
   const card=(l,v,s,c)=>`<div class="c" style="margin:0;padding:.7rem .8rem${c?';background:'+c:''}"><span class="m" style="font-size:.72rem">${l}</span><div style="font-size:1.45rem;font-weight:900;line-height:1.15">${v}</div>${s?`<span class="m" style="font-size:.72rem">${s}</span>`:''}</div>`;
-  const bars=(rows,unit,col)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div style="display:flex;align-items:center;gap:.4rem;margin:.18rem 0;font-size:.78rem"><span style="width:5.2rem;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r[0])}</span><span style="flex:1;background:#f1f5f9;border-radius:.3rem;height:.95rem"><span style="display:block;height:100%;width:${(r[1]/mx*100).toFixed(1)}%;background:${col||'#0284c7'};border-radius:.3rem"></span></span><b style="width:3.6rem;text-align:right">${unit==='₹'?rs(r[1]):r[1]}</b></div>`).join('')||'<p class="m">No data yet</p>'};
+  const bars=(rows,unit,col)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div style="display:flex;align-items:center;gap:.4rem;margin:.18rem 0;font-size:.78rem"><span style="width:5.2rem;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r[0])}</span><span style="flex:1;background:#f2f3fb;border-radius:.3rem;height:.95rem"><span style="display:block;height:100%;width:${(r[1]/mx*100).toFixed(1)}%;background:${col||'#0b5cad'};border-radius:.3rem"></span></span><b style="width:3.6rem;text-align:right">${unit==='₹'?rs(r[1]):r[1]}</b></div>`).join('')||'<p class="m">No data yet</p>'};
   // hourly today
   const hrs={};Q.forEach(p=>{const h=new Date(p.scannedAt).getHours();hrs[h]=(hrs[h]||0)+1});const hk=Object.keys(hrs).map(Number).sort((a,b)=>a-b),hl=h=>((h%12)||12)+(h<12?'a':'p');
   // last 14 days
@@ -1029,20 +1029,20 @@ anaRender(){const el=$('anab');if(!el||!$('ana').classList.contains('on'))return
   P30.forEach(p=>{sx[p.sex||'Not entered']=(sx[p.sex||'Not entered']||0)+1;const a=parseInt(p.age);ab[isNaN(a)?'Not entered':a<=12?'0-12':a<=25?'13-25':a<=40?'26-40':a<=60?'41-60':'60+']++});
   el.innerHTML=`<div class="row" style="margin-bottom:.5rem"><span class="m">Live · updates by itself · ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span><span class="chip ${window.CloudSync&&CloudSync.status()==='on'?'':'bl'}">${window.CloudSync&&CloudSync.status()==='on'?'☁ all phones':'this phone only'}</span></div>
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem">
-    ${card('Now serving',SV?SV.tokenNo.replace('OPD-',''):'—',SV?esc(SV.name||''):'',SV?'#dcfce7':'')}${card('Waiting',W.length,eta?'about '+eta+' min to clear':'')}${card('Seen today',C.length,last60+' in the last hour')}${card('No-shows',NS.length,Q.length?Math.round(NS.length*100/Q.length)+'% of tokens':'')}
+    ${card('Now serving',SV?SV.tokenNo.replace('OPD-',''):'—',SV?esc(SV.name||''):'',SV?'#d3f8dc':'')}${card('Waiting',W.length,eta?'about '+eta+' min to clear':'')}${card('Seen today',C.length,last60+' in the last hour')}${card('No-shows',NS.length,Q.length?Math.round(NS.length*100/Q.length)+'% of tokens':'')}
     ${card('Tokens today',Q.length,first+' new · '+(Q.length-first)+' review')}${card('Avg wait',mins(avg(wt)),'registration → call')}${card('Avg consultation',mins(ac),'call → complete')}${card('Prescriptions',rxT,'written today')}
-    ${card('Collected today',rs(rev),'completed visits','#ecfdf5')}${card('Still to collect',rs(pend),'waiting + inside')}</div>
+    ${card('Collected today',rs(rev),'completed visits','#ecfbef')}${card('Still to collect',rs(pend),'waiting + inside')}</div>
    <div class="c" style="margin-top:.6rem"><b>Patients by hour (today)</b>${bars(hk.map(h=>[hl(h)+'–'+hl((h+1)%24),hrs[h]]))}</div>
-   <div class="c"><b>Patients seen · last 14 days</b>${bars(dSeen,'','#0ea5e9')}</div>
-   <div class="c"><b>Collection · last 14 days</b>${bars(dRev,'₹','#16a34a')}</div>
+   <div class="c"><b>Patients seen · last 14 days</b>${bars(dSeen,'','#0b5cad')}</div>
+   <div class="c"><b>Collection · last 14 days</b>${bars(dRev,'₹','#006d30')}</div>
    <div class="c"><b>Top diagnoses · 30 days</b>${bars(top(dx,8),'','#7c3aed')}</div>
    <div class="c"><b>Most prescribed medicines · 30 days</b>${bars(top(md,10),'','#db2777')}</div>
-   <div class="c"><b>Patients by sex · 30 days</b>${bars(Object.entries(sx).filter(r=>r[1]),'','#f59e0b')}<b style="display:block;margin-top:.5rem">By age group · 30 days</b>${bars(Object.entries(ab).filter(r=>r[1]),'','#64748b')}</div>
+   <div class="c"><b>Patients by sex · 30 days</b>${bars(Object.entries(sx).filter(r=>r[1]),'','#d9822b')}<b style="display:block;margin-top:.5rem">By age group · 30 days</b>${bars(Object.entries(ab).filter(r=>r[1]),'','#4f5461')}</div>
    <p class="m" style="font-size:.75rem">Counts come from this phone's records plus everything synced from the other clinic phones. Patient names are not shown here.</p>`},
 fml(){return Array.isArray(S.formulary)?S.formulary:[]},
 fmlSave(list){S.formulary=list;S.rxMetaAt=Date.now();save();window.CloudSync&&CloudSync.metaPut();A.fmlDraw()},
 async meds(){if(ROLE!=='adm'&&ROLE!=='doc')return toast('Admin or Doctor only','warning');
-  let o=$('fmlOv');if(!o){o=document.createElement('div');o.id='fmlOv';o.style.cssText='position:fixed;inset:0;z-index:950;background:#f1f5f9;overflow:auto';document.body.appendChild(o)}
+  let o=$('fmlOv');if(!o){o=document.createElement('div');o.id='fmlOv';o.style.cssText='position:fixed;inset:0;z-index:950;background:#f2f3fb;overflow:auto';document.body.appendChild(o)}
   o.innerHTML=`<div style="max-width:56rem;margin:0 auto;padding:.8rem .8rem 5rem"><div class="row"><b style="font-size:1.2rem">💊 Clinic medicine list</b><button class="g" onclick="$('fmlOv').remove()">✕ Close</button></div>
    <p class="m" style="font-size:.8rem;margin:.3rem 0 .6rem">The medicines the doctor prescribes and the clinic pharmacy stocks. Prescriptions always print the <b>generic name</b> (IMC Regulations 2002, cl. 1.5); the brand and schedule here are for the pharmacy's records (Schedule H/H1 sales need the prescription and, for H1, a register). Picking a medicine in the Rx pad fills its usual form, strength, dose and duration.</p>
    <div class="grid" style="grid-template-columns:1fr 1fr 1fr"><button onclick="A.fmlEdit()">＋ Add medicine</button><button class="g" onclick="A.fmlImport()">⇪ Add from templates &amp; past Rx</button><button class="g" onclick="A.fmlPrint()">🖨 Print list</button></div>
@@ -1050,7 +1050,7 @@ async meds(){if(ROLE!=='adm'&&ROLE!=='doc')return toast('Admin or Doctor only','
    <div class="sr"><i data-lucide="search"></i><input id="fmlQ" placeholder="Search medicine" oninput="A.fmlDraw()"></div><div id="fmlL"></div></div>`;
   A.fmlDraw();window.lucide&&lucide.createIcons()},
 fmlDraw(){const el=$('fmlL');if(!el)return;const q=($('fmlQ').value||'').toUpperCase().trim(),L2=A.fml().filter(x=>!q||(x.g+' '+(x.brand||'')).toUpperCase().includes(q)).sort((a,b)=>a.g.localeCompare(b.g));
-  el.innerHTML=L2.map(x=>`<div class="row c" style="margin:.3rem 0"><div><b>${esc(x.f||'')} ${esc(x.g)} ${esc(x.s||'')}</b>${x.sched?` <span class="chip" style="background:#fee2e2;color:#991b1b">Sch ${esc(x.sched)}</span>`:''}<br><span class="m">${esc([x.d,x.t&&x.t!=='—'?x.t:'',x.u].filter(Boolean).join(' · ')||'no default dose')}${x.brand?' · Pharmacy: <b>'+esc(x.brand)+'</b>':''}${x.price?' · ₹'+esc(x.price):''}</span></div><span style="display:flex;gap:.3rem"><button class="ib" title="Edit" onclick="A.fmlEdit('${x.id}')">✏️</button><button class="ib t" title="Delete" onclick="A.fmlDel('${x.id}')"><i data-lucide="trash-2"></i></button></span></div>`).join('')||'<p class="m" style="text-align:center;padding:1rem">No medicines yet. Tap ＋ Add medicine, or add them from the templates and past prescriptions.</p>';
+  el.innerHTML=L2.map(x=>`<div class="row c" style="margin:.3rem 0"><div><b>${esc(x.f||'')} ${esc(x.g)} ${esc(x.s||'')}</b>${x.sched?` <span class="chip" style="background:#ffdad5;color:#930009">Sch ${esc(x.sched)}</span>`:''}<br><span class="m">${esc([x.d,x.t&&x.t!=='—'?x.t:'',x.u].filter(Boolean).join(' · ')||'no default dose')}${x.brand?' · Pharmacy: <b>'+esc(x.brand)+'</b>':''}${x.price?' · ₹'+esc(x.price):''}</span></div><span style="display:flex;gap:.3rem"><button class="ib" title="Edit" onclick="A.fmlEdit('${x.id}')">✏️</button><button class="ib t" title="Delete" onclick="A.fmlDel('${x.id}')"><i data-lucide="trash-2"></i></button></span></div>`).join('')||'<p class="m" style="text-align:center;padding:1rem">No medicines yet. Tap ＋ Add medicine, or add them from the templates and past prescriptions.</p>';
   window.lucide&&lucide.createIcons()},
 async fmlEdit(id){const x=A.fml().find(m=>m.id===id)||{f:'TAB',t:'After food'};const F=['TAB','CAP','SYP','SUSP','DROPS','CREAM','OINT','GEL','LOTION','SOLN','SOAP','SHAMPOO','POWDER','SERUM','INJ','KIT','OTHER'];
   const D=['','1-0-0','0-1-0','0-0-1','1-0-1','1-1-1','1-1-1-1','½-0-½','0-0-½','Apply once daily','Apply twice daily','Apply at night','Apply thrice daily','Twice weekly','Once weekly','SOS (if needed)','As directed'],T2=['After food','Before food','At bedtime','Empty stomach','With food','Leave 10 min & wash','—'];
@@ -1062,12 +1062,12 @@ async fmlEdit(id){const x=A.fml().find(m=>m.id===id)||{f:'TAB',t:'After food'};c
     const n={id:x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),g,f:$('mx_ff').value,s:$('mx_fs').value.toUpperCase().trim(),d:$('mx_fd').value,t:$('mx_ft').value,u:$('mx_fu').value.trim(),brand:$('mx_fb').value.trim(),sched:$('mx_fh').value,price:$('mx_fp').value.trim()};
     if(A.fml().some(m=>m.id!==n.id&&m.g===n.g&&m.s===n.s&&m.f===n.f))return Swal.showValidationMessage('This medicine is already on the list');return n}});
   if(!r.isConfirmed)return;const L2=A.fml().filter(m=>m.id!==r.value.id);L2.push(r.value);A.fmlSave(L2);L((id?'Medicine edited: ':'Medicine added: ')+r.value.g+' '+r.value.s);toast('Saved')},
-async fmlDel(id){const x=A.fml().find(m=>m.id===id);if(!x)return;const r=await Swal.fire({title:'Remove '+x.g+'?',text:'Old prescriptions are not changed.',showCancelButton:true,confirmButtonText:'Remove',confirmButtonColor:'#dc2626'});if(!r.isConfirmed)return;A.fmlSave(A.fml().filter(m=>m.id!==id));L('Medicine removed: '+x.g)},
+async fmlDel(id){const x=A.fml().find(m=>m.id===id);if(!x)return;const r=await Swal.fire({title:'Remove '+x.g+'?',text:'Old prescriptions are not changed.',showCancelButton:true,confirmButtonText:'Remove',confirmButtonColor:'#ba1a1a'});if(!r.isConfirmed)return;A.fmlSave(A.fml().filter(m=>m.id!==id));L('Medicine removed: '+x.g)},
 fmlImport(){const have=new Set(A.fml().map(m=>m.f+'|'+m.g+'|'+(m.s||''))),add=[],put=(f,g,s,d,t,u)=>{g=String(g||'').toUpperCase().trim();if(!g)return;const k=(f||'')+'|'+g+'|'+(s||'');if(have.has(k))return;have.add(k);add.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),f:f||'',g,s:s||'',d:d||'',t:t||'',u:u||'',brand:'',sched:'',price:''})};
   Object.values(RxPad.sets()).concat(Object.values(window.RxPad&&RxPad.templates?RxPad.templates():{})).forEach(t=>(t.m||[]).forEach(x=>put(x[0],x[1],x[2],x[3],x[4],x[5])));
   RXREC.slice(-500).forEach(r=>(r.m||[]).forEach(m=>put(m.f,m.g,m.s,m.d,m.t,m.u)));((RxPad.cfg().myDrugs)||[]).forEach(g=>put('',g,'','','',''));
   if(!add.length)return toast('Nothing new to add','info');A.fmlSave(A.fml().concat(add));L('Medicine list: '+add.length+' added from templates/prescriptions');toast(add.length+' medicines added. Check strengths and add pharmacy brands.')},
-fmlPrint(){const L2=A.fml().slice().sort((a,b)=>a.g.localeCompare(b.g)),go=paper=>PrintView.open(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Medicine list</title><style>@page{size:${paper};margin:10mm}body{font:${paper==='A4'?'10.5pt':'8.5pt'} Arial,sans-serif;color:#0f172a}h1{font-size:1.4em;margin:0}table{width:100%;border-collapse:collapse;margin-top:3mm}td,th{border:1px solid #cbd5e1;padding:1.2mm 1.6mm;text-align:left;vertical-align:top}th{background:#e2e8f0}</style></head><body><h1>${esc(S.cfg.name)}: clinic medicine list</h1><div>${L2.length} medicines · printed ${new Date().toLocaleDateString('en-IN')} · prescriptions use generic names</div><table><tr><th>#</th><th>Form</th><th>Generic name</th><th>Strength</th><th>Usual dose</th><th>Duration</th><th>Pharmacy brand</th><th>Sch.</th><th>₹</th></tr>${L2.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.f)}</td><td><b>${esc(x.g)}</b></td><td>${esc(x.s)}</td><td>${esc([x.d,x.t&&x.t!=='—'?x.t:''].filter(Boolean).join(', '))}</td><td>${esc(x.u)}</td><td>${esc(x.brand)}</td><td>${esc(x.sched)}</td><td>${esc(x.price)}</td></tr>`).join('')}</table><p style="margin-top:6mm">Doctor's signature: ____________________</p></body></html>`,{title:'Medicine list',onPaper:p=>go(p)});go('A4')},
+fmlPrint(){const L2=A.fml().slice().sort((a,b)=>a.g.localeCompare(b.g)),go=paper=>PrintView.open(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Medicine list</title><style>@page{size:${paper};margin:10mm}body{font:${paper==='A4'?'10.5pt':'8.5pt'} Arial,sans-serif;color:#191c21}h1{font-size:1.4em;margin:0}table{width:100%;border-collapse:collapse;margin-top:3mm}td,th{border:1px solid #c2c6d3;padding:1.2mm 1.6mm;text-align:left;vertical-align:top}th{background:#e1e2e9}</style></head><body><h1>${esc(S.cfg.name)}: clinic medicine list</h1><div>${L2.length} medicines · printed ${new Date().toLocaleDateString('en-IN')} · prescriptions use generic names</div><table><tr><th>#</th><th>Form</th><th>Generic name</th><th>Strength</th><th>Usual dose</th><th>Duration</th><th>Pharmacy brand</th><th>Sch.</th><th>₹</th></tr>${L2.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.f)}</td><td><b>${esc(x.g)}</b></td><td>${esc(x.s)}</td><td>${esc([x.d,x.t&&x.t!=='—'?x.t:''].filter(Boolean).join(', '))}</td><td>${esc(x.u)}</td><td>${esc(x.brand)}</td><td>${esc(x.sched)}</td><td>${esc(x.price)}</td></tr>`).join('')}</table><p style="margin-top:6mm">Doctor's signature: ____________________</p></body></html>`,{title:'Medicine list',onPaper:p=>go(p)});go('A4')},
 async clinicWizard(first){
   const c=window.RxPad?RxPad.cfg():{},f=S.fees||[500,400],v=(x)=>esc(x||'');
   const r=await Swal.fire({title:first?'🏥 Your clinic':'🏥 Clinic details',html:`<div style="text-align:left;font-size:.85rem">${first?'<p class="m" style="margin:0 0 .4rem">These print on token slips and prescriptions. Fields with * are required by the prescription rules.</p>':''}
@@ -1149,7 +1149,7 @@ async fresh(){
   if(ROLE!=='adm')return toast('Only Admin can do this','warning');
   const all=[...S.arch,...S.q],rx=(RXREC||[]).length;
   const r=await Swal.fire({icon:'warning',title:'Start fresh?',html:`<div style="text-align:left;font-size:.88rem"><b>Will be permanently deleted:</b><br>• ${all.length} token(s) and patient record(s), including today's queue and all past days<br>• Finance history, this phone's activity log and ${rx} saved prescription(s), also the prescription copies in the cloud<br>• Token numbering restarts at OPD-001<br><br><b>Kept:</b> clinic details, fees, token designs, Rx format, announcement settings, PINs, cloud login, and the cloud security log (who did what), which cannot be erased.<br><br>Other phones signed in to the cloud clear their patient data too when they next connect.<br><br><label><input type="checkbox" id="fz1" checked style="width:auto"> Download a backup first (recommended)</label><br><br>Type <b>FRESH</b> to confirm:</div><input id="fz2" class="swal2-input" placeholder="FRESH" autocomplete="off">`,
-    showCancelButton:true,confirmButtonText:'Delete everything',confirmButtonColor:'#dc2626',
+    showCancelButton:true,confirmButtonText:'Delete everything',confirmButtonColor:'#ba1a1a',
     preConfirm:()=>{if($('fz2').value.trim().toUpperCase()!=='FRESH')return Swal.showValidationMessage('Type FRESH to confirm');return{bk:$('fz1').checked}}});
   if(!r.isConfirmed)return;
   if(r.value.bk)A.backup();
@@ -1176,7 +1176,7 @@ dev(){try{return localStorage.getItem('scc_device_role')||'any'}catch(e){return'
 lkLabel(){const d=A.dev(),el=$('lkd');if(el)el.textContent=d==='doc'?'👨‍⚕️ Doctor screen (Doctor or Admin PIN)':d==='rec'?'🧾 Reception phone (Reception or Admin PIN)':'Doctor · Reception · Admin'},
 async users(){
   if(ROLE!=='adm')return toast('Only Admin can change logins','warning');
-  const st=k=>S.sec[k]?'<b style="color:#16a34a">set</b>':'<b style="color:#b91c1c">not set</b>';
+  const st=k=>S.sec[k]?'<b style="color:#006d30">set</b>':'<b style="color:#ba1a1a">not set</b>';
   const r=await Swal.fire({title:'Logins',html:'<p class="m" style="font-size:.85rem;text-align:left">Each person unlocks the app with their own PIN (4 to 6 digits; 6 is safer).<br>🛡 <b>Admin</b> (your PIN): everything.<br>👨‍⚕️ <b>Doctor</b> ('+st('doc')+'): Now Serving, queue, Rx pad. No finance or settings.<br>🧾 <b>Reception</b> ('+st('rcp')+'): walk-in, token print, scan, queue. No finance, settings or Rx.<br>Leave a box empty to keep the current PIN.</p><input id="u1" type="password" inputmode="numeric" maxlength="6" class="swal2-input" placeholder="New Doctor PIN"><input id="u2" type="password" inputmode="numeric" maxlength="6" class="swal2-input" placeholder="New Reception PIN"><label class="m" style="display:block;text-align:left;margin-top:.6rem">📱 This phone is for<select id="u4" class="swal2-select"><option value="any">Anyone (all logins)</option><option value="doc">Doctor only (+ Admin)</option><option value="rec">Reception only (+ Admin)</option></select></label><label style="display:block;margin-top:.6rem;font-size:.85rem"><input type="checkbox" id="u3" style="width:auto"> Remove Doctor &amp; Reception logins</label>',showCancelButton:true,confirmButtonText:'Save',
    didOpen:()=>{$('u4').value=A.dev()},
    preConfirm:()=>{const a=$('u1').value,b=$('u2').value,dm=$('u4').value;if($('u3').checked)return{x:1,dm:'any'};
@@ -1194,7 +1194,7 @@ async users(){
 async start(){
   await A.stop();
   if(location.protocol==='file:'){
-    $('qr').innerHTML='<div style="padding:1.75rem;text-align:center;color:#94a3b8"><p style="color:#f59e0b;font-weight:700;margin-bottom:0.375rem">⚠️ Camera requires HTTP server</p><p style="font-size:0.75rem;margin:0">Browsers restrict camera access on local file:// URLs. Please use <b>Snap / Upload</b> or <b>Type token</b> below, or serve via a local server.</p></div>';
+    $('qr').innerHTML='<div style="padding:1.75rem;text-align:center;color:#727783"><p style="color:#d9822b;font-weight:700;margin-bottom:0.375rem">⚠️ Camera requires HTTP server</p><p style="font-size:0.75rem;margin:0">Browsers restrict camera access on local file:// URLs. Please use <b>Snap / Upload</b> or <b>Type token</b> below, or serve via a local server.</p></div>';
     return;
   }
   setTimeout(async()=>{
@@ -1202,7 +1202,7 @@ async start(){
       scn=new Html5Qrcode('qr');
       await scn.start({facingMode:'environment'},{fps:10,qrbox:200},t=>A.scan(t,'qr'),()=>{});
     }catch(e){
-      $('qr').innerHTML='<p style="color:#94a3b8;padding:1.25rem;text-align:center">Camera unavailable or blocked. Use Snap / Upload or Type token.</p>';
+      $('qr').innerHTML='<p style="color:#727783;padding:1.25rem;text-align:center">Camera unavailable or blocked. Use Snap / Upload or Type token.</p>';
     }
   },250);
 },
@@ -1250,7 +1250,7 @@ async scan(raw,src){
       title:tk,
       html:`<input id="sph1" class="swal2-input" inputmode="tel" maxlength="14" placeholder="Mobile (optional, finds returning patients)" oninput="A.phIn(this)"><input id="sn1" class="swal2-input" placeholder="Patient full name" autocomplete="off" oninput="A.sv(this.value)"><div style="display:flex;gap:.5rem;width:100%"><input id="sag" class="swal2-input" inputmode="numeric" maxlength="3" placeholder="Age" style="flex:1;width:auto;min-width:0"><select id="ssx" class="swal2-select" style="flex:1;width:auto;min-width:0"><option value="">Sex</option><option>M</option><option>F</option><option>Other</option></select></div><input id="spl" class="swal2-input" placeholder="Place / village (optional)">
             <select id="sv" class="swal2-select"><option value="1st">1st Visit — ₹${S.fees[0]}</option><option value="2nd">2nd Visit — ₹${S.fees[1]}</option></select>
-            <p id="sh" class="m" style="display:none;color:#059669">Returning patient detected</p>`,
+            <p id="sh" class="m" style="display:none;color:#006d30">Returning patient detected</p>`,
       showCancelButton:true,
       preConfirm:()=>({name:$('sn1').value.trim(),vt:$('sv').value,...A.pf()})
     });
@@ -1276,7 +1276,7 @@ svp(v){const d=String(v||'').replace(/\D/g,'').slice(-10);if(d.length!==10)retur
   const nm=(vs[0]&&vs[0].name)||(rx[0]&&rx[0].p.name);if(!nm)return;
   if(!$('sn1').value.trim()){$('sn1').value=nm;A.sv(nm)}
   const ag=(vs[0]&&vs[0].age)||(rx[0]&&rx[0].p.age),sx=(vs[0]&&vs[0].sex)||(rx[0]&&rx[0].p.sex);if(ag&&!$('sag').value)$('sag').value=ag;if(sx&&!$('ssx').value)$('ssx').value=sx;const pl=(vs[0]&&vs[0].place)||(rx[0]&&rx[0].p.place);if(pl&&$('spl')&&!$('spl').value)$('spl').value=pl;
-  const lastV=vs.find(p=>p.status==='Completed'),h=$('sh');if(h){h.style.display='block';h.style.color='#059669';h.textContent='Returning patient: '+nm+(lastV?' · last visit '+fd(lastV.scanDate):'')+(rx[0]?' · last diagnosis '+(rx[0].dx||'—'):'')}
+  const lastV=vs.find(p=>p.status==='Completed'),h=$('sh');if(h){h.style.display='block';h.style.color='#006d30';h.textContent='Returning patient: '+nm+(lastV?' · last visit '+fd(lastV.scanDate):'')+(rx[0]?' · last diagnosis '+(rx[0].dx||'—'):'')}
   if(lastV&&$('sv')){const days=Math.round((new Date(today()+'T00:00:00')-new Date(lastV.scanDate+'T00:00:00'))/864e5);$('sv').value=days<=S.cfg.win?'2nd':'1st'}},
 sv(n){
   const r=A.last(n),w=!!r&&r.days<=S.cfg.win,h=$('sh');
@@ -1284,7 +1284,7 @@ sv(n){
   if(!h)return;
   h.style.display=r?'block':'none';
   if(r){
-    h.style.color=w?'#059669':'#d97706';
+    h.style.color=w?'#006d30':'#9b4500';
     h.textContent=`Last visit ${fd(r.l)} (${r.days} days ago): ${w?'within '+S.cfg.win+' days, 2nd visit fee':'over '+S.cfg.win+' days, 1st visit fee'}`;
   }
 },
@@ -1319,7 +1319,7 @@ async walkin(){
             <option value="1st">1st Visit — ₹${S.fees[0]}</option>
             <option value="2nd">2nd Visit — ₹${S.fees[1]}</option>
           </select>
-          <p id="sh" class="m" style="display:none;color:#059669"></p>
+          <p id="sh" class="m" style="display:none;color:#006d30"></p>
           <label class="m" style="display:block;margin-top:0.5rem;text-align:left;font-size:.8rem">Token print style (remembers your last choice)</label>
           <select id="wd" class="swal2-select" style="width:100%;margin:0.25rem 0">
             ${designOptionsHTML(S.cfg.cardStyle)}
@@ -1349,7 +1349,7 @@ menu(o){$('ov').classList.toggle('on',!!o);$('dr').classList.toggle('on',!!o);if
 // Health line in the menu: app version, internet, cloud, last backup, hard-disk folder, printer check
 async health(){const el=$('hl');if(!el)return;
   if(!A._ver){try{A._ver=((await caches.keys()).find(k=>/^clinic-v\d+/.test(k))||'').replace('clinic-','')}catch(e){}A._ver=A._ver||'—'}
-  const ok=(t)=>`<span style="color:#15803d">✅ ${t}</span>`,bad=(t)=>`<span style="color:#b91c1c">⚠ ${t}</span>`,mid=(t)=>`<span style="color:#475569">• ${t}</span>`;
+  const ok=(t)=>`<span style="color:#005323">✅ ${t}</span>`,bad=(t)=>`<span style="color:#ba1a1a">⚠ ${t}</span>`,mid=(t)=>`<span style="color:#424751">• ${t}</span>`;
   const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' day(s) ago'};
   const cs=window.CloudSync?CloudSync.status():'off',CL={on:ok('Cloud synced'),off:mid('Cloud sync off'),wait:mid('Cloud connecting…'),err:bad('Cloud error: check sign-in'),paused:bad('Cloud paused (monthly limit guard)'),login:bad('Cloud: sign in needed'),offline:bad('Cloud offline')};
   const bk=A.lastBk(),pt=(()=>{try{return localStorage.getItem('scc_ptest')}catch(e){return''}})();
@@ -1400,7 +1400,7 @@ async batch(){
             <option value="">General (OPD-###)</option>
             ${sessions().map(x=>`<option value="${esc(x.k)}">${esc(x.n)} · ${esc(x.k)}-${x.f} to ${esc(x.k)}-${x.t} · ${esc(x.tm)}</option>`).join('')}
           </select>
-          ${ROLE==='adm'?'<button type="button" class="m" style="background:none;border:0;color:#0369a1;font-size:.75rem;padding:0;min-height:0;margin:-.3rem 0 .4rem;text-decoration:underline" onclick="A.sesEdit()">⚙ Edit sessions</button>':''}
+          ${ROLE==='adm'?'<button type="button" class="m" style="background:none;border:0;color:#004485;font-size:.75rem;padding:0;min-height:0;margin:-.3rem 0 .4rem;text-decoration:underline" onclick="A.sesEdit()">⚙ Edit sessions</button>':''}
           <label class="m">Tear order</label>
           <select id="btear" class="swal2-select" style="width:100%;margin:0.25rem 0 0.5rem">
             <option value="col" ${(S.cfg.tearOrder||'col')==='col'?'selected':''}>Column by column: tear strips, each strip top→bottom in order</option>
@@ -1633,7 +1633,7 @@ cfg(q){
   S.rxMetaAt=Date.now();window.CloudSync&&CloudSync.metaPut();if(!q)toast('Saved');
 },
 async reset(){
-  const r=await Swal.fire({icon:'warning',title:'Reset daily shift?',text:'Today’s records move to the archive (kept in CSV export), the queue clears and numbering restarts at #001. Save a backup first so today’s data is safe off this phone.',showCancelButton:true,showDenyButton:true,confirmButtonText:'Back up & reset',denyButtonText:'Reset without backup',confirmButtonColor:'#059669'});
+  const r=await Swal.fire({icon:'warning',title:'Reset daily shift?',text:'Today’s records move to the archive (kept in CSV export), the queue clears and numbering restarts at #001. Save a backup first so today’s data is safe off this phone.',showCancelButton:true,showDenyButton:true,confirmButtonText:'Back up & reset',denyButtonText:'Reset without backup',confirmButtonColor:'#006d30'});
   if(r.isConfirmed)A.backup();
   if(r.isConfirmed||r.isDenied){
     L('Shift reset');
@@ -1790,7 +1790,7 @@ async find(){
   const go=await Swal.fire({title:'Found',html:'<p style="text-align:left;font-size:.88rem"><b>'+vis.length+'</b> visit(s) and <b>'+rxs.length+'</b> prescription(s).<br>Names matched: '+esc(names.slice(0,6).join(', '))+(names.length>6?'…':'')+'</p>',showCancelButton:true,confirmButtonText:'🖨 Print record'});
   if(!go.isConfirmed)return;
   const md=m=>[m.f,m.g,m.s,m.d,m.t&&m.t!=='—'?m.t:'',m.u].filter(Boolean).join(' ');
-  const h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Patient record</title><style>body{font:13px system-ui,sans-serif;margin:18mm;color:#0f172a}h1{font-size:19px;margin:0}h2{font-size:14px;color:#0369a1;border-bottom:1.5px solid #0369a1;margin:18px 0 6px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e2e8f0}.m{color:#64748b;font-size:11px}</style></head><body>'
+  const h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Patient record</title><style>body{font:13px system-ui,sans-serif;margin:18mm;color:#191c21}h1{font-size:19px;margin:0}h2{font-size:14px;color:#004485;border-bottom:1.5px solid #004485;margin:18px 0 6px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #c2c6d3;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e1e2e9}.m{color:#4f5461;font-size:11px}</style></head><body>'
    +'<h1>'+esc(S.cfg.name)+'</h1><div class="m">'+esc(S.cfg.doc)+' · '+esc(S.cfg.addr)+'</div><h2>Patient record: '+esc(r.value)+'</h2><div class="m">Printed '+new Date().toLocaleString('en-IN')+' from this device\'s records. Confidential.</div>'
    +'<h2>Visits ('+vis.length+')</h2><table><tr><th>Date</th><th>Token</th><th>Name</th><th>Visit</th><th>Status</th><th>Fee</th></tr>'+(vis.map(p=>'<tr><td>'+fd(p.scanDate)+' '+ft(p.scannedAt)+'</td><td>'+esc(p.tokenNo)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.visitType)+'</td><td>'+esc(p.status)+'</td><td>Rs. '+(p.fee||0)+'</td></tr>').join('')||'<tr><td colspan="6">None</td></tr>')+'</table>'
    +'<h2>Prescriptions ('+rxs.length+')</h2>'+(rxs.map(x=>'<table style="margin-bottom:8px"><tr><th style="width:28%">'+esc(x.date||'')+'</th><th>'+esc(x.p.name)+(x.p.age?', '+esc(x.p.age):'')+(x.p.sex?' / '+esc(x.p.sex):'')+(x.p.phone?' · '+esc(x.p.phone):'')+'</th></tr><tr><td>Diagnosis</td><td><b>'+esc(x.dx)+'</b></td></tr>'+(x.cc?'<tr><td>Complaints</td><td>'+esc(x.cc)+'</td></tr>':'')+'<tr><td>Medicines</td><td>'+(x.m||[]).map(m=>esc(md(m))).join('<br>')+'</td></tr>'+(x.adv?'<tr><td>Advice</td><td>'+esc(x.adv)+'</td></tr>':'')+(x.review?'<tr><td>Review</td><td>'+esc(x.review)+'</td></tr>':'')+'</table>').join('')||'<p>None</p>')
@@ -1835,9 +1835,9 @@ function render(){
  const f=($('srch').value||'').toLowerCase().trim(),w=S.q.filter(p=>p.status==='Waiting'),v=w.filter(p=>!f||p.name.toLowerCase().includes(f)||p.tokenNo.toLowerCase().includes(f));
  $('wc').textContent=w.length+' '+T('Waiting');
  const DUP={};S.q.forEach(p=>{if(p.status!=='Cancelled'){const k=p.tokenNo+'|'+p.scanDate;DUP[k]=(DUP[k]||0)+1}});
-  $('ql').innerHTML=v.map((p,idx)=>`<div class="row c" style="margin:0.375rem 0"><div><b style="color:#0284c7">#${idx+1} • ${esc(p.tokenNo)}</b>${DUP[p.tokenNo+'|'+p.scanDate]>1?' <span class="chip" style="background:#fee2e2;color:#b91c1c">DUPLICATE</span>':''} <span class="m">${esc(p.visitType)} • ₹${esc(p.fee)}${p.lateShift?` • <b style="color:#b45309">Late +${esc(p.lateShift)}</b>`:''}</span><br><b>${p.name?esc(p.name):'<span class="m">(name not entered)</span>'}</b><br><span class="m">${T('Scanned')} ${fd(p.scanDate)}, ${ft(p.scannedAt)}</span></div><div>${p.rxId?'<span class="chip" style="background:#ede9fe;color:#6d28d9">Rx ✓</span>':''}<span class="qbs"><button class="ib qb e" aria-label="Call now" onclick="A.callId('${p.id}')">📢<small>Call</small></button><button class="ib qb norec" aria-label="Prescription" style="background:#ede9fe" onclick="A.rxFor('${p.id}')">📝<small>Rx</small></button><button class="ib qb s" aria-label="Reprint token slip" onclick="A.cardId('${p.id}')">🖨<small>Slip</small></button><button class="ib qb w" aria-label="Late, move back" onclick="A.late('${p.id}')">⏳<small>Late</small></button><button class="ib qb t qx" aria-label="Cancel token" onclick="A.delAsk('${p.id}')">✕<small>Cancel</small></button></span></div></div>`).join('')||'<p class="m" style="text-align:center">No patients waiting</p>';
- {const t=today(),L2=RXREC.filter(x=>x.date===t).sort((a,b)=>(A.rxDone(a)-A.rxDone(b))||((b.ts||0)-(a.ts||0))),up=L2.filter(x=>!A.rxDone(x)).length;$('trx').style.display=PAD&&L2.length&&ROLE!=='rec'?'':'none';$('trxc').textContent=up?up+' to print':L2.length+' printed';$('trxc').style.background=up?'#fee2e2':'';$('trxc').style.color=up?'#b91c1c':'';
-  $('trxl').innerHTML=L2.map(x=>`<div class="row c" style="margin:.3rem 0;${A.rxDone(x)?'opacity:.6':'border:2px solid #f59e0b'}"><div><b>${esc(x.p.name)}</b>${A.rxDone(x)?' <span class="chip">Printed ✓</span>':' <span class="chip" style="background:#fef3c7;color:#92400e">To print</span>'} <span class="m">${esc(x.p.token||'')} · ${esc(x.dx||'')}</span><br><span class="m">${ft(x.ts)} · ${(x.m||[]).length} medicine(s)</span></div><span style="display:flex;gap:.3rem"><button class="ib" title="Edit prescription" style="background:#ede9fe" onclick="A.rxEdit('${x.id}')">✏️</button><button class="ib s" title="Reprint" onclick="A.rxPrint('${x.id}')">🖨</button></span></div>`).join('')||'<p class="m" style="text-align:center">Today\'s prescriptions appear here to edit or reprint.</p>'}
+  $('ql').innerHTML=v.map((p,idx)=>`<div class="row c" style="margin:0.375rem 0"><div><b style="color:#0b5cad">#${idx+1} • ${esc(p.tokenNo)}</b>${DUP[p.tokenNo+'|'+p.scanDate]>1?' <span class="chip" style="background:#ffdad5;color:#ba1a1a">DUPLICATE</span>':''} <span class="m">${esc(p.visitType)} • ₹${esc(p.fee)}${p.lateShift?` • <b style="color:#9b4500">Late +${esc(p.lateShift)}</b>`:''}</span><br><b>${p.name?esc(p.name):'<span class="m">(name not entered)</span>'}</b><br><span class="m">${T('Scanned')} ${fd(p.scanDate)}, ${ft(p.scannedAt)}</span></div><div>${p.rxId?'<span class="chip" style="background:#ede9fe;color:#6d28d9">Rx ✓</span>':''}<span class="qbs"><button class="ib qb e" aria-label="Call now" onclick="A.callId('${p.id}')">📢<small>Call</small></button><button class="ib qb norec" aria-label="Prescription" style="background:#ede9fe" onclick="A.rxFor('${p.id}')">📝<small>Rx</small></button><button class="ib qb s" aria-label="Reprint token slip" onclick="A.cardId('${p.id}')">🖨<small>Slip</small></button><button class="ib qb w" aria-label="Late, move back" onclick="A.late('${p.id}')">⏳<small>Late</small></button><button class="ib qb t qx" aria-label="Cancel token" onclick="A.delAsk('${p.id}')">✕<small>Cancel</small></button></span></div></div>`).join('')||'<p class="m" style="text-align:center">No patients waiting</p>';
+ {const t=today(),L2=RXREC.filter(x=>x.date===t).sort((a,b)=>(A.rxDone(a)-A.rxDone(b))||((b.ts||0)-(a.ts||0))),up=L2.filter(x=>!A.rxDone(x)).length;$('trx').style.display=PAD&&L2.length&&ROLE!=='rec'?'':'none';$('trxc').textContent=up?up+' to print':L2.length+' printed';$('trxc').style.background=up?'#ffdad5':'';$('trxc').style.color=up?'#ba1a1a':'';
+  $('trxl').innerHTML=L2.map(x=>`<div class="row c" style="margin:.3rem 0;${A.rxDone(x)?'opacity:.6':'border:2px solid #d9822b'}"><div><b>${esc(x.p.name)}</b>${A.rxDone(x)?' <span class="chip">Printed ✓</span>':' <span class="chip" style="background:#ffe6d8;color:#7a3600">To print</span>'} <span class="m">${esc(x.p.token||'')} · ${esc(x.dx||'')}</span><br><span class="m">${ft(x.ts)} · ${(x.m||[]).length} medicine(s)</span></div><span style="display:flex;gap:.3rem"><button class="ib" title="Edit prescription" style="background:#ede9fe" onclick="A.rxEdit('${x.id}')">✏️</button><button class="ib s" title="Reprint" onclick="A.rxPrint('${x.id}')">🖨</button></span></div>`).join('')||'<p class="m" style="text-align:center">Today\'s prescriptions appear here to edit or reprint.</p>'}
  const a=S.q.find(p=>p.id===S.act);$('wrx').style.display=PAD&&a?'':'none';$('qrx').style.display=PAD&&a&&!a.rxId?'':'none';if(a)$('wrx').textContent=a.rxId?'📝 Open this patient\'s prescription':'📝 Write prescription for this patient';$('dtk').textContent=a?a.tokenNo:'#---';$('dnm').textContent=a?(a.name||'(name not entered)')+(a.age||a.sex?' · '+[a.age,a.sex].filter(Boolean).join(' / '):''):'Available';$('ap').checked=S.auto;
  const h=a&&a.name?[...S.arch,...S.q].filter(p=>p.status==='Completed'&&(p.name||'').toLowerCase()===a.name.toLowerCase()):[];$('dhi').textContent=h.length?`Returning patient, last seen ${fd(h[h.length-1].scanDate)}`:'';
  const c=S.q.filter(p=>p.status==='Completed'),tm=c.filter(p=>p.calledAtTimestamp&&p.completedAtTimestamp),av=tm.length?Math.round(tm.reduce((s,p)=>s+p.completedAtTimestamp-p.calledAtTimestamp,0)/tm.length/60000):0;
@@ -1859,7 +1859,7 @@ window.A=A;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   try{A.minimal(localStorage.getItem('scc_min')==='1')}catch(e){}bootData();try{A.dayRoll()}catch(e){}setInterval(()=>{try{A.dayRoll()}catch(e){}},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{A.dayRoll()}catch(e){}});window.SCC_BOOTED=true;dispatchEvent(new Event('scc-boot'));DISK.load();render();G.tick();A.lkLabel();if(!S.sec){A.setup().then(async j=>{if(j!=='joined'){await A.clinicWizard(true);A.users()}})}else if(!(await sessRestore()))setTimeout(()=>$('pin').focus(),300);
 })();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(rg=>{const tell=w=>{w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const d=document.createElement('div');d.style.cssText='position:fixed;left:.75rem;right:.75rem;bottom:5rem;z-index:70;background:#0f172a;color:#fff;border-radius:1rem;padding:.8rem 1rem;font-weight:700;text-align:center;box-shadow:0 10px 30px #0005;cursor:pointer';d.textContent='✨ New version ready. Tap here to update';d.onclick=()=>window.SafeRefresh?SafeRefresh.applyUpdate():location.reload();document.body.appendChild(d);setTimeout(()=>{try{window.SafeRefresh?SafeRefresh.applyUpdate():location.reload()}catch(e){}},4000)}})};if(rg.installing)tell(rg.installing);rg.addEventListener('updatefound',()=>tell(rg.installing));setInterval(()=>rg.update().catch(()=>{}),5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rg.update().catch(()=>{})})}).catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(rg=>{const tell=w=>{w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const d=document.createElement('div');d.style.cssText='position:fixed;left:.75rem;right:.75rem;bottom:5rem;z-index:70;background:#191c21;color:#fff;border-radius:1rem;padding:.8rem 1rem;font-weight:700;text-align:center;box-shadow:0 10px 30px #0005;cursor:pointer';d.textContent='✨ New version ready. Tap here to update';d.onclick=()=>window.SafeRefresh?SafeRefresh.applyUpdate():location.reload();document.body.appendChild(d);setTimeout(()=>{try{window.SafeRefresh?SafeRefresh.applyUpdate():location.reload()}catch(e){}},4000)}})};if(rg.installing)tell(rg.installing);rg.addEventListener('updatefound',()=>tell(rg.installing));setInterval(()=>rg.update().catch(()=>{}),5*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rg.update().catch(()=>{})})}).catch(()=>{});
 </script><script src="cloudsync.js"></script><script src="printview.js"></script><script src="rxpad.js"></script><script src="peddose.js"></script><script src="mailbackup.js" defer></script><script src="rxdock.js" defer></script><script src="saferefresh.js" defer></script><script src="kioskmode.js" defer></script><script src="fingerkiosk.js" defer></script><script src="learn.js" defer></script><script src="rxsafety.js" defer></script><script src="icd.js" defer></script><script src="rxcode.js" defer></script><script src="pics.js" defer></script><script src="place.js" defer></script><script>
 try{RxPad.init({prefix:'scc_rx',minimal:()=>document.documentElement.classList.contains('min'),formulary:()=>A.fml(),formOnly:()=>!!S.formOnly,finish:{show:rx=>ROLE!=='rec'&&!!S.q.find(p=>p.id===S.act&&p.tokenNo===rx.p.token),label:()=>'✅ Save, print & '+(S.q.some(p=>p.status==='Waiting')?'next patient':'complete'),run:()=>{A.done('Completed',true,false);if(S.q.some(p=>p.status==='Waiting'))A.next()}},storeNote:'Saved encrypted on this phone and synced (encrypted) to the other clinic phones.',canSettings:()=>ROLE==='adm',onSave:c=>A.rxSaved(c),qrEncode:rx=>A.qrEnc(rx).then(k=>window.RxCode&&localStorage.getItem('scc_rxlink')!=='off'?RxCode.link(rx,k,RxPad.cfg()):k),
  tplStore:{get:()=>S.rxSets||{},set:o=>{S.rxSets=o;S.rxMetaAt=Date.now();save();window.CloudSync&&CloudSync.metaPut()}},

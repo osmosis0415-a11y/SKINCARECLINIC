@@ -146,10 +146,10 @@ function code(dx){var out=[],seen={},miss=[];terms(dx).forEach(function(t){var L
 
 /* ---------- Rx pad hook ---------- */
 function css(){if(document.getElementById('icdCss'))return;var s=document.createElement('style');s.id='icdCss';
-  s.textContent='#icdBox{margin:4px 0 8px;font-size:12.5px;color:#334155;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}'+
-  '#icdBox .ic{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:6px;padding:2px 7px;font-weight:600}'+
-  '#icdBox .ic b{font-family:ui-monospace,Menlo,monospace}#icdBox .im{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:6px;padding:2px 4px 2px 7px}'+
-  '#icdBox select{font-size:12px;max-width:210px;padding:2px;margin-left:4px}#icdBox .ix{border:0;background:none;color:#64748b;cursor:pointer;font-size:12px;padding:0 2px}';document.head.appendChild(s)}
+  s.textContent='#icdBox{margin:4px 0 8px;font-size:12.5px;color:#2e3036;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}'+
+  '#icdBox .ic{background:#ecfbef;color:#065f46;border:1px solid #a8edbb;border-radius:6px;padding:2px 7px;font-weight:600}'+
+  '#icdBox .ic b{font-family:ui-monospace,Menlo,monospace}#icdBox .im{background:#fff6f0;border:1px solid #ffd2b8;color:#9a3412;border-radius:6px;padding:2px 4px 2px 7px}'+
+  '#icdBox select{font-size:12px;max-width:210px;padding:2px;margin-left:4px}#icdBox .ix{border:0;background:none;color:#4f5461;cursor:pointer;font-size:12px;padding:0 2px}';document.head.appendChild(s)}
 function opts(){return'<option value="">Choose code…</option><option value="-">No code (skip)</option>'+DB.slice().sort(function(a,b){return a.t.localeCompare(b.t)}).map(function(e){return'<option value="'+e.c+'">'+esc(e.t)+' · '+e.c+'</option>'}).join('')}
 function paint(root){var box=root.querySelector('#icdBox'),dxEl=root.querySelector('#rxDx');if(!box||!dxEl)return;
   var r=code(dxEl.value);if(!r.codes.length&&!r.miss.length){box.innerHTML='';box.style.display='none';return}box.style.display='';

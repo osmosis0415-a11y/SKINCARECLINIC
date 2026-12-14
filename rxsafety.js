@@ -145,10 +145,10 @@ function summary(rx,res){var st=[],ab=[];(rx.m||[]).forEach(function(m,i){var t=
 
 /* ---------- Rx pad hook ---------- */
 function css(){if(document.getElementById('rxsCss'))return;var s=document.createElement('style');s.id='rxsCss';
-  s.textContent='.rxs{border:1.5px solid #f59e0b!important;background:#fffbeb!important}.rxs.hi{border-color:#dc2626!important;background:#fef2f2!important}'+
+  s.textContent='.rxs{border:1.5px solid #d9822b!important;background:#fff6f0!important}.rxs.hi{border-color:#ba1a1a!important;background:#fff1ef!important}'+
   '.rxs h3{margin:0 0 6px;font-size:14.5px}.rxs ul{margin:0;padding-left:0;list-style:none}.rxs li{margin:4px 0;font-size:13.5px;line-height:1.35}'+
-  '.rxs small{color:#475569}.rxsT{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin:4px 6px 0 0;letter-spacing:.02em}'+
-  '.rxsT.st{background:#fee2e2;color:#991b1b}.rxsT.stm{background:#fef3c7;color:#92400e}.rxsT.ab{background:#dbeafe;color:#1e40af}';document.head.appendChild(s)}
+  '.rxs small{color:#424751}.rxsT{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin:4px 6px 0 0;letter-spacing:.02em}'+
+  '.rxsT.st{background:#ffdad5;color:#930009}.rxsT.stm{background:#ffe6d8;color:#7a3600}.rxsT.ab{background:#dbe7ff;color:#004485}';document.head.appendChild(s)}
 var ICON={3:'⛔',2:'⚠️',1:'ℹ️'};
 function paint(root,rx){
   var res=check(rx),card=root.querySelector('#rxsCard');

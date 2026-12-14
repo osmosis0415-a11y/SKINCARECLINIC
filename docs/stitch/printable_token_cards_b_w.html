@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printable Token Cards (B&amp;W) — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container text-light-shadow min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-6xl mx-auto p-gutter-xl flex flex-col gap-section">
+
+    <!-- Print Preview Header (Non-print UI chrome) -->
+    <header class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+          Printable Patient Token Cards (Black &amp; White Laser / 80 mm Thermal)
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          All 5 B&amp;W layouts with 18 mm QR, session strip, Telugu late-arrival rule, and A4 tear-off batch sheet.
+        </p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="min-h-[44px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+          <span>Print A4 batch</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 5 Token Card Layouts Showcase -->
+    <section aria-label="Five printable token card layouts" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-start">
+
+      <!-- 1. Classic Slip (8 per A4) -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">1. Classic slip (8 per A4)</h2>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">95 × 68 mm</span>
+        </div>
+
+        <div class="border-2 border-dashed border-light-shadow p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-gutter-md py-1 flex items-center justify-between">
+            <span class="font-headline text-label-md uppercase tracking-wider">MORNING · ఉదయం</span>
+            <span class="font-mono text-label-sm">15 Dec 2026</span>
+          </div>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <p class="font-headline text-title-md text-light-shadow leading-tight">SKIN CARE CLINIC</p>
+              <p class="font-body text-label-sm text-light-shadow">స్కిన్ కేర్ క్లినిక్ · Dr. D. Srinivas, MD</p>
+              <div class="flex items-baseline gap-gutter-sm mt-1">
+                <span class="font-display text-display-lg text-light-shadow tabular-nums leading-none">24</span>
+                <span class="px-gutter-sm py-0.5 border border-light-shadow font-label text-label-sm uppercase">1st VISIT</span>
+              </div>
+              <p class="font-body text-label-sm text-light-shadow mt-1">Appt: 10:30 AM · Wait ~18 min</p>
+              <p class="font-body text-label-sm text-light-shadow font-semibold">Fee valid for 10 days</p>
+            </div>
+            <div class="flex flex-col items-center shrink-0">
+              <span class="material-symbols-outlined text-[68px] text-light-shadow leading-none" aria-hidden="true">qr_code_2</span>
+              <span class="font-mono text-label-sm text-light-shadow">18 mm</span>
+            </div>
+          </div>
+
+          <div class="border-t border-light-shadow pt-1 flex flex-col gap-0.5">
+            <p class="font-body text-label-sm text-light-shadow">ఆలస్యమైతే తదుపరి బ్యాచ్‌లో పిలుస్తారు.</p>
+            <p class="font-body text-label-sm text-light-shadow">Ph: 98480 00112 · Subhash Nagar, Nizamabad</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Split Boarding Pass with Tear-off Stub (8 per A4) -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">2. Split boarding pass (8 per A4)</h2>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">Tear-off stub</span>
+        </div>
+
+        <div class="border-2 border-dashed border-light-shadow bg-light-surface-container-lowest grid grid-cols-12">
+          <!-- Main Ticket (8 cols) -->
+          <div class="col-span-8 p-gutter-md flex flex-col gap-gutter-xs border-r-2 border-dashed border-light-shadow">
+            <div class="bg-light-shadow text-light-surface-container-lowest px-gutter-sm py-0.5 flex items-center justify-between">
+              <span class="font-headline text-label-sm uppercase">MORNING</span>
+              <span class="font-mono text-label-sm">15 Dec 2026</span>
+            </div>
+            <p class="font-headline text-title-md text-light-shadow">Skin Care Clinic · స్కిన్ కేర్ క్లినిక్</p>
+            <p class="font-body text-label-sm text-light-shadow">Dr. D. Srinivas · 1st Visit · Fee valid 10 days</p>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-display text-display-lg text-light-shadow tabular-nums leading-none">24</span>
+              <div class="text-right font-body text-label-sm text-light-shadow">
+                <p>10:30 AM</p>
+                <p>Wait ~18 min</p>
+              </div>
+            </div>
+            <p class="font-body text-label-sm text-light-shadow border-t border-light-shadow pt-1 mt-1">
+              ఆలస్యమైతే తదుపరి బ్యాచ్‌లో పిలుస్తారు · Ph: 98480 00112
+            </p>
+          </div>
+
+          <!-- Tear-off Stub (4 cols) -->
+          <div class="col-span-4 p-gutter-sm flex flex-col items-center justify-between text-center">
+            <span class="font-label text-label-sm uppercase border-b border-light-shadow w-full pb-0.5">CLINIC STUB</span>
+            <span class="font-display text-headline-lg text-light-shadow tabular-nums">24</span>
+            <span class="material-symbols-outlined text-[52px] text-light-shadow leading-none" aria-hidden="true">qr_code_2</span>
+            <span class="font-mono text-label-sm text-light-shadow">1st Visit</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Bold Badge with Huge Number (8 per A4) -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">3. Bold badge (8 per A4)</h2>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">High visibility</span>
+        </div>
+
+        <div class="border-2 border-dashed border-light-shadow p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between border-b-2 border-light-shadow pb-1">
+            <div>
+              <p class="font-headline text-title-md text-light-shadow">SKIN CARE CLINIC · స్కిన్ కేర్ క్లినిక్</p>
+              <p class="font-body text-label-sm text-light-shadow">Dr. D. Srinivas, MD · 15 Dec 2026</p>
+            </div>
+            <span class="bg-light-shadow text-light-surface-container-lowest px-gutter-sm py-1 font-headline text-label-sm uppercase">AFTERNOON</span>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-display text-display-lg text-light-shadow tabular-nums leading-none">14</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="px-gutter-sm py-0.5 border border-light-shadow font-label text-label-sm w-fit">2nd VISIT</span>
+                <span class="font-body text-label-sm text-light-shadow">Fee valid 10 days</span>
+                <span class="font-body text-label-sm text-light-shadow">02:15 PM · ~12 min</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[64px] text-light-shadow leading-none" aria-hidden="true">qr_code_2</span>
+          </div>
+
+          <div class="border-t border-light-shadow pt-1 flex items-center justify-between font-body text-label-sm text-light-shadow">
+            <span>ఆలస్యమైతే తదుపరి బ్యాచ్‌లో పిలుస్తారు</span>
+            <span>98480 00112 · Nizamabad</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Economy Mini (20 per A4) & 5. 80mm Thermal Receipt -->
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- 4. Economy Mini -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">4. Economy mini (20 per A4)</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Number + QR + Session</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="border-2 border-dashed border-light-shadow p-gutter-sm bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm uppercase block w-fit">MORNING</span>
+                <span class="font-display text-headline-lg text-light-shadow tabular-nums leading-tight">24</span>
+              </div>
+              <span class="material-symbols-outlined text-[52px] text-light-shadow leading-none" aria-hidden="true">qr_code_2</span>
+            </div>
+
+            <div class="border-2 border-dashed border-light-shadow p-gutter-sm bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm">
+              <div>
+                <span class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm uppercase block w-fit">NIGHT</span>
+                <span class="font-display text-headline-lg text-light-shadow tabular-nums leading-tight">64</span>
+              </div>
+              <span class="material-symbols-outlined text-[52px] text-light-shadow leading-none" aria-hidden="true">qr_code_2</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 80mm Thermal Receipt -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface">5. 80 mm thermal receipt</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">80 mm roll</span>
+          </div>
+
+          <div class="max-w-[300px] mx-auto w-full border-2 border-dashed border-light-shadow p-gutter-md bg-light-surface-container-lowest flex flex-col items-center text-center gap-gutter-xs">
+            <p class="font-headline text-title-md text-light-shadow uppercase">SKIN CARE CLINIC</p>
+            <p class="font-body text-label-sm text-light-shadow">స్కిన్ కేర్ క్లినిక్ · Dr. D. Srinivas</p>
+            <div class="w-full bg-light-shadow text-light-surface-container-lowest py-1 font-headline text-label-md uppercase">
+              MORNING · 15 Dec 2026
+            </div>
+            <span class="font-display text-display-lg text-light-shadow tabular-nums leading-none my-1">24</span>
+            <span class="px-gutter-sm py-0.5 border border-light-shadow font-label text-label-sm">1st VISIT · Fee valid 10 days</span>
+            <p class="font-body text-label-sm text-light-shadow">Appt: 10:30 AM · Est. wait ~18 min</p>
+            <span class="material-symbols-outlined text-[68px] text-light-shadow leading-none my-1" aria-hidden="true">qr_code_2</span>
+            <p class="font-body text-label-sm text-light-shadow border-t border-light-shadow pt-1 w-full">
+              ఆలస్యమైతే తదుపరి బ్యాచ్‌లో పిలుస్తారు
+            </p>
+            <p class="font-body text-label-sm text-light-shadow">Ph: 98480 00112 · Subhash Nagar, Nizamabad</p>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- A4 Batch Sheet (8 per A4, tear-off in number order) -->
+    <section aria-label="A4 batch sheet in number order" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">A4 Batch Sheet (Tear-off in Number Order: Tokens 01–08)</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">2 × 4 grid on A4 laser paper with dashed tear lines</p>
+        </div>
+        <span class="font-mono text-mono-md text-light-on-surface">8 cards / sheet</span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 border-2 border-dashed border-light-shadow bg-light-surface-container-lowest">
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">01</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">02</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">03</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">04</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">05</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">06</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">07</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+        <div class="border border-dashed border-light-shadow p-gutter-sm flex flex-col gap-1">
+          <div class="bg-light-shadow text-light-surface-container-lowest px-1.5 py-0.5 font-label text-label-sm flex justify-between"><span>MORNING</span><span>15 Dec</span></div>
+          <div class="flex items-center justify-between"><span class="font-display text-headline-lg text-light-shadow tabular-nums">08</span><span class="material-symbols-outlined text-[40px] text-light-shadow">qr_code_2</span></div>
+          <p class="font-body text-label-sm text-light-shadow">Skin Care Clinic · 1st Visit</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+
+</body></html>

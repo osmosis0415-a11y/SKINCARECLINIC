@@ -1,0 +1,60 @@
+/* theme.css — "Clinical Calm" theme from the Google Stitch design (Dec 2026).
+   Loaded after each page's own styles. Fonts are local (vendor/fonts, SIL OFL), so the app stays
+   offline and inside its Content-Security-Policy. Colours were remapped in the files themselves;
+   this file sets fonts, shapes, focus and a few surfaces. Screen-by-screen layouts come later. */
+@font-face{font-family:"Lato";src:url("vendor/fonts/lato-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url("vendor/fonts/lato-latin-700-normal.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url("vendor/fonts/archivo-latin-600-normal.woff2") format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Archivo";src:url("vendor/fonts/archivo-latin-700-normal.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Noto Sans Telugu";src:url("vendor/fonts/noto-sans-telugu-telugu-400-normal.woff2") format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Telugu";src:url("vendor/fonts/noto-sans-telugu-telugu-700-normal.woff2") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+200C-200D,U+25CC}
+@font-face{font-family:"Spline Sans Mono";src:url("vendor/fonts/spline-sans-mono-latin-600-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+
+:root{--pri:#004485;--pri2:#0b5cad;--pric:#dbe7ff;--ok:#006d30;--err:#ba1a1a;--warn:#9b4500;--bg:#f9f9ff;--ink:#191c21;--ink2:#424751;--line:#c2c6d3;--line2:#e1e2e9;
+  --font:"Lato","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--head:"Archivo","Lato","Noto Sans Telugu",system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,Menlo,monospace}
+@media screen{
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+  button,input,select,textarea{font-family:inherit}
+  h1,h2,h3,.big,.swal2-title,.sw-pop h2{font-family:var(--head);letter-spacing:-.01em}
+  .big{font-weight:700}
+  /* header and bottom bar */
+  header{box-shadow:none!important;border-bottom:1px solid var(--line)!important}
+  header .lg{background:var(--pric)!important;color:var(--pri)!important;box-shadow:none!important;border-radius:12px!important}
+  nav#nav{border-top:1px solid var(--line)!important;box-shadow:0 -4px 16px rgba(25,28,33,.06)}
+  nav#nav button{border-radius:12px;color:var(--ink2)!important;font-weight:700!important}
+  nav#nav button.on{background:var(--pric)!important;color:var(--pri)!important}
+  /* cards, inputs, buttons */
+  .c{border-radius:16px!important;border-color:var(--line)!important;box-shadow:none!important}
+  input,select,textarea{border-radius:8px!important;border-color:var(--line)!important;background:#fff!important;color:var(--ink)}
+  input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--pri2)!important;outline-offset:2px}
+  .b,button.b{border-radius:12px;min-height:44px}
+  .chip{border-radius:9999px}
+  .m{color:var(--ink2);font-size:12px}
+  .ib{border-radius:12px!important}
+  .mi{border-radius:12px!important}
+  /* token numbers, codes, money: tabular */
+  .tkn,.mono,#icdBox .ic b,td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  /* dialogs */
+  .sw-pop,.swal2-popup{border-radius:16px!important;font-family:var(--font)}
+  .sw-ok,.swal2-confirm{background:var(--pri)!important;border-radius:12px!important}
+  .sw-no,.swal2-cancel{border-radius:12px!important}
+  /* quick actions: flat, one filled primary, others outline (Stitch reception) */
+  .qa{border-radius:12px!important;box-shadow:none!important;min-height:3.75rem!important}
+  .qa.b1{background:var(--pri)!important;color:#fff!important}
+  .qa.b2,.qa.b3{background:#fff!important;color:var(--pri)!important;border:1.5px solid var(--line)!important}
+  .qa.b2 small,.qa.b3 small{color:var(--ink2)!important;opacity:1!important}
+  /* now serving */
+  #dtk{color:var(--pri);font-family:var(--head)}
+  #cnb{background:var(--pri)!important;border-radius:12px!important}
+  #cnb.ok{background:var(--pri)!important}
+  .nsc{background:var(--ok)!important;border-radius:12px!important}
+  .nsx{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:12px!important}
+  /* Rx pad and modules */
+  .rxp{font-family:var(--font)}
+  .rxp .bar .lg,.rxp .lg{display:inline!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;color:inherit!important;border-radius:0!important;place-items:initial}
+  .rxp .cd{border-radius:16px!important;border-color:var(--line)!important}
+  .rxp input,.rxp select,.rxp textarea{border-radius:8px!important}
+  .rxp .bar button.p,#rxpPrint.p{background:var(--pri)!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

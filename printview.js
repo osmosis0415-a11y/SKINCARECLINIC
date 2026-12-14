@@ -6,12 +6,12 @@
 (function(){
 'use strict';
 var PAPER={A4:[210,297],A5:[148,210],'80mm':[80,200]},cur=null;
-var CSS='#pvOv{position:fixed;inset:0;z-index:10050;background:#475569;display:flex;flex-direction:column;font-family:system-ui,sans-serif}'+
- '#pvOv .pvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:#0f172a;color:#fff}#pvOv .pvbar b{flex:1;font-size:15px;min-width:120px}'+
- '#pvOv button{font:700 15px system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}#pvOv .pp{background:#16a34a;color:#fff;font-size:17px;padding:10px 20px}#pvOv .pc{background:#e2e8f0;color:#0f172a}'+
- '#pvOv .pz{background:#1e293b;color:#fff;border:1px solid #64748b}#pvOv .pz.on{background:#0284c7;border-color:#0284c7}'+
+var CSS='#pvOv{position:fixed;inset:0;z-index:10050;background:#424751;display:flex;flex-direction:column;font-family:system-ui,sans-serif}'+
+ '#pvOv .pvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:#191c21;color:#fff}#pvOv .pvbar b{flex:1;font-size:15px;min-width:120px}'+
+ '#pvOv button{font:700 15px system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}#pvOv .pp{background:#006d30;color:#fff;font-size:17px;padding:10px 20px}#pvOv .pc{background:#e1e2e9;color:#191c21}'+
+ '#pvOv .pz{background:#191c21;color:#fff;border:1px solid #4f5461}#pvOv .pz.on{background:#0b5cad;border-color:#0b5cad}'+
  '#pvOv .pvs{flex:1;overflow:auto;padding:14px 8px;-webkit-overflow-scrolling:touch}#pvOv .pvpage{background:#fff;margin:0 auto 14px;box-shadow:0 6px 22px #0007;box-sizing:border-box;overflow:hidden}'+
- '#pvOv details{color:#e2e8f0;font-size:13px;padding:6px 12px 10px;background:#0f172a}#pvOv summary{cursor:pointer;font-weight:700}#pvOv details p{margin:6px 0}'+
+ '#pvOv details{color:#e1e2e9;font-size:13px;padding:6px 12px 10px;background:#191c21}#pvOv summary{cursor:pointer;font-weight:700}#pvOv details p{margin:6px 0}'+
  '#pvHost{display:none}@media print{body>*:not(#pvHost){display:none!important}#pvHost{display:block!important}}';
 function css(){if(!document.getElementById('pvCss')){var s=document.createElement('style');s.id='pvCss';s.textContent=CSS;document.head.appendChild(s)}}
 function parse(html){var d=new DOMParser().parseFromString(html,'text/html'),st=[].map.call(d.querySelectorAll('style'),function(s){return s.textContent}).join('\n');

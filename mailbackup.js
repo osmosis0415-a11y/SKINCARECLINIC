@@ -115,7 +115,7 @@
     // settings card slot (Admin)
     var dsk = document.getElementById('dsk');
     if (dsk && !document.getElementById('mbk')) {
-      var d = document.createElement('div'); d.id = 'mbk'; d.style.cssText = 'margin-top:.75rem;padding-top:.6rem;border-top:1px solid #e2e8f0';
+      var d = document.createElement('div'); d.id = 'mbk'; d.style.cssText = 'margin-top:.75rem;padding-top:.6rem;border-top:1px solid #e1e2e9';
       dsk.parentNode.insertBefore(d, dsk.nextSibling);
     }
     // reception "back up" banner gets an email button too

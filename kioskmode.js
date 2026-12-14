@@ -37,9 +37,9 @@ css.textContent=
 '#kskCover{position:fixed;inset:0;z-index:2147483000;background:#0f172af2;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:1.5rem;cursor:pointer}'+
 '#kskCover.on{display:flex}#kskCover b{display:block;font-size:1.6rem;margin:.6rem 0 .3rem}#kskCover span{opacity:.8;font-size:.95rem}'+
 '#kskCover .ks{font-size:3.2rem}'+
-'#kskBadge{position:fixed;left:.4rem;bottom:calc(4.6rem + env(safe-area-inset-bottom));z-index:21;background:#0f172a;color:#fff;font-size:.65rem;font-weight:800;padding:.15rem .45rem;border-radius:999px;opacity:.55;pointer-events:none;display:none}'+
+'#kskBadge{position:fixed;left:.4rem;bottom:calc(4.6rem + env(safe-area-inset-bottom));z-index:21;background:#191c21;color:#fff;font-size:.65rem;font-weight:800;padding:.15rem .45rem;border-radius:999px;opacity:.55;pointer-events:none;display:none}'+
 'html.kiosk #kskBadge{display:block}'+
-'.ksk-g{text-align:left;font-size:.84rem;line-height:1.45}.ksk-g details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.75rem;padding:.55rem .75rem;margin:.45rem 0}'+
+'.ksk-g{text-align:left;font-size:.84rem;line-height:1.45}.ksk-g details{background:#f9f9ff;border:1px solid #e1e2e9;border-radius:.75rem;padding:.55rem .75rem;margin:.45rem 0}'+
 '.ksk-g summary{font-weight:800;cursor:pointer}.ksk-g ol{margin:.4rem 0 .2rem;padding-left:1.2rem}.ksk-g li{margin:.2rem 0}'+
 '.ksk-g .sw{display:flex;gap:.5rem;align-items:center;font-weight:700;margin:.35rem 0}.ksk-g .sw input{width:auto;min-height:0}'+
 '.ksk-g .st{padding:.5rem .7rem;border-radius:.7rem;font-weight:800;margin:.2rem 0 .5rem}';
@@ -206,7 +206,7 @@ var bip=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault
 async function setup(){
   if(!admin())return tst('Admin only','error');
   var on=isOn(),inst=standalone();
-  var st=on?'<div class="st" style="background:#dcfce7;color:#166534">🔒 Kiosk lock is ON on this device</div>':'<div class="st" style="background:#f1f5f9;color:#334155">Kiosk lock is OFF on this device</div>';
+  var st=on?'<div class="st" style="background:#d3f8dc;color:#00531f">🔒 Kiosk lock is ON on this device</div>':'<div class="st" style="background:#f2f3fb;color:#2e3036">Kiosk lock is OFF on this device</div>';
   var html='<div class="ksk-g">'+st+
   '<p style="margin:.2rem 0 .4rem">On this device, Doctor and Reception logins stay inside the app: full screen, no Back, no other websites, no browser menus. Leaving the app is written to the clinic log. Admin login is never restricted.</p>'+
   '<label class="sw"><input type="checkbox" id="kOn" '+(on?'checked':'')+'> Lock this device to the clinic app</label>'+

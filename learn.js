@@ -41,7 +41,7 @@ function usualRx(dx){var out=[],seen={},m=build();dxTerms(dx).forEach(function(d
 
 /* ---------- Rx pad hook ---------- */
 function css(){if(document.getElementById('lrnCss'))return;var s=document.createElement('style');s.id='lrnCss';
-  s.textContent='.lrn{border:1.5px dashed #0ea5e9!important;background:#f0f9ff!important}.lrn h3{margin:0 0 6px;font-size:14.5px}.lrn .chip{margin:3px 4px 3px 0}.lrn small{color:#475569}.lrnU{font-size:11px;color:#0369a1;font-weight:700;margin-left:4px}';document.head.appendChild(s)}
+  s.textContent='.lrn{border:1.5px dashed #0b5cad!important;background:#eef3ff!important}.lrn h3{margin:0 0 6px;font-size:14.5px}.lrn .chip{margin:3px 4px 3px 0}.lrn small{color:#424751}.lrnU{font-size:11px;color:#004485;font-weight:700;margin-left:4px}';document.head.appendChild(s)}
 function onDraw(root,rx,api){
   var old=root.querySelector('#lrnCard');if(old)old.remove();css();
   var M_=root.querySelector('#rxM'),cd=M_&&M_.closest('.cd');if(!cd)return;
@@ -51,7 +51,7 @@ function onDraw(root,rx,api){
       var L=usualRx(dx).filter(function(x){return !have[x.g]});if(!L.length){card.style.display='none';return}card.style.display='';
       card.innerHTML='<h3>🧠 Your usual Rx for '+esc(L[0].dx)+' <small>(from your last '+L[0].n+' prescriptions)</small></h3>'+
         L.map(function(x,i){return'<button class="chip" data-l="'+i+'">＋ '+esc(x.g)+' <small>'+x.pct+'%</small></button>'}).join('')+
-        (L.length>1?'<button class="chip" data-l="all" style="background:#0369a1;color:#fff">＋ Add all '+L.length+'</button>':'')+
+        (L.length>1?'<button class="chip" data-l="all" style="background:#004485;color:#fff">＋ Add all '+L.length+'</button>':'')+
         '<div><small>Built from this clinic\'s own past prescriptions. Check doses before printing.</small></div>';
       card.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){try{api.read()}catch(e){}var pick=b.dataset.l==='all'?L:[L[+b.dataset.l]];
         pick.forEach(function(x){var u=usualFor(x.g)||{};rx.m.push({f:u.f||'',g:x.g,s:u.s||'',d:u.d||'',t:u.t||'—',u:u.u||'',n:'',_t:'usual for '+x.dx})});api.draw()}})};

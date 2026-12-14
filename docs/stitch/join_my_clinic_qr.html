@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join My Clinic (QR) — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface px-page-margin py-gutter-lg gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center gap-gutter-sm">
+      <button type="button" aria-label="Back" class="w-[44px] h-[44px] rounded-md bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div>
+        <h1 class="font-headline text-headline-md text-light-on-surface">Join my clinic</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">నా క్లినిక్‌లో చేరండి</p>
+      </div>
+    </header>
+
+    <!-- QR Scanner Frame -->
+    <section aria-label="Scan Admin QR" class="rounded-lg bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg flex flex-col items-center gap-gutter-md">
+      <div class="w-52 h-52 rounded-lg border-2 border-dashed border-light-inverse-primary flex flex-col items-center justify-center gap-gutter-sm bg-black/25">
+        <span class="material-symbols-outlined text-[48px] text-light-inverse-primary" aria-hidden="true">qr_code_2</span>
+        <p class="font-body text-label-sm text-light-inverse-on-surface/90 text-center px-gutter-md">
+          Scan one-time QR from Admin phone
+        </p>
+      </div>
+      <p class="font-body text-label-sm text-light-inverse-on-surface/80 text-center">
+        అడ్మిన్ ఫోన్‌లోని క్యూఆర్ కోడ్ స్కాన్ చేయండి
+      </p>
+    </section>
+
+    <!-- State Switcher -->
+    <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Join states">
+      <button type="button" role="tab" aria-selected="true" data-join="joining" class="join-tab min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Joining</button>
+      <button type="button" role="tab" aria-selected="false" data-join="joined" class="join-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Joined</button>
+      <button type="button" role="tab" aria-selected="false" data-join="expired" class="join-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">QR expired</button>
+      <button type="button" role="tab" aria-selected="false" data-join="failed" class="join-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Could not join</button>
+    </div>
+
+    <!-- State 1: Joining Progress -->
+    <div id="join-joining" class="join-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center gap-gutter-md">
+      <span class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">sync</span>
+      </span>
+      <div>
+        <h2 class="font-headline text-title-lg text-light-on-surface">Joining the clinic…</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">క్లినిక్‌తో జతచేస్తున్నాము · Syncing encrypted clinic key</p>
+      </div>
+    </div>
+
+    <!-- State 2: Device Joined (Success) -->
+    <div id="join-joined" hidden class="join-panel bg-light-surface-container-lowest border-2 border-light-success rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="w-12 h-12 rounded-md bg-light-success-container text-light-on-success-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Device joined</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">పరికరం జతచేయబడింది · Skin Care Clinic</p>
+        </div>
+      </div>
+      <button type="button" class="min-h-[48px] w-full rounded-md bg-light-success text-light-on-success font-label text-label-lg">
+        Open Reception
+      </button>
+    </div>
+
+    <!-- State 3: QR Expired -->
+    <div id="join-expired" hidden class="join-panel bg-light-warning-container border border-light-warning/40 rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+      <span class="w-12 h-12 rounded-md bg-light-warning text-light-on-warning inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">timer_off</span>
+      </span>
+      <div>
+        <h2 class="font-headline text-title-lg text-light-on-warning-container">QR expired</h2>
+        <p class="font-body text-body-md text-light-on-warning-container">క్యూఆర్ గడువు ముగిసింది · Ask Admin to generate a fresh QR code.</p>
+      </div>
+    </div>
+
+    <!-- State 4: Could Not Join -->
+    <div id="join-failed" hidden class="join-panel bg-light-error-container border border-light-error/40 rounded-lg p-gutter-lg flex items-start gap-gutter-md">
+      <span class="w-12 h-12 rounded-md bg-light-error text-light-on-error inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">error</span>
+      </span>
+      <div>
+        <h2 class="font-headline text-title-lg text-light-on-error-container">Could not join</h2>
+        <p class="font-body text-body-md text-light-on-error-container">చేరడం సాధ్యం కాలేదు · Check internet connection and try again.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.join-tab');
+      var panels = document.querySelectorAll('.join-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-join');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'join-tab min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'join-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.id !== 'join-' + target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>
