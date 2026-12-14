@@ -19,7 +19,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 16p
 .err{text-align:center;padding:30px 10px}
 @media print{body{background:#fff}.c{box-shadow:none;padding:0}.np{display:none}.warn{border:1px solid #f59e0b}}
 </style></head><body><main class="w" id="app"><div class="c err">Opening your prescription…</div></main>
-<script src="rxcode.js"></script>
+<script src="rxcode.js"></script><script src="pics.js"></script>
 <script>
 (function(){
 var TE_D={'1-0-0':'ఉదయం 1','0-1-0':'మధ్యాహ్నం 1','0-0-1':'రాత్రి 1','1-0-1':'ఉదయం 1, రాత్రి 1','1-1-1':'రోజుకు 3 సార్లు','1-1-1-1':'రోజుకు 4 సార్లు','½-0-½':'ఉదయం ½, రాత్రి ½','0-0-½':'రాత్రి ½',
@@ -43,7 +43,7 @@ RxCode.read(location.href).then(function(r){
    '<div class="pt"><span><span class="lb">Name</span><br><b>'+esc(r.name||'—')+'</b></span><span><span class="lb">Age / Sex</span><br><b>'+esc(r.age||'—')+' / '+esc(r.sex||'—')+'</b></span><span><span class="lb">Date</span><br><b>'+dshow(r.date)+'</b></span></div>'+
    (r.dx?'<div class="dx"><span class="lb">Diagnosis</span><br>'+esc(r.dx)+(r.icd&&r.icd.length?' <span class="icd">(ICD-10: '+esc(r.icd.join(', '))+')</span>':'')+'</div>':'')+
    '<div class="lb" style="margin-top:12px">℞ Medicines</div><ol>'+(r.meds.length?r.meds.map(function(m){var te=[TE_D[m.d]||'',TE_T[m.t]||'',teDur(m.u)].filter(Boolean).join(' — ');
-      return'<li><b>'+esc(m.f?m.f+'. ':'')+esc(m.g)+(m.s?' '+esc(m.s):'')+'</b><div class="dl">'+[m.d,m.t,m.u?'for '+m.u:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(te?'<div class="te" lang="te">'+esc(te)+'</div>':'')+(m.n?'<div class="nt">'+esc(m.n)+'</div>':'')+'</li>'}).join(''):'<li>—</li>')+'</ol>'+
+      return'<li><b>'+esc(m.f?m.f+'. ':'')+esc(m.g)+(m.s?' '+esc(m.s):'')+'</b><div class="dl">'+[m.d,m.t,m.u?'for '+m.u:''].filter(Boolean).map(esc).join(' · ')+'</div>'+(window.DosePics?DosePics.html(m):'')+(te?'<div class="te" lang="te">'+esc(te)+'</div>':'')+(m.n?'<div class="nt">'+esc(m.n)+'</div>':'')+'</li>'}).join(''):'<li>—</li>')+'</ol>'+(window.DosePics&&r.meds.some(function(m){return/^(CREAM|OINT|GEL|LOTION)$/.test(m.f)})?DosePics.ftu():'')+
    (r.op?'<div><span class="lb">Opinion advised</span><br><b>'+esc(r.op)+' OPINION</b></div>':'')+
    (r.adv?'<div style="margin-top:8px"><span class="lb">Advice</span><div class="adv">'+esc(r.adv)+'</div></div>':'')+
    (rv?'<p style="margin-top:12px"><span class="lb">Review on</span><br><b style="font-size:1.1rem">'+dshow(rv)+'</b></p>':'')+'</div>'+
