@@ -205,3 +205,21 @@
   .rgseg button{min-height:52px;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:15px}
   .rgseg button.on{background:var(--pric);border-color:var(--pri);color:var(--pri)}
 }
+
+/* ===== Token cards: black & white (Stitch printable_token_cards_b_w). Screen preview AND print. ===== */
+.tk .tk-no,.tk .sp-no,.tk .bg-box b,.tk .mn-no,.tk .th-ban{font-family:"Archivo",Arial,sans-serif!important;color:#000!important;font-variant-numeric:tabular-nums}
+.tk .th-ban{color:#fff!important;background:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tk.v-acc-1,.tk.v-acc-2{border-top-color:#000!important}
+.tk-classic .tk-no{font-size:1.55rem!important;line-height:1!important}
+.tk-split .sp-no{font-size:1.9rem!important}
+.tk-badge .bg-box b{font-size:2.1rem!important}
+.tk-mini .mn-no{font-size:1.2rem!important}
+.tk .tk-v1,.tk .tk-v2{background:#fff!important;color:#000!important;border:1px solid #000!important}
+.tk .tk-ses{background:#000!important;color:#fff!important}
+.tk-split .sp-cln,.tk-mini .mn-cln{color:#000!important}
+.tk-split .sp-r{background:#fff!important}
+.tk-badge .bg-sub{background:#fff!important;border-bottom:1px solid #000!important}
+.tk-badge .bg-ft{background:#fff!important;border-top:1px solid #000!important}
+.tk-badge .bg-box{border-color:#000!important}
+.tk-classic .tk-mid,.tk-split .sp-cln,.tk-split .sp-te,.tk-split .sp-dt,.tk-mini .mn-ft{border-color:#000!important}
+.tk .tk-addr,.tk .sp-deg{color:#000!important}

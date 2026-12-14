@@ -1,7 +1,7 @@
 // Offline cache for Skin Care Clinic. Everything the app needs is stored on
 // the phone at install; later visits load from the cache and refresh it
 // quietly in the background when there is a connection.
-const C='clinic-v92';
+const C='clinic-v93';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',
  './vendor/icons.js','./vendor/dialogs.js','./vendor/qrcode.min.js','./vendor/html5-qrcode.min.js',
  './vendor/jspdf.umd.min.js','./vendor/PlusJakartaSans.woff2','./theme.css','./vendor/fonts/lato-latin-400-normal.woff2','./vendor/fonts/lato-latin-700-normal.woff2','./vendor/fonts/archivo-latin-600-normal.woff2','./vendor/fonts/archivo-latin-700-normal.woff2','./vendor/fonts/noto-sans-telugu-telugu-400-normal.woff2','./vendor/fonts/noto-sans-telugu-telugu-700-normal.woff2','./vendor/fonts/spline-sans-mono-latin-600-normal.woff2','./cloudsync.js','./status.html','./rxpad.js','./printview.js','./mailbackup.js','./privacy.html','./saferefresh.js','./rxdock.js','./peddose.js','./kioskmode.js','./fingerkiosk.js','./learn.js','./rxsafety.js','./icd.js','./rxcode.js','./rx.html','./pics.js','./place.js'];
