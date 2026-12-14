@@ -127,3 +127,28 @@
   .scnm{background:var(--pri2)!important;color:#fff!important;border-radius:12px!important;min-height:52px;font-weight:700}
   .scntip{margin:4px 4px 12px;font-size:13px}
 }
+
+/* ===== PIN lock (Stitch pin_lock_kiosk_cover) ===== */
+@media screen{
+  #lock{background:#f9f9ff!important;align-items:flex-start!important;overflow:auto;padding:24px 16px}
+  #lock .lkc{background:#fff!important;border:1px solid var(--line);border-radius:16px!important;width:100%!important;max-width:380px;padding:24px 20px!important;text-align:center;margin:auto}
+  .lki{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--pric);color:var(--pri);margin-bottom:10px}
+  #lock h3{font-family:var(--head);font-size:24px;margin:0;color:var(--ink)}
+  .lkte{margin:2px 0 0;color:var(--ink2);font-size:14px}
+  #lkd{margin:4px 0 14px!important;font-size:13px!important}
+  .lkdots{display:flex;justify-content:center;gap:14px;min-height:20px}
+  .lkdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);display:block}
+  .lkdots i.on{background:var(--pri);border-color:var(--pri)}
+  .lkin{position:absolute!important;opacity:0;width:1px!important;height:1px!important;pointer-events:none}
+  @media (pointer:fine){.lkin{position:static!important;opacity:1;width:100%!important;height:auto!important;pointer-events:auto;text-align:center;font-size:22px!important;letter-spacing:.4em;margin:10px 0 0!important}.lkdots{display:none}}
+  #lkm{min-height:22px;margin:10px 0!important;font-weight:700;font-size:14px;color:var(--err)}
+  #lkm:not(:empty){background:#ffdad5;border-radius:8px;padding:8px}
+  .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px}
+  .kp button{min-height:60px;border-radius:12px;background:#f2f3fb;border:1px solid var(--line2);color:var(--ink);font-family:var(--head);font-size:24px;font-weight:600;cursor:pointer}
+  .kp button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .kp button:active{background:var(--pric)}
+  .kp .kpc,.kp .kpb{background:#fff;border-color:var(--line);font-family:var(--font);font-size:15px;font-weight:700}
+  .kp .kpb{font-size:22px}
+  .lku{width:100%;min-height:56px;border-radius:12px;background:var(--pri)!important;color:#fff;font-size:17px;font-weight:700;border:0}
+  .lkf{width:100%;min-height:44px;margin-top:8px;background:none!important;border:0;color:var(--pri)!important;font-weight:700;font-size:14px}
+}
