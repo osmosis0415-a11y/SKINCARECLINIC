@@ -175,6 +175,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body {
       font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
     }
+    @keyframes dotPop {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-dot-pop { animation: dotPop 180ms cubic-bezier(0.2, 0, 0, 1); }
+    .animate-pin-shake { animation: pinShake 320ms ease-in-out; }
+    .animate-panel-fade { animation: panelFade 200ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-dot-pop, .animate-pin-shake, .animate-panel-fade { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -266,6 +286,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var tabs = document.querySelectorAll('.lock-tab');
       var pinPanel = document.getElementById('panel-pin');
       var kioskPanel = document.getElementById('panel-kiosk');
+      var dotWrap = document.querySelector('[aria-label="4-digit PIN"]');
+      var dots = dotWrap ? dotWrap.querySelectorAll('span') : [];
+      var entered = 2;
+
+      function renderDots(popIndex) {
+        dots.forEach(function (d, idx) {
+          var filled = idx < entered;
+          d.className = filled
+            ? 'w-4 h-4 rounded-full bg-light-primary inline-block' + (idx === popIndex ? ' animate-dot-pop' : '')
+            : 'w-4 h-4 rounded-full bg-light-surface-container-high border border-light-outline inline-block';
+        });
+      }
+
+      document.querySelectorAll('[aria-label="Numeric keypad"] button').forEach(function (btn) {
+        btn.classList.add('transition-transform', 'duration-state-change', 'active:scale-95');
+        btn.addEventListener('click', function () {
+          var txt = btn.textContent.trim();
+          if (txt === 'Clear') {
+            entered = 0;
+            renderDots(-1);
+          } else if (btn.getAttribute('aria-label') === 'Backspace') {
+            entered = Math.max(0, entered - 1);
+            renderDots(-1);
+          } else if (/^\d$/.test(txt) && entered < 4) {
+            entered += 1;
+            renderDots(entered - 1);
+          }
+        });
+      });
+
+      var unlockBtn = pinPanel.querySelector('.bg-light-primary');
+      if (unlockBtn && dotWrap) {
+        unlockBtn.classList.add('transition-transform', 'duration-state-change', 'active:scale-[0.98]');
+        unlockBtn.addEventListener('click', function () {
+          dotWrap.classList.remove('animate-pin-shake');
+          void dotWrap.offsetWidth;
+          dotWrap.classList.add('animate-pin-shake');
+        });
+      }
+
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
           var mode = tab.getAttribute('data-mode');
@@ -273,11 +333,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             var active = t === tab;
             t.setAttribute('aria-selected', active ? 'true' : 'false');
             t.className = active
-              ? 'lock-tab min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md'
-              : 'lock-tab min-h-[44px] rounded-sm text-light-on-surface font-label text-label-md';
+              ? 'lock-tab min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'lock-tab min-h-[44px] rounded-sm text-light-on-surface font-label text-label-md transition-colors duration-state-change';
           });
           pinPanel.hidden = mode !== 'pin';
           kioskPanel.hidden = mode !== 'kiosk';
+          var visiblePanel = mode === 'pin' ? pinPanel : kioskPanel;
+          visiblePanel.classList.remove('animate-panel-fade');
+          void visiblePanel.offsetWidth;
+          visiblePanel.classList.add('animate-panel-fade');
         });
       });
     })();

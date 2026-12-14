@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Token Status — Skin Care Clinic</title>
+  <title>Live Queue — Skin Care Clinic</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -157,7 +157,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Lato:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined {
@@ -175,212 +175,422 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body {
       font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
     }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    @keyframes gentleTurnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 109, 48, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(0, 109, 48, 0); }
+    }
+    @keyframes surfaceEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-live-dot { animation: livePulse 2s ease-in-out infinite; }
+    .animate-turn-pulse { animation: gentleTurnPulse 1.8s ease-in-out infinite; }
+    .animate-surface-enter { animation: surfaceEnter 220ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-live-dot, .animate-turn-pulse, .animate-surface-enter { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <!-- Public Header (No Login, No Patient Names) -->
-    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+    <!-- 1. Slim Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-sm min-w-0">
         <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dermatology</span>
         </span>
         <div class="min-w-0">
-          <h1 class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Skin Care Clinic</h1>
-          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">చర్మ వైద్యశాల · Nizamabad</p>
+          <h1 class="font-headline text-title-md text-light-on-surface leading-tight">Skin Care Clinic</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant">స్కిన్ కేర్ క్లినిక్ · Nizamabad</p>
         </div>
       </div>
 
-      <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">
-        <span class="w-2 h-2 rounded-full bg-light-success inline-block" aria-hidden="true"></span>
-        <span>Live</span>
+      <span id="conn-pill" class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">
+        <span id="conn-dot" class="w-2.5 h-2.5 rounded-full bg-light-success inline-block animate-live-dot" aria-hidden="true"></span>
+        <span id="conn-text">Live · ప్రత్యక్ష</span>
       </span>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-12">
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-8">
 
-      <!-- Session & Live Queue Card -->
-      <section aria-label="Live queue status" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wb_sunny</span>
-            <span>Morning Session · ఉదయం సెషన్</span>
-          </span>
-          <span id="last-updated" class="font-mono text-label-sm text-light-on-surface-variant">Updated 10:42 AM</span>
-        </div>
-
-        <!-- Now Serving -->
-        <div class="bg-light-surface-container-low rounded-md p-gutter-lg text-center border border-light-outline-variant/60">
-          <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wide">Now serving</p>
-          <p class="font-body text-label-sm text-light-on-surface-variant mt-0.5">ఇప్పుడు చూస్తున్న టోకెన్</p>
-          <p id="now-serving-num" class="font-mono text-[56px] leading-none font-bold text-light-primary mt-gutter-sm tabular-nums">24</p>
-        </div>
-
-        <!-- Your Token + People Before You -->
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <div class="bg-light-primary text-light-on-primary rounded-md p-gutter-md flex flex-col justify-between">
-            <div>
-              <p class="font-label text-label-sm opacity-95">Your token</p>
-              <p class="font-body text-label-sm opacity-90">మీ టోకెన్</p>
-            </div>
-            <p id="your-token-num" class="font-mono text-[36px] leading-tight font-bold mt-gutter-xs tabular-nums">31</p>
-          </div>
-
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between">
-            <div>
-              <p class="font-label text-label-sm text-light-on-surface-variant">Estimated wait</p>
-              <p class="font-body text-label-sm text-light-on-surface-variant">సుమారు సమయం</p>
-            </div>
-            <p id="est-wait" class="font-headline text-headline-md text-light-on-surface mt-gutter-xs tabular-nums">~18 min</p>
-          </div>
-        </div>
-
-        <!-- People Ahead Banner -->
-        <div class="bg-light-secondary-container/50 border border-light-secondary-container rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">groups</span>
-          <div>
-            <p id="ahead-text" class="font-label text-label-lg text-light-on-surface">6 people before you</p>
-            <p id="ahead-te" class="font-body text-label-sm text-light-on-surface-variant">మీ ముందు 6 మంది ఉన్నారు · దయచేసి వేచి ఉండండి</p>
-          </div>
-        </div>
-
-        <!-- Queue Progress -->
+      <!-- Offline Banner (Shown in Offline State) -->
+      <div id="offline-banner" hidden role="status" class="bg-light-warning-container border border-light-warning/40 rounded-md px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] text-light-on-warning-container shrink-0 mt-0.5" aria-hidden="true">wifi_off</span>
         <div>
-          <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant mb-1.5">
-            <span>Queue progress</span>
-            <span class="font-mono tabular-nums">24 / 31</span>
-          </div>
-          <div class="w-full h-2.5 bg-light-surface-container-high rounded-full overflow-hidden">
-            <div id="queue-progress-bar" class="h-full bg-light-primary rounded-full transition-all duration-300" style="width: 77%;"></div>
-          </div>
+          <p class="font-label text-label-md text-light-on-warning-container">No internet, showing last update from 10:42 AM</p>
+          <p class="font-body text-label-sm text-light-on-warning-container">ఇంటర్నెట్ లేదు, ఉదయం 10:42 అప్‌డేట్ చూపిస్తోంది</p>
         </div>
+      </div>
 
-        <!-- Check Another Token + Refresh -->
-        <div class="pt-gutter-xs flex flex-col gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <label for="token-input" class="sr-only">Enter your token number</label>
-            <input id="token-input" type="number" min="1" max="300" value="31" placeholder="Token #" class="w-28 min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-mono text-title-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-            <button id="btn-refresh" type="button" class="flex-1 min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
-              <span>Refresh status · తాజాకరించండి</span>
+      <!-- Empty / Error State Card (Not Started or Invalid Link) -->
+      <section id="empty-error-card" hidden aria-label="Queue notice" class="animate-surface-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md shadow-sm">
+        <span id="empty-error-icon-wrap" class="w-16 h-16 rounded-full bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+          <span id="empty-error-icon" class="material-symbols-outlined text-[34px]" aria-hidden="true">schedule</span>
+        </span>
+        <div>
+          <h2 id="empty-error-en" class="font-headline text-headline-md text-light-on-surface">Today&#39;s queue has not started yet</h2>
+          <p id="empty-error-te" class="font-body text-body-md text-light-on-surface-variant mt-1">ఈరోజు క్యూ ఇంకా ప్రారంభం కాలేదు</p>
+        </div>
+        <button id="btn-retry-queue" type="button" class="min-h-[48px] px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Check again · మళ్ళీ చూడండి</span>
+        </button>
+      </section>
+
+      <!-- Active Queue Content -->
+      <div id="active-queue-wrap" class="flex flex-col gap-gutter-md">
+
+        <!-- 2. Hero Card: Now going in -->
+        <section aria-label="Now going in" class="animate-surface-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg text-center shadow-sm flex flex-col items-center gap-gutter-sm">
+          <div class="w-full flex items-center justify-between gap-gutter-xs">
+            <div class="text-left">
+              <p class="font-label text-label-md text-light-on-surface">Now going in</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant">ఇప్పుడు లోపలికి</p>
+            </div>
+            <span id="hero-session-pill" class="px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              Morning · ఉదయం
+            </span>
+          </div>
+
+          <p id="now-serving-token" class="font-display text-[88px] leading-none font-bold text-light-primary tracking-tight my-gutter-xs tabular-nums">
+            M-24
+          </p>
+
+          <p id="updated-ago" class="font-body text-label-sm text-light-on-surface-variant inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">update</span>
+            <span>Updated 20 sec ago · 20 సె. క్రితం</span>
+          </p>
+        </section>
+
+        <!-- 3. Your Token Card -->
+        <section aria-label="Your token" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+
+          <!-- State A: Token Entered -->
+          <div id="token-entered-view" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-md text-light-on-surface-variant">Your token</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">మీ టోకెన్</p>
+              </div>
+              <p id="your-token-big" class="font-display text-[42px] leading-none font-bold text-light-primary tabular-nums">M-31</p>
+            </div>
+
+            <!-- Three Tiles -->
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <div class="bg-light-surface-container-low border border-light-outline-variant/70 rounded-md p-gutter-sm text-center">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Ahead of you</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">మీ ముందు</p>
+                <p id="tile-ahead" class="font-mono text-headline-md text-light-on-surface mt-1 tabular-nums">6</p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant/70 rounded-md p-gutter-sm text-center">
+                <p class="font-label text-label-sm text-light-on-surface-variant">About wait</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">సుమారు</p>
+                <p id="tile-wait" class="font-mono text-title-lg text-light-on-surface mt-1 tabular-nums">25 min</p>
+                <p id="tile-wait-te" class="font-body text-label-sm text-light-on-surface-variant">25 ని.</p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant/70 rounded-md p-gutter-sm text-center">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Waiting today</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">ఈరోజు వేచి</p>
+                <p id="tile-waiting" class="font-mono text-headline-md text-light-on-surface mt-1 tabular-nums">31</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- State B: Token Not Entered -->
+          <div id="token-input-view" hidden class="flex flex-col gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Enter your token · మీ టోకెన్ నంబర్</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant">Select session &amp; type the number on your slip</p>
+            </div>
+
+            <!-- Session Chips -->
+            <div class="grid grid-cols-2 gap-gutter-xs" role="radiogroup" aria-label="Select session">
+              <button type="button" data-prefix="M" class="session-chip min-h-[48px] px-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary font-label text-label-sm text-center">
+                Morning · ఉదయం
+              </button>
+              <button type="button" data-prefix="A" class="session-chip min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm text-center">
+                Afternoon · మధ్యాహ్నం
+              </button>
+              <button type="button" data-prefix="N" class="session-chip min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm text-center">
+                Night · రాత్రి
+              </button>
+              <button type="button" data-prefix="G" class="session-chip min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm text-center">
+                General · సాధారణ
+              </button>
+            </div>
+
+            <label for="manual-token-num" class="sr-only">Token number</label>
+            <input id="manual-token-num" type="number" inputmode="numeric" min="1" max="300" value="31" placeholder="e.g. 31" class="w-full min-h-[56px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md font-mono text-headline-lg text-center text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+
+            <button id="btn-show-status" type="button" class="w-full min-h-[52px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg inline-flex flex-col items-center justify-center py-1.5">
+              <span>Show my status</span>
+              <span class="font-body text-label-sm font-normal">నా స్థితి చూపించు</span>
             </button>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Clinic Timings & Address -->
-      <section aria-label="Clinic timings and location" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-        <div class="flex items-start gap-gutter-sm">
-          <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">schedule</span>
+        <!-- 4. Status Banner -->
+        <section id="status-banner" aria-label="Turn status" class="rounded-lg p-gutter-md border bg-light-secondary-container/70 border-light-primary/30 text-light-on-surface flex items-start gap-gutter-sm">
+          <span id="status-icon" class="material-symbols-outlined text-[28px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
           <div>
-            <p class="font-label text-label-md text-light-on-surface">Clinic Timings · క్లినిక్ వేళలు</p>
-            <p class="font-body text-body-md text-light-on-surface-variant">10:00 AM – 2:30 PM &amp; 5:00 PM – 8:30 PM</p>
-            <p class="font-body text-label-sm text-light-error mt-0.5">Sunday Holiday · ఆదివారం సెలవు</p>
+            <p id="status-en" class="font-title text-title-md text-light-on-surface">Please wait. We will call your number</p>
+            <p id="status-te" class="font-body text-label-md text-light-on-surface-variant mt-0.5">దయచేసి వేచి ఉండండి. మేము మీ నంబర్ పిలుస్తాము</p>
           </div>
-        </div>
-        <div class="border-t border-light-outline-variant/60 pt-gutter-sm flex items-start gap-gutter-sm">
-          <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">location_on</span>
-          <div>
-            <p class="font-label text-label-md text-light-on-surface">Dr. D. Srinivas, MD (Derm) Osm.</p>
-            <p class="font-body text-label-sm text-light-on-surface-variant">Municipal Complex No. 25, 26, Tilak Garden, Khaleelwadi, Nizamabad</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Privacy Notice (Expandable, English + Telugu) -->
-      <section aria-label="Privacy notice" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
-        <button id="btn-privacy-toggle" type="button" aria-expanded="false" aria-controls="privacy-content" class="w-full min-h-[48px] px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <span class="inline-flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified_user</span>
-            <span>
-              <span class="block font-label text-label-md text-light-on-surface">Privacy notice</span>
-              <span class="block font-body text-label-sm text-light-on-surface-variant">గోప్యతా నోటీసు</span>
+        <!-- 5. Big Alert Toggle Button -->
+        <section aria-label="Turn alert toggle" class="flex flex-col items-center gap-1.5">
+          <button id="btn-alert-toggle" type="button" aria-pressed="false" class="w-full min-h-[56px] px-gutter-md py-gutter-sm rounded-lg border-2 border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-sm hover:bg-light-secondary-container/30 transition-colors">
+            <span id="alert-icon" class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">notifications_active</span>
+            <span class="text-left leading-snug">
+              <span class="block">Alert me when my turn is near</span>
+              <span class="block font-body text-label-sm font-normal">నా వంతు దగ్గరైనప్పుడు తెలియజేయండి</span>
             </span>
-          </span>
-          <span id="privacy-chevron" class="material-symbols-outlined text-[20px] text-light-on-surface-variant transition-transform" aria-hidden="true">expand_more</span>
-        </button>
-        <div id="privacy-content" hidden class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-outline-variant/60 flex flex-col gap-gutter-xs">
-          <p class="font-body text-label-md text-light-on-surface">
-            No patient names, phone numbers, or medical details are shown on this public page. Only token numbers are displayed to protect your privacy.
-          </p>
+          </button>
           <p class="font-body text-label-sm text-light-on-surface-variant">
-            ఈ పబ్లిక్ పేజీలో రోగుల పేర్లు, ఫోన్ నంబర్లు లేదా వైద్య వివరాలు చూపబడవు. మీ గోప్యత కోసం కేవలం టోకెన్ నంబర్లు మాత్రమే కనిపిస్తాయి.
+            Keep this page open · ఈ పేజీని తెరిచి ఉంచండి
           </p>
+        </section>
+
+        <!-- 6. Small Session Summary -->
+        <section aria-label="Session summary" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Last token given · చివరి టోకెన్</p>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-0.5">
+            <span class="font-body text-label-md text-light-on-surface">Morning up to <strong class="font-mono">62</strong> · ఉదయం 62</span>
+            <span class="font-body text-label-md text-light-on-surface">Afternoon up to <strong class="font-mono">18</strong> · మధ్యాహ్నం 18</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 7. Footer -->
+      <footer class="pt-gutter-sm border-t border-light-outline-variant/70 text-center flex flex-col items-center gap-gutter-xs">
+        <p class="font-body text-label-sm text-light-on-surface-variant">
+          Only token numbers are shown. No names.
+        </p>
+        <p class="font-body text-label-sm text-light-on-surface-variant">
+          కేవలం టోకెన్ నంబర్లు మాత్రమే చూపబడతాయి. పేర్లు లేవు.
+        </p>
+        <div class="flex items-center justify-center gap-gutter-md mt-1">
+          <button id="btn-privacy-toggle" type="button" class="min-h-[48px] px-gutter-sm font-label text-label-md text-light-primary underline">
+            Privacy notice · గోప్యత
+          </button>
+          <button id="btn-change-token" type="button" class="min-h-[48px] px-gutter-sm font-label text-label-md text-light-primary underline">
+            Change token · మార్చండి
+          </button>
         </div>
-      </section>
+
+        <div id="privacy-box" hidden class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md mt-1">
+          <p class="font-body text-label-md text-light-on-surface">No patient names, phone numbers, or medical details are shown here.</p>
+          <p class="font-body text-label-sm text-light-on-surface-variant mt-1">ఇక్కడ రోగుల పేర్లు, ఫోన్ నంబర్లు లేదా వైద్య వివరాలు చూపబడవు.</p>
+        </div>
+
+        <!-- Demo State Previewer (for testing all states) -->
+        <div class="w-full mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50">
+          <p class="font-label text-label-sm text-light-on-surface-variant mb-1.5">Preview states · స్థితులు చూడండి</p>
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <button type="button" data-demo="wait" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Wait</button>
+            <button type="button" data-demo="near" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">Near (≤3)</button>
+            <button type="button" data-demo="turn" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">Your turn</button>
+            <button type="button" data-demo="passed" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">Passed</button>
+            <button type="button" data-demo="input" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">No token</button>
+            <button type="button" data-demo="empty" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">Not started</button>
+            <button type="button" data-demo="invalid" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">Invalid QR</button>
+            <button type="button" data-demo="offline" class="demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">Offline</button>
+          </div>
+        </div>
+      </footer>
 
     </main>
-
-    <!-- Toast -->
-    <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm rounded-md shadow-lg font-label text-label-md flex items-center gap-gutter-xs">
-      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
-      <span id="toast-msg">Status updated</span>
-    </div>
 
   </div>
 
   <script>
-    const servingEl = document.getElementById('now-serving-num');
-    const yourEl = document.getElementById('your-token-num');
-    const aheadTextEl = document.getElementById('ahead-text');
-    const aheadTeEl = document.getElementById('ahead-te');
-    const estWaitEl = document.getElementById('est-wait');
-    const progressEl = document.getElementById('queue-progress-bar');
-    const tokenInput = document.getElementById('token-input');
-    const btnRefresh = document.getElementById('btn-refresh');
-    const lastUpdatedEl = document.getElementById('last-updated');
-    const privacyToggle = document.getElementById('btn-privacy-toggle');
-    const privacyContent = document.getElementById('privacy-content');
-    const privacyChevron = document.getElementById('privacy-chevron');
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toast-msg');
+    (function () {
+      var activeWrap = document.getElementById('active-queue-wrap');
+      var emptyCard = document.getElementById('empty-error-card');
+      var offlineBanner = document.getElementById('offline-banner');
+      var enteredView = document.getElementById('token-entered-view');
+      var inputView = document.getElementById('token-input-view');
+      var connPill = document.getElementById('conn-pill');
+      var connDot = document.getElementById('conn-dot');
+      var connText = document.getElementById('conn-text');
+      var statusBanner = document.getElementById('status-banner');
+      var statusIcon = document.getElementById('status-icon');
+      var statusEn = document.getElementById('status-en');
+      var statusTe = document.getElementById('status-te');
+      var nowServingEl = document.getElementById('now-serving-token');
+      var yourTokenEl = document.getElementById('your-token-big');
+      var tileAhead = document.getElementById('tile-ahead');
+      var tileWait = document.getElementById('tile-wait');
+      var tileWaitTe = document.getElementById('tile-wait-te');
+      var alertBtn = document.getElementById('btn-alert-toggle');
+      var selectedPrefix = 'M';
 
-    let nowServing = 24;
-
-    function showToast(msg) {
-      toastMsg.textContent = msg;
-      toast.hidden = false;
-      clearTimeout(window._t);
-      window._t = setTimeout(() => { toast.hidden = true; }, 2200);
-    }
-
-    function updateView() {
-      const yours = Math.max(1, parseInt(tokenInput.value, 10) || 31);
-      yourEl.textContent = yours;
-      const diff = Math.max(0, yours - nowServing - 1);
-      if (yours <= nowServing) {
-        aheadTextEl.textContent = yours === nowServing ? 'It is your turn now!' : 'Token already called';
-        aheadTeEl.textContent = yours === nowServing ? 'ఇప్పుడు మీ వంతు! దయచేసి లోపలికి రండి' : 'మీ టోకెన్ పిలవబడింది';
-        estWaitEl.textContent = '0 min';
-        progressEl.style.width = '100%';
-      } else {
-        aheadTextEl.textContent = `${diff} ${diff === 1 ? 'person' : 'people'} before you`;
-        aheadTeEl.textContent = `మీ ముందు ${diff} మంది ఉన్నారు · దయచేసి వేచి ఉండండి`;
-        const mins = Math.max(3, diff * 3);
-        estWaitEl.textContent = `~${mins} min`;
-        const pct = Math.min(96, Math.max(8, Math.round((nowServing / yours) * 100)));
-        progressEl.style.width = `${pct}%`;
+      function setConnection(mode) {
+        connDot.classList.remove('animate-live-dot');
+        if (mode === 'live') {
+          connPill.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0';
+          connDot.className = 'w-2.5 h-2.5 rounded-full bg-light-success inline-block animate-live-dot';
+          connText.textContent = 'Live · ప్రత్యక్ష';
+        } else if (mode === 'reconnecting') {
+          connPill.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm shrink-0';
+          connDot.className = 'w-2.5 h-2.5 rounded-full bg-light-warning inline-block';
+          connText.textContent = 'Reconnecting…';
+        } else {
+          connPill.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0';
+          connDot.className = 'w-2.5 h-2.5 rounded-full bg-light-outline inline-block';
+          connText.textContent = 'Offline · ఆఫ్‌లైన్';
+        }
       }
-    }
 
-    btnRefresh.addEventListener('click', () => {
-      updateView();
-      const now = new Date();
-      lastUpdatedEl.textContent = 'Updated ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      showToast('Queue status refreshed');
-    });
+      function setBanner(type) {
+        statusBanner.classList.remove('animate-turn-pulse');
+        if (type === 'turn') {
+          statusBanner.className = 'animate-turn-pulse rounded-lg p-gutter-md border-2 border-light-success bg-light-success-container text-light-on-success-container flex items-start gap-gutter-sm';
+          statusIcon.className = 'material-symbols-outlined text-[28px] text-light-success shrink-0 mt-0.5';
+          statusIcon.textContent = 'check_circle';
+          statusEn.textContent = "It's your turn! Please go to the doctor's room";
+          statusTe.textContent = 'ఇప్పుడు మీ వంతు! దయచేసి డాక్టర్ గదిలోకి వెళ్ళండి';
+          statusEn.className = 'font-title text-title-md text-light-on-success-container';
+          statusTe.className = 'font-body text-label-md text-light-on-success-container mt-0.5';
+        } else if (type === 'near') {
+          statusBanner.className = 'rounded-lg p-gutter-md border-2 border-light-warning bg-light-warning-container text-light-on-warning-container flex items-start gap-gutter-sm';
+          statusIcon.className = 'material-symbols-outlined text-[28px] text-light-warning shrink-0 mt-0.5';
+          statusIcon.textContent = 'notifications_active';
+          statusEn.textContent = 'Your turn is near. Stay close to the cabin';
+          statusTe.textContent = 'మీ వంతు దగ్గరలో ఉంది. గది దగ్గరే ఉండండి';
+          statusEn.className = 'font-title text-title-md text-light-on-warning-container';
+          statusTe.className = 'font-body text-label-md text-light-on-warning-container mt-0.5';
+        } else if (type === 'passed') {
+          statusBanner.className = 'rounded-lg p-gutter-md border border-light-outline bg-light-surface-container text-light-on-surface flex items-start gap-gutter-sm';
+          statusIcon.className = 'material-symbols-outlined text-[28px] text-light-on-surface-variant shrink-0 mt-0.5';
+          statusIcon.textContent = 'info';
+          statusEn.textContent = 'Your number has passed. Please speak to reception';
+          statusTe.textContent = 'మీ నంబర్ దాటిపోయింది. దయచేసి రిసెప్షన్‌లో మాట్లాడండి';
+          statusEn.className = 'font-title text-title-md text-light-on-surface';
+          statusTe.className = 'font-body text-label-md text-light-on-surface-variant mt-0.5';
+        } else {
+          statusBanner.className = 'rounded-lg p-gutter-md border border-light-primary/30 bg-light-secondary-container/70 text-light-on-surface flex items-start gap-gutter-sm';
+          statusIcon.className = 'material-symbols-outlined text-[28px] text-light-primary shrink-0 mt-0.5';
+          statusIcon.textContent = 'hourglass_top';
+          statusEn.textContent = 'Please wait. We will call your number';
+          statusTe.textContent = 'దయచేసి వేచి ఉండండి. మేము మీ నంబర్ పిలుస్తాము';
+          statusEn.className = 'font-title text-title-md text-light-on-surface';
+          statusTe.className = 'font-body text-label-md text-light-on-surface-variant mt-0.5';
+        }
+      }
 
-    tokenInput.addEventListener('change', updateView);
+      function applyState(state) {
+        offlineBanner.hidden = state !== 'offline';
+        emptyCard.hidden = !(state === 'empty' || state === 'invalid');
+        activeWrap.hidden = state === 'empty' || state === 'invalid';
+        setConnection(state === 'offline' ? 'offline' : 'live');
 
-    privacyToggle.addEventListener('click', () => {
-      const expanded = privacyToggle.getAttribute('aria-expanded') === 'true';
-      privacyToggle.setAttribute('aria-expanded', String(!expanded));
-      privacyContent.hidden = expanded;
-      privacyChevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
+        if (state === 'empty') {
+          document.getElementById('empty-error-icon').textContent = 'schedule';
+          document.getElementById('empty-error-en').textContent = "Today's queue has not started yet";
+          document.getElementById('empty-error-te').textContent = 'ఈరోజు క్యూ ఇంకా ప్రారంభం కాలేదు';
+          return;
+        }
+        if (state === 'invalid') {
+          document.getElementById('empty-error-icon').textContent = 'qr_code_2';
+          document.getElementById('empty-error-en').textContent = 'Invalid link, please scan the QR at the clinic';
+          document.getElementById('empty-error-te').textContent = 'చెల్లని లింక్, దయచేసి క్లినిక్‌లో QR స్కాన్ చేయండి';
+          return;
+        }
+
+        enteredView.hidden = state === 'input';
+        inputView.hidden = state !== 'input';
+
+        if (state === 'turn') {
+          nowServingEl.textContent = 'M-31';
+          yourTokenEl.textContent = 'M-31';
+          tileAhead.textContent = '0';
+          tileWait.textContent = 'Now';
+          tileWaitTe.textContent = 'ఇప్పుడే';
+          setBanner('turn');
+        } else if (state === 'near') {
+          nowServingEl.textContent = 'M-28';
+          yourTokenEl.textContent = 'M-31';
+          tileAhead.textContent = '2';
+          tileWait.textContent = '8 min';
+          tileWaitTe.textContent = '8 ని.';
+          setBanner('near');
+        } else if (state === 'passed') {
+          nowServingEl.textContent = 'M-35';
+          yourTokenEl.textContent = 'M-31';
+          tileAhead.textContent = '0';
+          tileWait.textContent = 'Passed';
+          tileWaitTe.textContent = 'దాటింది';
+          setBanner('passed');
+        } else {
+          nowServingEl.textContent = 'M-24';
+          yourTokenEl.textContent = 'M-31';
+          tileAhead.textContent = '6';
+          tileWait.textContent = '25 min';
+          tileWaitTe.textContent = '25 ని.';
+          setBanner('wait');
+        }
+      }
+
+      document.querySelectorAll('.demo-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.demo-btn').forEach(function (b) {
+            b.className = 'demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm';
+          });
+          btn.className = 'demo-btn min-h-[36px] px-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm';
+          applyState(btn.dataset.demo);
+        });
+      });
+
+      document.querySelectorAll('.session-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedPrefix = chip.dataset.prefix;
+          document.querySelectorAll('.session-chip').forEach(function (c) {
+            c.className = 'session-chip min-h-[48px] px-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm text-center';
+          });
+          chip.className = 'session-chip min-h-[48px] px-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-primary font-label text-label-sm text-center';
+        });
+      });
+
+      document.getElementById('btn-show-status').addEventListener('click', function () {
+        var num = parseInt(document.getElementById('manual-token-num').value, 10) || 31;
+        yourTokenEl.textContent = selectedPrefix + '-' + num;
+        enteredView.hidden = false;
+        inputView.hidden = true;
+      });
+
+      document.getElementById('btn-change-token').addEventListener('click', function () {
+        applyState('input');
+      });
+
+      document.getElementById('btn-privacy-toggle').addEventListener('click', function () {
+        var box = document.getElementById('privacy-box');
+        box.hidden = !box.hidden;
+      });
+
+      document.getElementById('btn-retry-queue').addEventListener('click', function () {
+        applyState('wait');
+      });
+
+      alertBtn.addEventListener('click', function () {
+        var pressed = alertBtn.getAttribute('aria-pressed') === 'true';
+        alertBtn.setAttribute('aria-pressed', String(!pressed));
+        if (!pressed) {
+          alertBtn.className = 'w-full min-h-[56px] px-gutter-md py-gutter-sm rounded-lg border-2 border-light-primary bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-sm transition-colors';
+        } else {
+          alertBtn.className = 'w-full min-h-[56px] px-gutter-md py-gutter-sm rounded-lg border-2 border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-sm hover:bg-light-secondary-container/30 transition-colors';
+        }
+      });
+    })();
   </script>
 
 

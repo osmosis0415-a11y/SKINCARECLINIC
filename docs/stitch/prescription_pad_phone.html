@@ -175,6 +175,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body {
       font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
     }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes chipPop {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .animate-card-enter { animation: cardEnter 200ms cubic-bezier(0.2, 0, 0, 1); }
+    .animate-chip-pop { animation: chipPop 180ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-card-enter, .animate-chip-pop { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -440,6 +454,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
 
   </div>
+
+  <script>
+    (function () {
+      var setBtns = document.querySelectorAll('[aria-label="Saved prescription sets"] button');
+      setBtns.forEach(function (btn) {
+        btn.classList.add('transition-all', 'duration-state-change', 'active:scale-95');
+        btn.addEventListener('click', function () {
+          setBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-all duration-state-change active:scale-95';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'animate-chip-pop min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-all duration-state-change active:scale-95';
+        });
+      });
+
+      document.querySelectorAll('[aria-label="Advice and review"] button').forEach(function (btn) {
+        btn.classList.add('transition-all', 'duration-state-change', 'active:scale-95');
+        btn.addEventListener('click', function () {
+          var active = btn.classList.toggle('bg-light-secondary-container');
+          btn.classList.toggle('text-light-primary', active);
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-surface-container-lowest', !active);
+          btn.classList.remove('animate-chip-pop');
+          void btn.offsetWidth;
+          btn.classList.add('animate-chip-pop');
+        });
+      });
+
+      document.querySelectorAll('footer button').forEach(function (btn) {
+        btn.classList.add('transition-transform', 'duration-state-change', 'active:scale-[0.97]');
+      });
+    })();
+  </script>
 
 
 

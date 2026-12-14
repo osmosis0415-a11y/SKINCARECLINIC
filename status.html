@@ -3,32 +3,73 @@
 <title>Token Status · Skin Care Clinic</title><meta name="theme-color" content="#0b5cad"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin"><meta name="description" content="Live token queue status for patients.">
 <link rel="icon" href="icon-192.png">
 <style>
-
-*{box-sizing:border-box}body{margin:0;font-family:Lato,system-ui,"Noto Sans Telugu",sans-serif;background:#eef3ff;color:#191c21}
-.w{max-width:440px;margin:0 auto;padding:18px}
-h1{font-size:1.25rem;margin:.2rem 0 0;text-align:center}.sub{text-align:center;color:#4f5461;font-size:.85rem;margin-bottom:14px}
-.c{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 18px rgba(2,132,199,.10);margin-bottom:14px;text-align:center}
-.lb{font-size:.8rem;color:#4f5461;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.big{font-size:3rem;font-weight:900;color:#004485;line-height:1.1}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.g div{background:#eef3ff;border-radius:14px;padding:10px}.g b{display:block;font-size:1.6rem}
-.msg{font-size:1.1rem;font-weight:800;margin-top:12px}.te{display:block;font-size:.95rem;font-weight:600;color:#2e3036;margin-top:2px}
-.go{background:#006d30;color:#fff}.go .lb,.go .te,.go .big{color:#fff}
-input{width:100%;font:inherit;font-size:1.6rem;text-align:center;text-transform:uppercase;padding:12px;border:2px solid #c0d6ff;border-radius:14px;margin:10px 0}
-button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 16px;background:#0b5cad;color:#fff;width:100%;font-size:1rem;cursor:pointer}
-button.al{background:#d9822b;color:#1f1300;margin-top:4px}button.al.on{background:#006d30;color:#fff}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#727783;margin-right:6px}.dot.on{background:#006d30}
-.bd{background:linear-gradient(150deg,#003061,#004485);color:#fff;padding:18px 16px 16px}.bd .lb{color:#c0d6ff}.bd .te{color:#dbe7ff}
-.now{font-size:4.2rem;font-weight:900;line-height:1;margin:8px 0 4px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.sn{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:99px;color:#191c21}
-.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4ade80;margin-right:6px;box-shadow:0 0 0 0 #4ade80aa;animation:pl 1.6s infinite}@keyframes pl{70%{box-shadow:0 0 0 10px #4ade8000}100%{box-shadow:0 0 0 0 #4ade8000}}
-.flash{animation:fl 1.2s 2}@keyframes fl{50%{transform:scale(1.08);color:#fde047}}
-.ses{display:flex;gap:8px;margin-top:12px}.ses div{flex:1;background:#ffffff1f;border-radius:12px;padding:8px 4px}.ses b{display:block;font-size:1.35rem}.ses small{font-size:.72rem;font-weight:700;color:#dbe7ff}
-.upd{font-size:.72rem;color:#c0d6ff;margin-top:10px}
-.foot{text-align:center;color:#727783;font-size:.75rem;margin-top:10px}a{color:#0b5cad}
-</style><link rel="stylesheet" href="theme.css"></head><body><div class="w">
-<h1 id="cn">Skin Care Clinic</h1><div class="sub"><span class="dot" id="dot"></span><span id="live">Connecting… / కనెక్ట్ అవుతోంది…</span></div>
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,"Noto Sans Telugu",system-ui,sans-serif;background:#f9f9ff;color:#191c21;font-size:16px}
+.te{display:block;font-size:.86em;font-weight:600;color:#424751;margin-top:1px}
+.hd{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #c2c6d3;padding:10px 16px}
+.hdi{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.lgo{width:40px;height:40px;border-radius:12px;background:#dbe7ff;color:#004485;display:grid;place-items:center;flex:none}
+.hdt{flex:1;min-width:0}.hdt b{display:block;font-family:Archivo,Lato,sans-serif;font-size:17px;line-height:1.2}.hdt small{color:#424751;font-size:12px}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:9999px;background:#e1e2e9;color:#424751;white-space:nowrap;border:0;cursor:default}
+.lv.on{background:#d3f8dc;color:#00531f}.lv.off{background:#ffdad5;color:#930009}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.lv.on .dot{animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.35}}
+.w{max-width:480px;margin:0 auto;padding:14px 16px 24px}
+.sunb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid #c2c6d3;background:#fff;color:#191c21;font:inherit;font-size:14px;font-weight:700;min-height:48px;cursor:pointer}
+.c{background:#fff;border:1px solid #c2c6d3;border-radius:16px;padding:16px;margin-bottom:12px}
+.lb{font-size:14px;font-weight:700;color:#191c21}.lb .te{font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sn{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:9999px;background:#dbe7ff;color:#004485;white-space:nowrap}
+.sn.M{background:#dbe7ff;color:#004485}.sn.A{background:#ffdbca;color:#5c2800}.sn.N{background:#e9ddff;color:#3d1a78}
+.now{font-family:Archivo,Lato,sans-serif;font-weight:700;font-size:96px;line-height:1;text-align:center;color:#004485;margin:14px 0 10px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.now.small{font-size:72px}
+.flash{animation:fl 1.2s 2}@keyframes fl{50%{transform:scale(1.06)}}
+.upd{text-align:center;font-size:13px;color:#424751;font-weight:600}
+.mine{font-family:Archivo,Lato,sans-serif;font-weight:700;font-size:40px;color:#004485;line-height:1;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tiles div{background:#f2f3fb;border:1px solid #e1e2e9;border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:700;color:#424751}
+.tiles b{display:block;white-space:nowrap;font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:clamp(18px,5.6vw,24px);color:#191c21;margin-top:6px}
+.st{display:flex;gap:12px;align-items:center;border-radius:16px;padding:16px;margin-bottom:12px;font-weight:700;font-size:17px;line-height:1.3}
+.st .ic{font-size:28px;flex:none}.st .te{color:inherit;opacity:.92}
+.st.wait{background:#dbe7ff;color:#003061;border:1px solid #a8c8ff}
+.st.near{background:#ffdbca;color:#331200;border:1px solid #f5b183}
+.st.go{background:#006d30;color:#fff;animation:gp 1.8s infinite}@keyframes gp{50%{box-shadow:0 0 0 8px rgba(0,109,48,.18)}}
+.st.past{background:#e1e2e9;color:#2e3036;border:1px solid #c2c6d3}
+.st.done{background:#d3f8dc;color:#00210a;border:1px solid #a8edbb}
+.al{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:14px;border:2px solid #004485;background:#fff;color:#004485;font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:8px 12px;text-align:left}
+.al.on{background:#004485;color:#fff}.al .te{color:inherit}
+.keep{text-align:center;font-size:13px;font-weight:600;color:#424751;margin:6px 0 12px}
+.ls p{margin:8px 0 0;font-weight:700}.ls p span{font-weight:600;color:#424751}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 14px;border-radius:9999px;border:1px solid #c2c6d3;background:#fff;color:#191c21;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{background:#004485;color:#fff;border-color:#004485}
+input{width:100%;font:inherit;font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:30px;text-align:center;text-transform:uppercase;padding:12px;border:2px solid #c2c6d3;border-radius:12px;margin:0 0 12px;background:#fff;color:#191c21}
+input:focus{outline:3px solid #0b5cad;outline-offset:2px}
+.btn{width:100%;min-height:56px;border:0;border-radius:14px;background:#004485;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.msg{font-weight:700;font-size:17px;text-align:center;line-height:1.35}
+.foot{text-align:center;color:#424751;font-size:13px;margin-top:14px;padding-top:14px;border-top:1px solid #c2c6d3}
+.lnk{display:flex;justify-content:center;gap:24px;margin-top:12px;flex-wrap:wrap}
+a{color:#004485;font-weight:700}
+/* sunlight high-visibility */
+html.sun body{background:#fff;color:#000}
+html.sun .c,html.sun .sunb{border:2px solid #000!important}
+html.sun .now{color:#000}
+html.sun .mine{color:#004485}
+html.sun .tiles div{background:#fff;border:2px solid #000;color:#000}
+html.sun .sn{background:#004485;color:#fff}
+html.sun .st.wait{background:#004485;color:#fff;border:0}
+html.sun .st.near{background:#9b4500;color:#fff;border:0}
+html.sun .st.past{background:#2e3036;color:#fff;border:0}
+html.sun .al{background:#004485;color:#fff}
+html.sun .te{color:inherit}
+html.sun .hd{border-bottom:2px solid #000}
+html.sun .sunb{background:#191c21;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><link rel="stylesheet" href="theme.css"></head><body><header class="hd"><div class="hdi"><div class="lgo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="hdt"><b id="cn">Skin Care Clinic</b><small>Live token status · టోకెన్ స్థితి</small></div><span class="lv" id="lv"><span class="dot"></span><span id="live">Connecting…</span></span></div></header>
+<div class="w">
+<button class="sunb" id="sun" type="button" aria-pressed="false"><span>☀ Sunlight mode</span><span lang="te">ఎండలో స్పష్టంగా</span></button>
 <div id="app"></div>
-<div class="foot">Only token numbers are shown here. No names. · ఇక్కడ పేర్లు చూపబడవు.<br><a href="privacy.html">Privacy notice · గోప్యతా నోటీసు</a></div>
+<div class="foot">Only token numbers are shown. No names.<span class="te">కేవలం టోకెన్ నంబర్లు మాత్రమే చూపబడతాయి. పేర్లు లేవు.</span><div class="lnk"><a href="privacy.html">Privacy notice · గోప్యత</a><a href="#" id="chg2" style="display:none">Change token · మార్చండి</a></div></div>
 </div>
 <script>
 'use strict';
@@ -45,51 +86,58 @@ function beep(n){try{const A=new (window.AudioContext||window.webkitAudioContext
 const L=(en,te)=>`${en}<span class="te">${te}</span>`;
 function nt(x){return typeof x==='number'?'OPD-'+String(x).padStart(3,'0'):x}
 function fix(d){if(!d)return d;['waiting','done','noshow'].forEach(k=>{if(Array.isArray(d[k]))d[k]=d[k].map(nt)});if(d.serving!=null)d.serving=nt(d.serving);return d}
+function hm(t){const d=new Date(t);let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap}
+function showTok(t){return /^[A-Z]-\d+$/.test(t)?t[0]+'-'+(+t.slice(2)):String(t).replace(/^OPD-0*/,'')}
+let pick='';
 function draw(){D=fix(D);
-  $('dot').className='dot'+(live?' on':'');
-  $('live').textContent=live?'Live · లైవ్':(D?'Reconnecting… / మళ్ళీ కనెక్ట్ అవుతోంది…':'Connecting… / కనెక్ట్ అవుతోంది…');
+  const lv=$('lv');lv.className='lv'+(live?' on':(D&&!navigator.onLine?' off':''));
+  $('live').textContent=live?'Live · ప్రత్యక్ష':(!navigator.onLine?'Offline · ఆఫ్‌లైన్':(D?'Reconnecting…':'Connecting…'));
   if(D&&D.clinic)$('cn').textContent=D.clinic;
-  if(!CID){$('app').innerHTML='<div class="c"><div class="msg">'+L('Invalid link. Please scan the QR at the clinic.','చెల్లని లింక్. క్లినిక్‌లోని QR స్కాన్ చేయండి.')+'</div></div>';return}
-  const isToday=D&&D.day===today();
+  $('chg2').style.display=tok?'':'none';
+  if(!CID){$('app').innerHTML='<div class="st past"><span class="ic">⚠️</span><div>'+L('Invalid link. Please scan the QR at the clinic.','చెల్లని లింక్. క్లినిక్‌లోని QR స్కాన్ చేయండి.')+'</div></div>';return}
+  const isToday=D&&D.day===today(),ses=(D&&D.ses)||[];
   let h='';
+  if(D&&!live&&D.updatedAt)h+=`<div class="st past"><span class="ic">📶</span><div>${L('No live connection. Showing the last update from '+hm(D.updatedAt)+'.','ఇంటర్నెట్ లేదు. '+hm(D.updatedAt)+' నాటి సమాచారం.')}</div></div>`;
   if(D&&isToday){
-    const TINT={M:'#ffffff',A:'#fef08a',N:'#f9a8d4'},ses=D.ses||[],sv=D.serving||'',sk=(String(sv).match(/^([A-Z])-/)||[])[1],sname=sk?((ses.find(x=>x.k===sk)||{}).n||''):'';
-    const shown=sv?(sk?sk+'-'+(+String(sv).slice(2)):String(sv).replace(/^OPD-0*/,'')):'—';
+    const sv=D.serving||'',sk=(String(sv).match(/^([A-Z])-/)||[])[1],sname=sk?((ses.find(x=>x.k===sk)||{}).n||''):'';
+    const shown=sv?showTok(sv):'—';
     const fresh=shown!==lastShown;lastShown=shown;
     const ago=D.updatedAt?Math.max(0,Math.round((Date.now()-D.updatedAt)/1000)):null;
-    h+=`<div class="c bd"><div class="lb">${live?'<span class="pulse"></span>':''}Now going in · ఇప్పుడు లోపలికి</div>
-      <div class="now${fresh&&sv?' flash':''}">${esc(shown)}</div>
-      ${sname?`<span class="sn" style="background:${TINT[sk]||'#dbe7ff'}">${esc(sname)}</span>`:''}
-      ${ses.length?`<div class="ses">${ses.map(x=>`<div><small>${esc(x.n)}</small><b>${D.last&&D.last[x.k]!=null?esc(x.k+'-'+D.last[x.k]):'—'}</b></div>`).join('')}</div>`:''}
-      ${(D.waiting||[]).length?`<div class="te" style="margin-top:8px">${D.waiting.length} waiting · ${D.waiting.length} మంది వేచి ఉన్నారు</div>`:''}
-      <div class="upd">${ago==null?'':ago<15?'Updated just now · ఇప్పుడే':'Updated '+(ago<120?ago+' s':Math.round(ago/60)+' min')+' ago'}</div></div>`;
+    h+=`<div class="c"><div class="row"><div class="lb">Now going in<span class="te">ఇప్పుడు లోపలికి</span></div>${sname?`<span class="sn ${esc(sk)}">${esc(sname)}</span>`:''}</div>
+      <div class="now${shown.length>5?' small':''}${fresh&&sv?' flash':''}" aria-live="polite">${esc(shown)}</div>
+      <div class="upd">${ago==null?'':ago<15?'Updated just now · ఇప్పుడే':'Updated '+(ago<120?ago+' sec':Math.round(ago/60)+' min')+' ago · '+(ago<120?ago+' సె.':Math.round(ago/60)+' ని.')+' క్రితం'}</div></div>`;
   }
-  else if(D)h+=`<div class="c"><div class="msg">${L("Today's queue has not started yet.",'ఈరోజు క్యూ ఇంకా ప్రారంభం కాలేదు.')}</div></div>`;
+  else if(D)h+=`<div class="st past"><span class="ic">🕘</span><div>${L("Today's queue has not started yet.",'ఈరోజు క్యూ ఇంకా ప్రారంభం కాలేదు.')}</div></div>`;
   if(!tok){
-    h+=`<div class="c"><div class="msg">${L('Enter your token number','మీ టోకెన్ నంబర్ నమోదు చేయండి')}</div><form id="f"><input id="ti" aria-label="Token number" placeholder="M-12 · A-5 · N-61 · 12" autocomplete="off"><button>Check · చూడండి</button></form></div>`;
+    const chips=(ses.length?ses:[{k:'M',n:'Morning'},{k:'A',n:'Afternoon'},{k:'N',n:'Night'}]).map(x=>`<button type="button" class="chip${pick===x.k?' on':''}" data-k="${esc(x.k)}">${esc(x.n)}</button>`).join('')+`<button type="button" class="chip${pick==='O'?' on':''}" data-k="O">General</button>`;
+    h+=`<div class="c"><div class="lb">Your token<span class="te">మీ టోకెన్ నంబర్ నమోదు చేయండి</span></div><div class="chips">${chips}</div><form id="f"><input id="ti" aria-label="Token number" inputmode="numeric" placeholder="${pick&&pick!=='O'?pick+'-':''}12" autocomplete="off"><button class="btn">Show my status · నా స్థితి చూపించు</button></form></div>`;
   } else if(D&&isToday){
     const w=D.waiting||[], i=w.indexOf(tok), avg=D.avgMin||7;
-    let cls='',body='';
-    if(D.serving===tok){cls='go';body=`<div class="msg">${L("It's your turn! Please go to the doctor's cabin.",'మీ వంతు వచ్చింది! దయచేసి డాక్టర్ గదికి వెళ్ళండి.')}</div>`;if(alertOn&&!warned.turn){warned.turn=true;beep(5)}}
-    else if(i>=0){const ahead=i+(D.serving?1:0),eta=Math.max(1,Math.round(ahead*avg));
-      body=`<div class="g" style="grid-template-columns:1fr"><div>Ahead of you<span class="te">మీ ముందు</span><b>${ahead}</b></div></div>
-        <div class="msg">${ahead<=3?L('Your turn is near. Please stay close to the cabin.','మీ వంతు దగ్గరలో ఉంది. గది దగ్గరే ఉండండి.'):L('Please wait. We will call your number.','దయచేసి వేచి ఉండండి. మీ నంబర్ పిలుస్తాము.')}</div>
-        <button class="al ${alertOn?'on':''}" id="al">${alertOn?'🔔 Alert ON · keep this page open':'🔔 Alert me when my turn is near'}<span class="te" style="color:inherit">${alertOn?'ఈ పేజీ తెరిచి ఉంచండి':'నా వంతు దగ్గరైనప్పుడు తెలియజేయండి'}</span></button>`;
+    let st='',tiles='',alert=false;
+    const T3=(a,b,c)=>`<div class="tiles"><div>Ahead of you<span class="te">మీ ముందు</span><b>${a}</b></div><div>About wait<span class="te">సుమారు</span><b>${b}</b></div><div>Waiting today<span class="te">వేచి ఉన్నవారు</span><b>${c}</b></div></div>`;
+    if(D.serving===tok){st=`<div class="st go"><span class="ic">✅</span><div>${L("It's your turn! Please go to the doctor's room.",'మీ వంతు వచ్చింది! దయచేసి డాక్టర్ గదికి వెళ్ళండి.')}</div></div>`;if(alertOn&&!warned.turn){warned.turn=true;beep(5)}}
+    else if(i>=0){const ahead=i+(D.serving?1:0),eta=Math.max(1,Math.round(ahead*avg));tiles=T3(ahead,eta+' min',w.length);alert=true;
+      st=ahead<=3?`<div class="st near"><span class="ic">🔔</span><div>${L('Your turn is near. Stay close to the cabin.','మీ వంతు దగ్గరలో ఉంది. గది దగ్గరే ఉండండి.')}</div></div>`:`<div class="st wait"><span class="ic">⏳</span><div>${L('Please wait. We will call your number.','దయచేసి వేచి ఉండండి. మీ నంబర్ పిలుస్తాము.')}</div></div>`;
       if(alertOn&&ahead<=3&&!warned.soon){warned.soon=true;beep(2)}}
-    else if((D.done||[]).includes(tok))body=`<div class="msg">${L('Consultation completed. Get well soon!','మీ సంప్రదింపు పూర్తయింది. త్వరగా కోలుకోండి!')}</div>`;
-    else if((D.noshow||[]).includes(tok))body=`<div class="msg">${L('You were called but not present. Please meet reception.','మిమ్మల్ని పిలిచాము, మీరు లేరు. దయచేసి రిసెప్షన్‌ను కలవండి.')}</div>`;
-    else if(CD&&CD!==today())body=`<div class="msg">${L('This card is dated '+CD.split('-').reverse().join('-')+'. Please show it at reception.','ఈ కార్డ్ తేదీ '+CD.split('-').reverse().join('-')+'. దయచేసి రిసెప్షన్‌లో చూపించండి.')}</div>`;
-    else if(/^[A-Z]-\d+$/.test(tok)&&D.last&&D.last[tok[0]]!=null){const me=+tok.slice(2),at=+D.last[tok[0]],sn=((D.ses||[]).find(x=>x.k===tok[0])||{}).n||'';
-      if(me>at){const ah=me-at,avg=D.avgMin||7,eta=Math.max(1,Math.round(ah*avg));body=`<div class="g"><div>Now at${sn?' ('+esc(sn)+')':''}<span class="te">ఇప్పుడు</span><b>${esc(tok[0]+'-'+at)}</b></div><div>Numbers before you<span class="te">మీ ముందు</span><b>${ah}</b></div></div><div class="msg">${L('Please come to reception when your number is near.','మీ నంబర్ దగ్గరైనప్పుడు రిసెప్షన్‌కు రండి.')}</div>`;if(ah<=3&&!warned.soon){warned.soon=true;if(alertOn)beep(2)}}
-      else body=`<div class="msg">${L('Your number has passed ('+esc(tok[0]+'-'+at)+' is inside now). Please meet reception.','మీ నంబర్ దాటిపోయింది. దయచేసి రిసెప్షన్‌ను కలవండి.')}</div>`}
-    else body=`<div class="msg">${L('This token is not registered yet today. Please show your card at reception.','ఈ టోకెన్ ఈరోజు నమోదు కాలేదు. రిసెప్షన్‌లో మీ కార్డ్ చూపించండి.')}</div>`;
-    h+=`<div class="c ${cls}"><div class="lb">Your token · మీ టోకెన్</div><div class="big">${esc(/^[A-Z]-\d+$/.test(tok)?tok[0]+'-'+(+tok.slice(2)):tok.replace(/^OPD-0*/,''))}</div>${body}<p style="margin:12px 0 0"><a href="#" id="chg">Change token · టోకెన్ మార్చండి</a></p></div>`;
+    else if((D.done||[]).includes(tok))st=`<div class="st done"><span class="ic">💚</span><div>${L('Consultation completed. Get well soon!','మీ సంప్రదింపు పూర్తయింది. త్వరగా కోలుకోండి!')}</div></div>`;
+    else if((D.noshow||[]).includes(tok))st=`<div class="st past"><span class="ic">↩</span><div>${L('You were called but not present. Please meet reception.','మిమ్మల్ని పిలిచాము, మీరు లేరు. దయచేసి రిసెప్షన్‌ను కలవండి.')}</div></div>`;
+    else if(CD&&CD!==today())st=`<div class="st past"><span class="ic">📅</span><div>${L('This card is dated '+CD.split('-').reverse().join('-')+'. Please show it at reception.','ఈ కార్డ్ తేదీ '+CD.split('-').reverse().join('-')+'. దయచేసి రిసెప్షన్‌లో చూపించండి.')}</div></div>`;
+    else if(/^[A-Z]-\d+$/.test(tok)&&D.last&&D.last[tok[0]]!=null){const me=+tok.slice(2),at=+D.last[tok[0]];
+      if(me>at){const ah=me-at,eta=Math.max(1,Math.round(ah*avg));tiles=T3(ah,eta+' min',w.length);alert=true;
+        st=`<div class="st ${ah<=3?'near':'wait'}"><span class="ic">${ah<=3?'🔔':'⏳'}</span><div>${L('Not registered yet. Come to reception when your number is near (now at '+esc(tok[0]+'-'+at)+').','మీ నంబర్ దగ్గరైనప్పుడు రిసెప్షన్‌కు రండి.')}</div></div>`;if(ah<=3&&!warned.soon){warned.soon=true;if(alertOn)beep(2)}}
+      else st=`<div class="st past"><span class="ic">↩</span><div>${L('Your number has passed. Please speak to reception.','మీ నంబర్ దాటిపోయింది. దయచేసి రిసెప్షన్‌ను కలవండి.')}</div></div>`}
+    else st=`<div class="st past"><span class="ic">🪪</span><div>${L('This token is not registered yet today. Please show your card at reception.','ఈ టోకెన్ ఈరోజు నమోదు కాలేదు. రిసెప్షన్‌లో మీ కార్డ్ చూపించండి.')}</div></div>`;
+    h+=`<div class="c"><div class="row" style="align-items:center"><div class="lb">Your token<span class="te">మీ టోకెన్</span></div><div class="mine">${esc(showTok(tok))}</div></div>${tiles}</div>${st}`;
+    if(alert)h+=`<button class="al ${alertOn?'on':''}" id="al"><span style="font-size:22px">🔔</span><span>${alertOn?'Alert is ON':'Alert me when my turn is near'}<span class="te">${alertOn?'అలర్ట్ ఆన్‌లో ఉంది':'నా వంతు దగ్గరైనప్పుడు తెలియజేయండి'}</span></span></button><p class="keep">Keep this page open · ఈ పేజీని తెరిచి ఉంచండి</p>`;
   }
+  if(D&&isToday&&ses.length&&D.last){const L2=ses.filter(x=>D.last[x.k]!=null);if(L2.length)h+=`<div class="c ls"><div class="lb">Last token given<span class="te">చివరి టోకెన్</span></div>${L2.map(x=>`<p>${esc(x.n)} up to ${esc(D.last[x.k])} <span>· ${esc(x.k)}-${esc(D.last[x.k])}</span></p>`).join('')}</div>`}
   $('app').innerHTML=h;
-  const f=$('f');if(f)f.onsubmit=e=>{e.preventDefault();const t=normTok($('ti').value);if(!t)return;tok=t;try{localStorage.setItem('scc_tok_'+CID,tok)}catch(x){}warned={soon:false,turn:false};draw()};
-  const a=$('al');if(a)a.onclick=()=>{alertOn=true;beep(1);draw()};
-  const c=$('chg');if(c)c.onclick=e=>{e.preventDefault();tok='';try{localStorage.removeItem('scc_tok_'+CID)}catch(x){}draw()};
+  document.querySelectorAll('.chip[data-k]').forEach(b=>b.onclick=()=>{pick=b.dataset.k;draw();const i=$('ti');if(i)i.focus()});
+  const f=$('f');if(f)f.onsubmit=e=>{e.preventDefault();let v=$('ti').value.trim();if(pick&&pick!=='O'&&/^\d+$/.test(v))v=pick+'-'+v;const t=normTok(v);if(!t)return;tok=t;try{localStorage.setItem('scc_tok_'+CID,tok)}catch(x){}warned={soon:false,turn:false};draw()};
+  const a=$('al');if(a)a.onclick=()=>{alertOn=!alertOn;if(alertOn)beep(1);draw()};
 }
+$('chg2').onclick=e=>{e.preventDefault();tok='';try{localStorage.removeItem('scc_tok_'+CID)}catch(x){}draw()};
+(function(){const k='scc_sun',set=on=>{document.documentElement.classList.toggle('sun',on);$('sun').setAttribute('aria-pressed',String(on));$('sun').firstElementChild.textContent=on?'☀ Sunlight mode: On':'☀ Sunlight mode'};let on=false;try{on=localStorage.getItem(k)==='1'}catch(e){}set(on);$('sun').onclick=()=>{on=!on;try{localStorage.setItem(k,on?'1':'0')}catch(e){}set(on)}})();
 // Live updates over a single streaming connection (no polling = stays inside the free plan)
 let es=null,lastMsg=0;
 function connect(){
@@ -98,15 +146,15 @@ function connect(){
   es=new EventSource(DB+'/pub/'+CID+'.json');
   es.addEventListener('put',ev=>{lastMsg=Date.now();try{const m=JSON.parse(ev.data);if(m.path==='/')D=m.data;else if(D){const k=m.path.replace(/^\//,'');D[k]=m.data}live=true;draw()}catch(e){}});
   es.addEventListener('patch',ev=>{lastMsg=Date.now();try{const m=JSON.parse(ev.data);D=Object.assign(D||{},m.data);live=true;draw()}catch(e){}});
-  es.addEventListener('keep-alive',()=>{lastMsg=Date.now();live=true;$('dot').className='dot on'});
+  es.addEventListener('keep-alive',()=>{lastMsg=Date.now();live=true;$('lv').className='lv on'});
   es.onerror=()=>{live=false;draw()};
 }
 setInterval(()=>{if(D&&(document.activeElement||{}).id!=='ti')draw()},15000); // keeps 'updated … ago' fresh
 setInterval(()=>{if(es&&lastMsg&&Date.now()-lastMsg>90000){lastMsg=0;live=false;draw();connect()}},15000);
-addEventListener('online',connect);
+addEventListener('online',connect);addEventListener('offline',()=>{live=false;draw()});
 // Save free-plan data: close the live connection 2 min after the page goes to the background, and after 3 h open
 let hideT=null;const opened=Date.now();
 document.addEventListener('visibilitychange',()=>{clearTimeout(hideT);if(document.hidden){hideT=setTimeout(()=>{try{es&&es.close()}catch(e){}es=null;live=false},120000)}else if(!es||!live)connect()});
-setInterval(()=>{if(Date.now()-opened>3*3600e3&&es){try{es.close()}catch(e){}es=null;live=false;$('live').textContent='Paused · tap to refresh / రిఫ్రెష్ చేయండి';$('live').onclick=()=>location.reload()}},60000);
+setInterval(()=>{if(Date.now()-opened>3*3600e3&&es){try{es.close()}catch(e){}es=null;live=false;$('live').textContent='Paused · tap to refresh';$('lv').onclick=()=>location.reload();$('lv').style.cursor='pointer'}},60000);
 draw();connect();
 </script></body></html>

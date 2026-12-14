@@ -175,6 +175,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body {
       font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
     }
+    @keyframes surfaceFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-surface-fade { animation: surfaceFade 200ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-surface-fade { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -347,6 +355,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     const toast = document.getElementById('toast');
     const toastMsg = document.getElementById('toast-msg');
+    const detailCard = document.querySelector('[aria-label="Procedure details"]');
+    const activeNameEl = document.getElementById('active-patient-name');
+    const sessionCounterEl = document.getElementById('session-counter-text');
+    const dotsWrap = document.querySelector('[aria-label="Session progress"]');
+    const nextSessionBtn = document.getElementById('btn-next-session');
+
+    let currentDone = 2;
+    let totalSessions = 6;
+
+    const patients = {
+      ananya: { name: 'Ananya Reddy · 26 F', done: 2, total: 6 },
+      suresh: { name: 'Suresh Babu · 31 M', done: 4, total: 6 },
+      kavitha: { name: 'Kavitha Devi · 45 F', done: 0, total: 1 }
+    };
 
     function showToast(msg) {
       toastMsg.textContent = msg;
@@ -355,17 +377,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window._t = setTimeout(() => { toast.hidden = true; }, 2200);
     }
 
+    function renderSessionDots() {
+      const nextNum = Math.min(currentDone + 1, totalSessions);
+      sessionCounterEl.textContent = currentDone >= totalSessions
+        ? `All ${totalSessions} sessions completed`
+        : `Session ${nextNum} of ${totalSessions}`;
+      nextSessionBtn.querySelector('span:last-child').textContent = currentDone >= totalSessions
+        ? 'Completed'
+        : `Mark Session ${nextNum} done`;
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < totalSessions; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'w-4 h-4 rounded-full inline-block transition-all duration-state-change ' +
+          (i < currentDone ? 'bg-light-success scale-100' : i === currentDone ? 'bg-light-primary scale-110' : 'bg-light-outline-variant');
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    document.querySelectorAll('.proc-patient-btn').forEach(btn => {
+      btn.classList.add('transition-colors', 'duration-state-change');
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.proc-patient-btn').forEach(b => {
+          b.className = 'proc-patient-btn w-full text-left p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex flex-col gap-1 transition-colors duration-state-change';
+        });
+        btn.className = 'proc-patient-btn w-full text-left p-gutter-md rounded-md border-2 border-light-primary bg-light-secondary-container/30 flex flex-col gap-1 transition-colors duration-state-change';
+        const data = patients[btn.dataset.patient];
+        if (data) {
+          activeNameEl.textContent = data.name;
+          currentDone = data.done;
+          totalSessions = data.total;
+          renderSessionDots();
+          detailCard.classList.remove('animate-surface-fade');
+          void detailCard.offsetWidth;
+          detailCard.classList.add('animate-surface-fade');
+        }
+      });
+    });
+
     document.querySelectorAll('.proc-type-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.proc-type-btn').forEach(b => {
-          b.className = 'proc-type-btn min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low';
+          b.className = 'proc-type-btn min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change';
         });
-        btn.className = 'proc-type-btn min-h-[44px] rounded-md border-2 border-light-primary bg-light-secondary-container/40 text-light-primary font-label text-label-md';
+        btn.className = 'proc-type-btn min-h-[44px] rounded-md border-2 border-light-primary bg-light-secondary-container/40 text-light-primary font-label text-label-md transition-colors duration-state-change';
       });
     });
 
     document.getElementById('btn-print-consent').addEventListener('click', () => showToast('Printing consent form...'));
-    document.getElementById('btn-next-session').addEventListener('click', () => showToast('Session 3 marked completed'));
+    nextSessionBtn.addEventListener('click', () => {
+      if (currentDone < totalSessions) {
+        currentDone += 1;
+        renderSessionDots();
+        showToast(`Session ${currentDone} marked completed`);
+      }
+    });
     document.getElementById('btn-save-proc').addEventListener('click', () => showToast('Procedure & package saved'));
   </script>
 

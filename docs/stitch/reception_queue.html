@@ -175,6 +175,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body {
       font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
     }
+    @keyframes drawerIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes tokenPop {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-drawer-in { animation: drawerIn 200ms cubic-bezier(0.2, 0, 0, 1); }
+    .animate-token-pop { animation: tokenPop 240ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-drawer-in, .animate-token-pop { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -466,14 +480,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         dismiss.addEventListener('click', function () { banner.hidden = true; });
       }
       var drawer = document.getElementById('side-drawer');
+      var drawerAside = drawer ? drawer.querySelector('aside') : null;
       var openBtn = document.getElementById('btn-open-drawer');
       var navMenuBtn = document.getElementById('btn-nav-menu');
       var closeBtn = document.getElementById('btn-close-drawer');
-      function openDrawer() { if (drawer) drawer.hidden = false; }
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.hidden = false;
+        if (drawerAside) {
+          drawerAside.classList.remove('animate-drawer-in');
+          void drawerAside.offsetWidth;
+          drawerAside.classList.add('animate-drawer-in');
+        }
+      }
       function closeDrawer() { if (drawer) drawer.hidden = true; }
       if (openBtn) openBtn.addEventListener('click', openDrawer);
       if (navMenuBtn) navMenuBtn.addEventListener('click', openDrawer);
       if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+      var tokenNum = 24;
+      var tokenEl = document.querySelector('[data-design-text-token="display-lg-mobile"]');
+      var patientEl = tokenEl ? tokenEl.nextElementSibling : null;
+      var names = ['Ramesh Kumar', 'Sita Devi', 'Padma Rao', 'Venkatesh Goud'];
+      var idx = 0;
+
+      document.querySelectorAll('main button').forEach(function (btn) {
+        btn.classList.add('transition-transform', 'duration-state-change', 'active:scale-[0.98]');
+        var label = btn.textContent.trim();
+        if (label === 'Call next' || label === 'Complete') {
+          btn.addEventListener('click', function () {
+            tokenNum += 1;
+            idx = (idx + 1) % names.length;
+            if (tokenEl) {
+              tokenEl.textContent = 'Token ' + tokenNum;
+              tokenEl.classList.remove('animate-token-pop');
+              void tokenEl.offsetWidth;
+              tokenEl.classList.add('animate-token-pop');
+            }
+            if (patientEl) {
+              patientEl.innerHTML = names[idx] + ' · <span class="font-normal text-light-on-surface-variant">Morning 1-80</span>';
+            }
+          });
+        }
+      });
     })();
   </script>
 

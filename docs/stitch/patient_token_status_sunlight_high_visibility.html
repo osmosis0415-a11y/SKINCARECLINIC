@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Queue (Sunlight High-Visibility) — Skin Care Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004485',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5CAD',
+        'light-on-primary-container': '#C0D6FF',
+        'light-secondary': '#4B5F80',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4D8FE',
+        'light-on-secondary-container': '#4A5E7F',
+        'light-tertiary': '#723200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#974400',
+        'light-on-tertiary-container': '#FFCAAD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424751',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A8C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'dark-primary': '#A8C8FF',
+        'dark-on-primary': '#003061',
+        'dark-primary-container': '#0B5CAD',
+        'dark-on-primary-container': '#C0D6FF',
+        'dark-secondary': '#B3C7ED',
+        'dark-on-secondary': '#1C314F',
+        'dark-secondary-container': '#334767',
+        'dark-on-secondary-container': '#A2B6DB',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#974400',
+        'dark-on-tertiary-container': '#FFCAAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#424751',
+        'dark-on-surface-variant': '#C2C6D3',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#115EAF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Lato:wght@600;700;900&amp;family=Noto+Sans+Telugu:wght@600;700&amp;family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- High-Visibility Sunlight Variant: Pure white ground, heavy 2px dark borders, maximum contrast -->
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto bg-light-surface-container-lowest relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Slim High-Contrast Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-light-on-surface px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">dermatology</span>
+        </span>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md font-bold text-light-on-surface leading-tight">Skin Care Clinic</h1>
+          <p class="font-body text-label-sm font-bold text-light-on-surface">స్కిన్ కేర్ క్లినిక్ · Nizamabad</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-full bg-light-success text-light-on-success font-label text-label-sm shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-light-on-success inline-block" aria-hidden="true"></span>
+        <span>Live · ప్రత్యక్ష</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-8">
+
+      <!-- High-Visibility Badge -->
+      <div class="bg-light-on-surface text-light-surface-container-lowest rounded-md px-gutter-md py-1.5 flex items-center justify-between">
+        <span class="font-label text-label-sm inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wb_sunny</span>
+          <span>Sunlight High-Visibility Mode</span>
+        </span>
+        <span class="font-body text-label-sm">ఎండలో స్పష్టంగా</span>
+      </div>
+
+      <!-- 2. Hero Card: Now going in -->
+      <section aria-label="Now going in" class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-lg p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+        <div class="w-full flex items-center justify-between gap-gutter-xs">
+          <div class="text-left">
+            <p class="font-label text-title-md font-bold text-light-on-surface">Now going in</p>
+            <p class="font-body text-label-md font-bold text-light-on-surface">ఇప్పుడు లోపలికి</p>
+          </div>
+          <span class="px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            Morning · ఉదయం
+          </span>
+        </div>
+
+        <p class="font-display text-[96px] leading-none font-bold text-light-on-surface tracking-tight my-gutter-xs tabular-nums">
+          M-24
+        </p>
+
+        <p class="font-body text-label-md font-bold text-light-on-surface inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">update</span>
+          <span>Updated 20 sec ago · 20 సె. క్రితం</span>
+        </p>
+      </section>
+
+      <!-- 3. Your Token Card -->
+      <section aria-label="Your token" class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-title-md font-bold text-light-on-surface">Your token</p>
+            <p class="font-body text-label-md font-bold text-light-on-surface">మీ టోకెన్</p>
+          </div>
+          <p class="font-display text-[44px] leading-none font-bold text-light-primary tabular-nums">M-31</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <div class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-sm text-center">
+            <p class="font-label text-label-sm font-bold text-light-on-surface">Ahead</p>
+            <p class="font-body text-label-sm font-bold text-light-on-surface">మీ ముందు</p>
+            <p class="font-mono text-headline-md font-bold text-light-on-surface mt-1 tabular-nums">6</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-sm text-center">
+            <p class="font-label text-label-sm font-bold text-light-on-surface">About wait</p>
+            <p class="font-body text-label-sm font-bold text-light-on-surface">సుమారు</p>
+            <p class="font-mono text-title-lg font-bold text-light-on-surface mt-1 tabular-nums">25 min</p>
+            <p class="font-body text-label-sm font-bold text-light-on-surface">25 ని.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-sm text-center">
+            <p class="font-label text-label-sm font-bold text-light-on-surface">Waiting</p>
+            <p class="font-body text-label-sm font-bold text-light-on-surface">వేచి ఉన్న</p>
+            <p class="font-mono text-headline-md font-bold text-light-on-surface mt-1 tabular-nums">31</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. High-Contrast Status Banner (Near Turn Amber Solid) -->
+      <section aria-label="Turn status" class="rounded-lg p-gutter-md bg-light-warning text-light-on-warning border-2 border-light-on-surface flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[30px] text-light-on-warning shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+        <div>
+          <p class="font-title text-title-md font-bold text-light-on-warning">Your turn is near. Stay close to the cabin</p>
+          <p class="font-body text-label-md font-bold text-light-on-warning mt-0.5">మీ వంతు దగ్గరలో ఉంది. గది దగ్గరే ఉండండి</p>
+        </div>
+      </section>
+
+      <!-- 5. Big Alert Toggle Button -->
+      <section aria-label="Turn alert toggle" class="flex flex-col items-center gap-1.5">
+        <button type="button" class="w-full min-h-[56px] px-gutter-md py-gutter-sm rounded-lg border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">notifications_active</span>
+          <span class="text-left leading-snug">
+            <span class="block font-bold">Alert me when my turn is near</span>
+            <span class="block font-body text-label-sm">నా వంతు దగ్గరైనప్పుడు తెలియజేయండి</span>
+          </span>
+        </button>
+        <p class="font-body text-label-sm font-bold text-light-on-surface">
+          Keep this page open · ఈ పేజీని తెరిచి ఉంచండి
+        </p>
+      </section>
+
+      <!-- 6. Small Session Summary -->
+      <section aria-label="Session summary" class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-md flex flex-col gap-1">
+        <p class="font-label text-label-sm font-bold text-light-on-surface">Last token given · చివరి టోకెన్</p>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-0.5">
+          <span class="font-body text-label-md font-bold text-light-on-surface">Morning up to <strong class="font-mono">62</strong> · ఉదయం 62</span>
+          <span class="font-body text-label-md font-bold text-light-on-surface">Afternoon up to <strong class="font-mono">18</strong> · మధ్యాహ్నం 18</span>
+        </div>
+      </section>
+
+      <!-- 7. Footer -->
+      <footer class="pt-gutter-sm border-t-2 border-light-on-surface text-center flex flex-col items-center gap-1">
+        <p class="font-body text-label-sm font-bold text-light-on-surface">
+          Only token numbers are shown. No names.
+        </p>
+        <p class="font-body text-label-sm font-bold text-light-on-surface">
+          కేవలం టోకెన్ నంబర్లు మాత్రమే చూపబడతాయి. పేర్లు లేవు.
+        </p>
+        <div class="flex items-center justify-center gap-gutter-md mt-1">
+          <button type="button" class="min-h-[48px] px-gutter-sm font-label text-label-md font-bold text-light-primary underline">
+            Privacy notice · గోప్యత
+          </button>
+          <button type="button" class="min-h-[48px] px-gutter-sm font-label text-label-md font-bold text-light-primary underline">
+            Change token · మార్చండి
+          </button>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+
+</body></html>

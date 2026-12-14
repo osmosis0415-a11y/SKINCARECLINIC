@@ -175,6 +175,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body {
       font-family: 'Lato', 'Noto Sans Telugu', sans-serif;
     }
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(-76px); opacity: 0.35; }
+      50% { transform: translateY(76px); opacity: 1; }
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-scan-line { animation: scanSweep 2.4s ease-in-out infinite; }
+    .animate-panel-reveal { animation: panelReveal 200ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-scan-line, .animate-panel-reveal { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -221,7 +234,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Square QR Frame -->
-        <div class="w-56 h-56 rounded-lg border-2 border-dashed border-light-inverse-primary flex flex-col items-center justify-center gap-gutter-sm bg-black/25">
+        <div class="relative overflow-hidden w-56 h-56 rounded-lg border-2 border-dashed border-light-inverse-primary flex flex-col items-center justify-center gap-gutter-sm bg-black/25">
+          <div class="animate-scan-line absolute inset-x-3 h-0.5 bg-light-inverse-primary rounded-full pointer-events-none" aria-hidden="true"></div>
           <span class="material-symbols-outlined text-[48px] text-light-inverse-primary" aria-hidden="true">qr_code_scanner</span>
           <p class="font-body text-label-sm text-light-inverse-on-surface/90 text-center px-gutter-md">
             Hold token card QR inside the square
@@ -380,7 +394,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               : 'scan-tab min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm';
           });
           panels.forEach(function (p) {
-            p.hidden = p.id !== 'state-' + target;
+            var show = p.id === 'state-' + target;
+            p.hidden = !show;
+            if (show) {
+              p.classList.remove('animate-panel-reveal');
+              void p.offsetWidth;
+              p.classList.add('animate-panel-reveal');
+            }
           });
         });
       });
