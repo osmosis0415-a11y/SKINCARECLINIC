@@ -1902,4 +1902,16 @@ try{RxPad.init({prefix:'scc_rx',minimal:()=>document.documentElement.classList.c
   if(!document.getElementById('tkDsn')){const b=document.createElement('button');b.id='tkDsn';b.className='g';b.type='button';b.textContent='🎫 Token card designs';b.onclick=()=>{const t=document.getElementById('dsn-tabs');t&&t.scrollIntoView({behavior:'smooth',block:'center'})};all.appendChild(b)}
   sort();new MutationObserver(sort).observe(all,{childList:true})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script><script>
+/* Registration dialogs (walk-in / scan): bilingual labels, visit type as two big buttons (Stitch register_walk_in_patient) */
+(function(){const LB={sph1:['Mobile number','మొబైల్ నంబర్'],sn1:['Patient name','రోగి పేరు'],sag:['Age · Sex','వయసు · లింగం'],spl:['Place / village','ఊరు'],sv:['Visit type','సందర్శన'],wd:['Token print style','టోకెన్ ప్రింట్']};
+ function lab(id,el){const l=document.createElement('label');l.className='rgl';l.innerHTML=LB[id][0]+' · <span lang="te">'+LB[id][1]+'</span>';el.parentNode.insertBefore(l,el)}
+ function fix(pop){if(pop.dataset.rg)return;const ph=pop.querySelector('#sph1');if(!ph)return;pop.dataset.rg=1;pop.classList.add('rgpop');
+  Object.keys(LB).forEach(id=>{let el=pop.querySelector('#'+id);if(!el)return;if(id==='sag')el=el.parentNode;const prev=el.previousElementSibling;if(prev&&prev.tagName==='LABEL'&&id==='wd')prev.remove();lab(id,el)});
+  const sv=pop.querySelector('#sv');if(sv){const seg=document.createElement('div');seg.className='rgseg';
+   [...sv.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent.trim();b.dataset.v=o.value;b.className=sv.value===o.value?'on':'';b.onclick=()=>{sv.value=o.value;sv.dispatchEvent(new Event('change',{bubbles:true}));seg.querySelectorAll('button').forEach(x=>x.className=x.dataset.v===sv.value?'on':'')};seg.appendChild(b)});
+   sv.style.display='none';sv.parentNode.insertBefore(seg,sv.nextSibling);
+   new MutationObserver(()=>seg.querySelectorAll('button').forEach(x=>x.className=x.dataset.v===sv.value?'on':'')).observe(sv,{attributes:true,childList:true,subtree:true});
+   const sync=()=>seg.querySelectorAll('button').forEach(x=>x.className=x.dataset.v===sv.value?'on':'');setInterval(sync,500)}}
+ new MutationObserver(()=>document.querySelectorAll('.sw-pop').forEach(fix)).observe(document.body,{childList:true,subtree:true});})();
 </script></body></html>
