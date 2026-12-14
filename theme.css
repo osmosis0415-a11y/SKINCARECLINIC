@@ -58,3 +58,72 @@
   .rxp .bar button.p,#rxpPrint.p{background:var(--pri)!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Reception + scanner layout (Stitch: reception_queue, reception_doctor_tablet, scan_token_card) ===== */
+@media screen{
+  /* quick actions: Register (filled) + Scan (outline) side by side, the rest below */
+  #qac{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:12px!important}
+  #qac .sh{display:none!important}
+  #qac>*{grid-column:span 1}
+  #qac #ub{grid-column:span 2}
+  #qac .qa{margin:0!important;min-height:52px!important;padding:8px 12px!important;justify-content:center;gap:8px;text-align:center}
+  #qac .qa small,#qac .qa>svg:last-child{display:none!important}
+  #qac .qa .ic{background:none!important;width:auto!important;height:auto!important;box-shadow:none!important}
+  #qac .qa b{font-size:15px;line-height:1.2}
+  #qac .qa.b3{min-height:46px!important}
+  #qac #ub{min-height:44px;border-radius:12px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  /* doctor's top buttons */
+  #dtb button{border-radius:12px;min-height:46px;font-weight:700}
+  #dtb .g{background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+  /* now serving */
+  .nsl{font-size:12px!important;font-weight:700;letter-spacing:.06em;color:var(--ink2)!important}
+  #dtk{text-align:left!important;font-size:40px!important;line-height:1.1;margin:6px 0 2px!important;font-family:var(--head)!important;color:var(--pri)!important;font-variant-numeric:tabular-nums}
+  html.min #dtk{font-size:64px!important}
+  #dnm{text-align:left!important;font-weight:700;color:var(--ink)!important;margin:0 0 2px;font-size:16px}
+  #dhi{text-align:left;margin:0 0 8px}
+  #cnb{width:100%;min-height:56px!important;font-size:18px!important;font-weight:700!important}
+  #wrx{background:var(--pric)!important;color:var(--pri)!important;border-radius:12px!important;font-weight:700}
+  #qrx{background:#fff!important;color:var(--pri)!important;border:1.5px solid var(--line)!important;border-radius:12px!important;font-weight:700}
+  .nsb button{font-weight:700!important;font-size:15px!important;min-height:48px!important}
+  .nsb .lt{background:var(--warn-c,#ffdbca)!important;color:#5c2800!important;border:0!important;border-radius:12px!important}
+  .sesp{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:9999px;background:var(--pric);color:var(--pri);white-space:nowrap}
+  /* queue rows */
+  #ql .qrow{display:block!important;margin:8px 0!important;padding:12px!important;border-radius:12px!important}
+  .qtop{display:flex;align-items:center;gap:10px}
+  .qtk{flex:none;min-width:44px;height:44px;padding:0 8px;display:grid;place-items:center;border-radius:8px;background:var(--pric);color:var(--pri);font-weight:600;font-size:14px;border:1px solid #c0d6ff}
+  .qnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+  .qnm b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qflags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .qflags .chip{font-size:12px;padding:3px 10px}
+  .qdup{background:#ffdad5!important;color:#930009!important;border-color:#ffdad5!important}
+  .qlate{background:#ffdbca!important;color:#5c2800!important;border-color:#ffdbca!important}
+  .qrxok{background:#d3f8dc!important;color:#00531f!important;border-color:#d3f8dc!important}
+  #ql .qbs{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);flex-wrap:wrap}
+  #ql .qb{width:auto!important;height:44px!important;min-width:48px;padding:0 12px!important;display:inline-flex!important;align-items:center;justify-content:center;font-weight:700;font-size:14px;border-radius:8px!important;background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+  #ql .qb.e{background:var(--pri)!important;color:#fff!important;border-color:var(--pri)!important}
+  #ql .qb.qx{margin-left:auto;background:#ffdad5!important;color:#930009!important;border-color:#ffdad5!important}
+  #ql .qb small{display:none}
+  /* today's prescriptions */
+  .trow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line2)}
+  .trow:first-child{border-top:0}.trow.done{opacity:.7}
+  .tbtn{display:flex;gap:6px;flex:none}
+  .tbtn .ib{width:auto!important;height:44px!important;padding:0 12px;font-weight:700;font-size:14px;background:#eef3ff!important;color:var(--pri)!important;border:0!important}
+  /* scanner */
+  .scnc{background:#2e3036!important;border-color:#2e3036!important;color:#fff;padding:16px!important}
+  .scnh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}
+  .scnh h2{margin:0;font-size:20px;color:#fff;border:0}
+  .scnh span{font-size:13px;color:#c2c6d3}
+  .scnt{background:#45474d;color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700}
+  .scnt[aria-pressed="true"]{background:#ffdbca;color:#331200}
+  .scnw{position:relative;border-radius:16px;overflow:hidden;background:#111319;min-height:260px}
+  .scnw #qr{min-height:260px}
+  .scnw #qr video{width:100%!important;display:block;object-fit:cover}
+  .scng{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;padding-bottom:12px}
+  .scnw:not(:has(video)) .scng{display:none}
+  .scnw #qr p{color:#c2c6d3!important;padding:40px 20px!important}
+  .scng span{position:relative;font-size:13px;font-weight:700;color:#eff0f8;background:rgba(17,19,25,.7);padding:4px 10px;border-radius:9999px}
+  .scnb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .scnu{background:#45474d!important;color:#fff!important;border-radius:12px!important;min-height:52px!important;display:flex!important;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+  .scnm{background:var(--pri2)!important;color:#fff!important;border-radius:12px!important;min-height:52px;font-weight:700}
+  .scntip{margin:4px 4px 12px;font-size:13px}
+}
